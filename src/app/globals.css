@@ -505,3 +505,13 @@ nav button[aria-pressed="true"] {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
+.board-guide {
+  margin-block: 24px;
+  padding-block: 16px;
+  border-block: 1px solid var(--border);
+}
+.board-step {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--ink);
+}

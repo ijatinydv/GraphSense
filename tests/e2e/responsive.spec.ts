@@ -63,6 +63,9 @@ for (const [width, height] of [
     await page.getByRole("button", { name: "Tactile", exact: true }).click();
     await check(page);
     await expect(page.locator(".paper svg")).toBeHidden();
+    await expect(page.locator(".board-step")).toBeVisible();
+    await page.getByRole("button", { name: "Next board step" }).click();
+    await check(page);
     await page.getByText("Optional craft template", { exact: true }).click();
     await expect(page.locator(".paper svg")).toBeVisible();
     await page.getByText("Optional craft template", { exact: true }).click();

@@ -7,6 +7,7 @@ import {
   useState,
   type Ref,
 } from "react";
+import { Narrator } from "../audio/narrator";
 import { GraphAudio } from "../audio/player";
 import { score } from "../audio/score";
 import type { Graph } from "../graph/schema";
@@ -31,18 +32,13 @@ export default function Player({ graph, selected, select, draw, ref }: Props) {
   const notes = useMemo(() => score(graph, speed), [graph, speed]);
   const audio = useRef<GraphAudio | null>(null);
   const renderFrame = useRef(draw);
-  const utterance = useRef<SpeechSynthesisUtterance | null>(null);
+  const narrator = useRef(new Narrator());
   useEffect(() => {
     renderFrame.current = draw;
   }, [draw]);
 
   const cancelSpeech = useCallback(() => {
-    if (utterance.current) {
-      utterance.current.onend = null;
-      utterance.current.onerror = null;
-      utterance.current = null;
-      window.speechSynthesis?.cancel();
-    }
+    narrator.current.cancel();
   }, []);
   const stop = useCallback(() => {
     audio.current?.stop();
@@ -95,16 +91,10 @@ export default function Player({ graph, selected, select, draw, ref }: Props) {
       () => {},
     );
     if (speech === "on") {
-      const request = new SpeechSynthesisUtterance(message);
-      utterance.current = request;
-      request.onend = () => {
-        utterance.current = null;
-      };
-      request.onerror = () => {
+      narrator.current.speak(message, () => {
         setSpeech("unavailable");
         announce(message);
-      };
-      window.speechSynthesis.speak(request);
+      });
     } else announce(message);
   }
   useImperativeHandle(ref, () => ({ step }));

@@ -146,7 +146,7 @@ Keep the selected graph and point across mode changes. Test long instructions an
 
 **Outcome** · Let learners construct a graph or solve an exercise without premature hints.
 
-- [ ] **P05A** · `feat(board): narrate reusable grid construction one step at a time`
+- [x] **P05A** · `feat(board): narrate reusable grid construction one step at a time`
 
   **Files** · `src/tactile/board.ts, src/components/BoardGuide.tsx, src/app/page.tsx`
 

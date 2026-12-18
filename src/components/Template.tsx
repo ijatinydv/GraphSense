@@ -1,3 +1,4 @@
+import BoardGuide from "./BoardGuide";
 import SolidExport from "./SolidExport";
 import type { Graph } from "../graph/schema";
 import { templateSvg } from "../tactile/svg";
@@ -6,6 +7,7 @@ export default function Template({ graph }: { graph: Graph }) {
   return (
     <section aria-label="Tactile materials" className="tactile">
       <SolidExport graph={graph} />
+      <BoardGuide graph={graph} />
       <div className="print-key">
         <h3>Explore the printed graph</h3>
         <p>
