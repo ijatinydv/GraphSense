@@ -5,6 +5,7 @@ export default defineConfig({
   workers: 2,
   use: { baseURL },
   webServer: {
+    env: { NOVITA_API_KEY: "" },
     command:
       "npm run " +
       (process.env.PRODUCTION ? "start" : "dev") +

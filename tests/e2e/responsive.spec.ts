@@ -1,3 +1,4 @@
+import books from "../../fixtures/books.json";
 import { test, expect, type Page } from "@playwright/test";
 async function check(page: Page) {
   expect(
@@ -64,6 +65,32 @@ for (const [width, height] of [
     await check(page);
     await page.keyboard.press("Escape");
     await expect(change).toBeFocused();
+    await page.route("**/api/extract", (route) =>
+      route.fulfill({
+        json: {
+          draft: {
+            ...books,
+            points: [{ x: "Mon", y: null }, ...books.points.slice(1)],
+          },
+          warnings: { "points.0.y": "Check the first bar." },
+        },
+      }),
+    );
+    await change.click();
+    await page.getByRole("button", { name: "Upload photo" }).click();
+    await check(page);
+    await page
+      .locator("input[type=file]")
+      .setInputFiles("fixtures/images/books.png");
+    await expect(page.locator(".preview img")).toBeVisible();
+    await check(page);
+    await page.getByText("Send to Novita", { exact: true }).click();
+    await expect(page.getByText(/Check the first bar/)).toBeVisible();
+    await check(page);
+    await page.getByText("Confirm graph").click();
+    await expect(page.locator("#issues")).toBeFocused();
+    await check(page);
+    await page.getByText("Cancel", { exact: true }).click();
     await change.click();
     await page.getByText("Books borrowed by day", { exact: true }).click();
     await page.getByText("View data").click();

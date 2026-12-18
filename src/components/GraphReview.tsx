@@ -1,17 +1,24 @@
 import { useLayoutEffect, useRef, useState } from "react";
+import type { Draft } from "../server/draft";
 import type { Graph } from "../graph/schema";
 import { readDraft } from "../graph/review";
 
 type Props = {
-  initial?: Graph;
+  initial?: Graph | Draft;
+  warnings?: Record<string, string>;
   onConfirm: (graph: Graph) => void;
   onCancel: () => void;
 };
-export default function GraphReview({ initial, onConfirm, onCancel }: Props) {
+export default function GraphReview({
+  initial,
+  warnings = {},
+  onConfirm,
+  onCancel,
+}: Props) {
   const [kind, setKind] = useState(initial?.kind ?? "line");
   const nextId = useRef(8);
   const [rows, setRows] = useState<
-    Array<{ id: number; x: string | number; y: string | number }>
+    Array<{ id: number; x: string | number | null; y: string | number | null }>
   >(
     () =>
       initial?.points.map((point, id) => ({ id, ...point })) ?? [
@@ -24,24 +31,27 @@ export default function GraphReview({ initial, onConfirm, onCancel }: Props) {
   function field(
     key: string,
     label: string,
-    value: string | number = "",
+    value: string | number | null = "",
     numeric = false,
+    warningKey = key,
   ) {
     names[key] = label;
+    const warning = warnings[warningKey];
+    const message = errors[key] || warning;
     return (
       <label>
         {label}
         <input
           id={key}
           name={key}
-          defaultValue={value}
+          defaultValue={value ?? ""}
           inputMode={numeric ? "decimal" : "text"}
           aria-invalid={!!errors[key]}
-          aria-describedby={errors[key] ? key + "-error" : undefined}
+          aria-describedby={message ? key + "-error" : undefined}
         />
-        {errors[key] && (
+        {message && (
           <span className="error" id={key + "-error"}>
-            ⚠ {errors[key]}
+            ⚠ {message}
           </span>
         )}
       </label>
@@ -107,12 +117,14 @@ export default function GraphReview({ initial, onConfirm, onCancel }: Props) {
                 (index + 1),
               row.x,
               kind === "line",
+              "points." + row.id + ".x",
             )}
             {field(
               "points." + index + ".y",
               "Vertical value " + (index + 1),
               row.y,
               true,
+              "points." + row.id + ".y",
             )}
             <button
               type="button"

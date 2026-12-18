@@ -3,9 +3,9 @@
 
 GraphSense is a ZuraHack project for blind and low-vision learners practising secondary-school maths in Nigeria. A teacher or learner checks a graph once. The same values drive spoken navigation, pitch, a tactile model and a reusable board exercise.
 
-**Current stage** · Graph review and listening are available locally. Photos, tactile exports and practice are planned.
+**Current stage** · Graph review, listening and optional photo transcription are available locally. Tactile exports and practice are planned.
 
-With Node.js 24 and npm 11, run `npm ci`, then `npm run dev`. Open [localhost:3000](http://localhost:3000). No credentials are needed. Choose **View data** to inspect or edit the tank, or **Change graph** to select another example or enter values. Changes stay in this tab until reload.
+With Node.js 24 and npm 11, run `npm ci`, then `npm run dev`. Open [localhost:3000](http://localhost:3000). Examples and manual entry need no credentials. Choose **View data** to inspect or edit the tank, or **Change graph** to select another example or enter values. Changes stay in this tab until reload.
 
 Choose **Play graph** to trace the whole graph. Space or Enter activates the focused button. Use the left and right arrow keys on player buttons to step through the values. **Repeat** replays one point. Turn **Speech** on for spoken steps using the browser voice. Speech starts off so screen readers can use the text announcement. Changing speed stops playback. Press Play graph to restart at the new speed.
 
@@ -41,3 +41,5 @@ The working name is shared with an unrelated [blockchain project](https://graphs
 Copy the empty variable from `.env.example` into an ignored `.env.local` and set `NOVITA_API_KEY` on the server. Restart Next.js after changing it. Without credentials, use examples or enter values. Never put a key in client code or commit it.
 
 Photo reading uses the [Novita API](https://api.novita.ai/openai/models) with `deepseek/deepseek-v4.1-flash-1214`. Each explicit send or retry may incur charges. Use cropped, non-personal charts only. GraphSense checks the decoded image, removes metadata and sends normalized JPEG pixels to Novita. Text visible in pixels remains visible. GraphSense does not log or store images or provider responses. Provider handling is separate. Cancel stops waiting and cannot recall an image already sent. Before public deployment, restrict access to this billable endpoint.
+
+Choose **Change graph → Upload photo** and preview a cropped chart. **Send to Novita** starts extraction. Review the photo alongside the editable fields, correct any mistakes and choose **Confirm graph** before listening. A missing warning does not guarantee accuracy. **Retake** discards the photo draft. **Cancel** returns to the previous graph.

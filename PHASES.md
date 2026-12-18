@@ -98,7 +98,7 @@ Apply the review layout and pending states from design.md. Test cancellation and
 
   **Verify** · `npm test -- tests/unit/vision.test.ts`. Mock each response. Confirm image instructions cannot set reviewed status or trigger actions. Inspect browser bundle for credential leakage.
 
-- [ ] **P03C** · `feat(review): compare photo drafts with editable graph values`
+- [x] **P03C** · `feat(review): compare photo drafts with editable graph values`
 
   **Files** · `src/components/PhotoImport.tsx, src/components/GraphReview.tsx, src/app/page.tsx`
 

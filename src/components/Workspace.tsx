@@ -3,11 +3,12 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { examples, revision } from "../graph/review";
 import type { Graph } from "../graph/schema";
 import GraphReview from "./GraphReview";
+import PhotoImport from "./PhotoImport";
 import GraphFigure from "./GraphFigure";
 
 export default function Workspace() {
   const [current, setCurrent] = useState(() => revision(examples[0], 1));
-  const [mode, setMode] = useState<"view" | "edit" | "new">("view");
+  const [mode, setMode] = useState<"view" | "edit" | "new" | "photo">("view");
   const chooser = useRef<HTMLDialogElement>(null);
   const { graph, id } = current;
   const example = examples.findIndex((sample) => graph === sample);
@@ -60,6 +61,7 @@ export default function Workspace() {
         <button className="primary" onClick={() => show("new")}>
           Enter values
         </button>
+        <button onClick={() => show("photo")}>Upload photo</button>
         <button onClick={() => chooser.current?.close()}>Close</button>
       </dialog>
       <main id="graph" tabIndex={-1}>
@@ -71,6 +73,8 @@ export default function Workspace() {
             </p>
             <GraphFigure graph={graph} edit={() => show("edit")} />
           </section>
+        ) : mode === "photo" ? (
+          <PhotoImport onConfirm={confirm} onCancel={() => show("view")} />
         ) : (
           <GraphReview
             initial={mode === "edit" ? graph : undefined}

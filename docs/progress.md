@@ -6,7 +6,7 @@ The checkboxes in [PHASES.md](../PHASES.md) track chunk completion.
 |---|---|---|
 | P01 · Foundation and graph review | Verified | Review gate passed. See below |
 | P02 · Listening experience | Verified | Automated checks and owner sound confirmation below. |
-| P03 · Photo to checked data | In progress | See below |
+| P03 · Photo to checked data | Blocked | Software passed. Live draft accuracy count outstanding. |
 | P04 · Tactile and printable outputs | Pending | No checks run |
 | P05 · Reusable board and practice | Pending | No checks run |
 | P06 · Accessibility and release checks | Pending | No checks run |
@@ -67,3 +67,7 @@ An empty same-origin POST to 127.0.0.1:3198/api/extract returned 403 because Nex
 ### 2026-12-18 · P03 resume fix
 
 Production npm run test:e2e -- tests/e2e/player.spec.ts -g "delayed suspend" reproduced the race. npm run lint, npm run typecheck, npm test (31), npm run build, node scratch/check-client.cjs (10 clean scripts) and $env:PRODUCTION="1"; npm run test:e2e -- tests/e2e/player.spec.ts passed after transition tracking.
+
+### 2026-12-18 · P03C
+
+npm run test:e2e -- tests/e2e/import.spec.ts --max-failures=1 caught missing Upload photo. npm run test:e2e -- tests/e2e/import.spec.ts passed 5 including axe and keyboard. npm run test:e2e -- tests/e2e/responsive.spec.ts --max-failures=1 passed all 10 V10 sizes. npm run lint, npm run typecheck, npm test (31), npm run build, node scratch/check-client.cjs (10 scripts clean), $env:PRODUCTION='1'; npm run test:e2e passed 30 Chromium 161 checks after both regression fixes. Six initial scripts, 175235 compressed bytes and 587656 decoded. Browser photo calls mocked with key disabled. V4/V9 local cases cover consent, ambiguous draft, edit, retry, stale result rejection, cancellation, invalid upload, unavailable provider and manual entry. One authorized live tank draft passed schema validation in B, but pre-correction exact match count remains unverified. No second live call. Physical phones and real classroom photo accuracy untested.
