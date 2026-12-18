@@ -1,3 +1,4 @@
+import Practice from "./Practice";
 import Template from "./Template";
 import Player from "./Player";
 import { useEffect, useRef, useState } from "react";
@@ -74,7 +75,9 @@ export default function GraphFigure({
     y: vertical(y),
   }));
   const active = positions[selected];
-  const player = useRef<{ step: (index: number) => void }>(null);
+  const player = useRef<{ step: (index: number) => void; stop: () => void }>(
+    null,
+  );
   const guide = useRef<SVGGElement>(null);
   function draw(index: number, fraction: number) {
     const marker = guide.current;
@@ -128,18 +131,34 @@ export default function GraphFigure({
         </details>
       </div>
       <nav aria-label="Output mode">
-        {["listen", "tactile"].map((item) => (
+        {["listen", "tactile", "practice"].map((item) => (
           <button
             key={item}
             aria-pressed={mode === item}
-            onClick={() => setMode(item)}
+            onClick={() => {
+              player.current?.stop();
+              setMode(item);
+            }}
           >
-            {item === "listen" ? "Listen" : "Tactile"}
+            {item === "listen"
+              ? "Listen"
+              : item === "tactile"
+                ? "Tactile"
+                : "Practice"}
           </button>
         ))}
       </nav>
-      <div role="region" aria-label={mode === "listen" ? "Listen" : "Tactile"}>
-        {mode === "listen" ? (
+      <div
+        role="region"
+        aria-label={
+          mode === "listen"
+            ? "Listen"
+            : mode === "tactile"
+              ? "Tactile"
+              : "Practice"
+        }
+      >
+        {mode !== "tactile" ? (
           <>
             <figure>
               <strong>{caption(graph.y)}</strong>
@@ -305,6 +324,12 @@ export default function GraphFigure({
               select={select}
               draw={draw}
             />
+            {mode === "practice" && (
+              <Practice
+                graph={graph}
+                stopPlayback={() => player.current?.stop()}
+              />
+            )}
           </>
         ) : (
           <Template graph={graph} />

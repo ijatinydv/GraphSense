@@ -88,3 +88,28 @@ test("off-grid values block instructions and zero bars remain present", async ({
     }
   }
 });
+test("repeating text updates the live region when speech is unavailable", async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(window, "speechSynthesis", { value: undefined }),
+  );
+  await page.goto("/");
+  await page.getByRole("button", { name: "Tactile", exact: true }).click();
+  const repeat = page.getByRole("button", { name: "Repeat step" });
+  await repeat.click();
+  const first = await page
+    .locator(".board-guide [role=status] span")
+    .elementHandle();
+  await repeat.click();
+  expect(await first!.evaluate((element) => element.isConnected)).toBe(false);
+  await expect(page.locator(".board-guide [role=status]")).toContainText(
+    "Step 1",
+  );
+  await page.getByRole("button", { name: "Board speech off" }).click();
+  await repeat.click();
+  await expect(page.locator(".board-guide [role=alert]")).toContainText(
+    "Speech is unavailable",
+  );
+  await expect(page.locator(".board-step")).toContainText("lower left");
+});

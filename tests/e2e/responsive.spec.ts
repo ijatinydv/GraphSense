@@ -60,6 +60,20 @@ for (const [width, height] of [
       await page.getByRole("button", { name: "Stop" }).click();
     }
     await check(page);
+    await page.getByRole("button", { name: "Practice", exact: true }).click();
+    await expect(page.locator(".practice")).toContainText("greatest volume");
+    await check(page);
+    await page.getByRole("button", { name: "Check answer" }).click();
+    await expect(page.locator(".practice [role=alert]")).toBeVisible();
+    await check(page);
+    await page.getByLabel("Minute").fill("2");
+    await page.getByRole("button", { name: "Check answer" }).click();
+    await expect(page.locator(".practice [role=status]")).toContainText(
+      "does not match",
+    );
+    await check(page);
+    await page.getByRole("button", { name: "Try again" }).click();
+    await expect(page.getByLabel("Minute")).toBeFocused();
     await page.getByRole("button", { name: "Tactile", exact: true }).click();
     await check(page);
     await expect(page.locator(".paper svg")).toBeHidden();
@@ -149,5 +163,15 @@ for (const [width, height] of [
         }),
       )
       .toBe(true);
+    await page.getByRole("button", { name: "Tactile", exact: true }).click();
+    for (let step = 0; step < 3; step++)
+      await page.getByRole("button", { name: "Next board step" }).click();
+    await expect(page.locator(".board-step")).toContainText(
+      "SchoolLibraryWithAnExtremelyLongCategoryName1",
+    );
+    await check(page);
+    await page.getByRole("button", { name: "Practice", exact: true }).click();
+    await expect(page.locator(".practice")).toContainText("original examples");
+    await check(page);
   });
 }

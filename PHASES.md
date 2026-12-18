@@ -154,7 +154,7 @@ Keep the selected graph and point across mode changes. Test long instructions an
 
   **Verify** · `npm test -- tests/unit/board.test.ts`. Compare all five tank placements to hardware/README.md. Block off-grid placements. Preserve empty Tuesday in books.
 
-- [ ] **P05B** · `feat(practice): separate graph exploration from answer feedback`
+- [x] **P05B** · `feat(practice): separate graph exploration from answer feedback`
 
   **Files** · `src/practice/exercises.ts, src/components/Practice.tsx, src/app/page.tsx`
 

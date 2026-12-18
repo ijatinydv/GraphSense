@@ -17,7 +17,7 @@ type Props = {
   selected: number;
   select: (index: number) => void;
   draw: (index: number, fraction: number) => void;
-  ref: Ref<{ step: (index: number) => void }>;
+  ref: Ref<{ step: (index: number) => void; stop: () => void }>;
 };
 
 export default function Player({ graph, selected, select, draw, ref }: Props) {
@@ -97,7 +97,7 @@ export default function Player({ graph, selected, select, draw, ref }: Props) {
       });
     } else announce(message);
   }
-  useImperativeHandle(ref, () => ({ step }));
+  useImperativeHandle(ref, () => ({ step, stop }));
 
   function toggle() {
     if (state === "playing") {

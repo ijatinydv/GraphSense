@@ -3,7 +3,7 @@
 
 GraphSense is a ZuraHack project for blind and low-vision learners practising secondary-school maths in Nigeria. A teacher or learner checks a graph once. The same values drive spoken navigation, pitch, a tactile model and a reusable board exercise.
 
-**Current stage** · Graph review, listening and optional photo transcription are available locally. Scaled paper templates, STL exports and an optional 3D preview are available. Practice is planned.
+**Current stage** · Graph review, listening and optional photo transcription are available locally. Scaled paper templates, STL exports and an optional 3D preview are available. Reusable board instructions and two sample practice exercises are available.
 
 With Node.js 24 and npm 11, run `npm ci`, then `npm run dev`. Open [localhost:3000](http://localhost:3000). Examples and manual entry need no credentials. Choose **View data** to inspect or edit the tank, or **Change graph** to select another example or enter values. Changes stay in this tab until reload.
 
@@ -49,3 +49,9 @@ Choose **Change graph → Upload photo** and preview a cropped chart. **Send to 
 Choose **Tactile**, then **Generate STL** and **Download STL** for a raised graph tile. Open the STL in your printer’s slicer, confirm millimetres and place the flat base on the build plate. Inspect the layers and export the printer-specific instructions using the correct printer and material profile. A slicer is required between the model and the printer.
 
 The STL is a single solid built locally in a worker. **Show 3D model** loads the optional preview. Drag to orbit the model, including above and below the tile, and scroll to zoom. Touch users can drag and pinch. Focus the model for Shift + arrow rotation, +/− zoom and Home to restore the view. Downloads remain available without WebGL. The prototype is 150 × 120 mm with a 2 mm base. Check the file in a slicer before printing. Physical print quality and tactile-reader usability are unverified. The coordinate key explains how to orient and explore the raised graph. An optional craft outline supports handmade raised diagrams.
+
+### Board guidance and practice
+
+In **Tactile**, **Build on a reusable board** gives one construction step at a time. Use Previous step, Next step and Repeat step, with optional Board speech. Exact placement uses the graph ticks. Off-grid values block placement instructions instead of rounding. Zero bars retain a baseline marker. The STL workflow remains the primary tactile output.
+
+In **Practice**, explore the same graph with the player, enter a numeric answer and choose **Check answer**. **Try again** clears feedback and returns focus to the answer field. Questions are provided for the unchanged Water in a tank and Books borrowed by day examples. Editing the graph clears the attempt and requires selecting the original example again for its question. No construction guidance or derived answer is shown before submission. Physical board usability and learner outcomes remain unverified.

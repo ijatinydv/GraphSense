@@ -515,3 +515,17 @@ nav button[aria-pressed="true"] {
   line-height: 1.5;
   color: var(--ink);
 }
+.practice {
+  margin-block: 24px;
+  padding-block: 16px;
+  border-top: 1px solid var(--border);
+}
+.answer-field {
+  max-width: 20rem;
+}
+.practice button {
+  margin-top: 12px;
+}
+.practice [role="status"]:empty {
+  margin: 0;
+}

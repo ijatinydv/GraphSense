@@ -8,7 +8,7 @@ The checkboxes in [PHASES.md](../PHASES.md) track chunk completion.
 | P02 · Listening experience | Verified | Automated checks and owner sound confirmation below. |
 | P03 · Photo to checked data | Verified | Improved prompt matched the original tank fixture. See phase summary. |
 | P04 · Tactile and printable outputs | Verified | Software gate passed. Slicing and physical printing unverified. |
-| P05 · Reusable board and practice | Pending | No checks run |
+| P05 · Reusable board and practice | Verified | Software checks passed. Physical board and learner validation unverified. |
 | P06 · Accessibility and release checks | Pending | No checks run |
 | P07 · Demo and submission package | Pending | No checks run |
 
@@ -93,3 +93,15 @@ P04A layout.test.ts first failed on missing implementation. P04B solid.test.ts f
 npm run lint, npm run typecheck, npm test (54), npm run build passed. npm run test:e2e -- tests/e2e/responsive.spec.ts passed all ten viewports after fixing mode resize and short-phone player layout. The final production command $env:PRODUCTION='1'; npm run test:e2e passed 35 Chromium 161 tests including five preview open/close cycles, keyboard controls, WebGL-off STL download, print media dimensions, stale-job cancellation, corrected mesh regression and paper-only resource requests. Independent Three.js STL parsing checked positive volume, two faces per welded edge and 150 × 120 × 5 mm bounds for tank and books. Manifold checked a single connected component. Initial JS transfer was 179661 encoded bytes (598608 decoded, seven scripts), within 220 KiB. node scratch/capture-tactile.cjs captured the screen and generated a PDF. Screen inspected, automated print media dimensions passed. No CAD/WASM requested for paper mode.
 
 Slicer inspection, physical 100% print, NVDA, real browser zoom, phone hardware and tactile-reader validation remain unverified. These are not software failures and no physical usability claim is made. Board narration and practice remain Phase 5 work.
+
+### 2026-12-18 · Phase 5 software verification
+
+Merged and pushed the prior tactile branch to main at baa1c86 before starting codex/board-practice. No live API calls were made. Existing slicer, physical printing and tactile-reader gaps remain unverified.
+
+P05A npm test -- tests/unit/board.test.ts first failed on the missing module, then passed all four cases. Tank placements independently match hardware/README.md (0,1), (1,2), (2,2), (3,4), (4,3). Off-grid values block placement without rounding. Books retains Tuesday at row zero and never connects adjacent bars. Shared narration cancels previous speech on step changes, mode changes, edit, page hide and unmount. Text repeat updates its live region even without a speech voice. Lint and typing findings in the new speech ownership and test fixture narrowing were corrected. npm run lint, npm run typecheck, npm test (58) and npm run build passed. Production board, player and responsive tests passed 21 checks before the A commit.
+
+P05B npm test -- tests/unit/exercises.test.ts failed on the missing module, and the initial practice browser test failed on the absent Practice mode. Implemented two exercises bound to the exact original reviewed data. The tank answer is minute 3; Wednesday is 6 books. Graph and player remain available without board coaching. Feedback is generated only on submission. Retry clears the answer and focuses its field. Edits remove stale questions and results. The books browser locator was narrowed to distinguish the answer field from the graph label.
+
+Final npm run lint, npm run typecheck, npm test (62), npm run build passed. $env:PRODUCTION='1'; npm run test:e2e passed all 43 Chromium 161 production checks, including ten viewport sizes, question errors and feedback, long category board steps, keyboard-only practice, selected-point persistence, cancellation, absence of pre-submit derived hints in text/accessibility tree and speech, missing speech support, and graph revision reset. Axe found no violations in the tested practice state. Initial scripts measured 182113 encoded bytes and 606714 decoded bytes across seven requests, within 220 KiB. No dependencies were added. Routine browser requests use mocked photo responses and a disabled provider key.
+
+V6 instruction derivation and V7 software behavior pass. Actual board construction by a learner or teacher, NVDA narration, real phone keyboards, real browser zoom and learning outcomes remain unverified. No physical or learner validation inferred from automation. Phase 6 accessibility and release work has not started.
