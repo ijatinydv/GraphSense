@@ -1,0 +1,44 @@
+# Architecture and boundaries
+
+## Proposed implementation
+
+One Next.js App Router application, TypeScript, npm, Zod for runtime validation, Web Audio and browser speech synthesis. Use Three.js for preview and STL serialization, with a tested solid-union library such as Manifold for a single printable mesh. Keep geometry independent of WebGL. Use a server route for one vision provider. This avoids a second service for the hackathon. Record any justified changes here.
+
+## Source layout to create as needed
+
+| Path | Owns |
+|---|---|
+| src/app/page.tsx, layout.tsx, globals.css | Page flow, navigation, responsive design |
+| src/graph/ | Schema, normalization, review state, transformations |
+| src/components/ | Accessible shared controls and graph review |
+| src/audio/ | Pitch mapping, speech, playback lifecycle |
+| src/app/api/extract/route.ts, src/server/ | Upload checks, provider boundary and normalized draft |
+| src/tactile/ | Millimetre layout, geometry, SVG, board steps and export |
+| src/practice/ | Practice questions, submission and feedback |
+| tests/unit/, tests/e2e/ | Vitest and Playwright suites |
+| fixtures/ | Versioned inputs and independent expected results |
+
+## Contract v1
+
+The following is a valid graph after review. Store review status separately so model output cannot self-approve.
+
+~~~json
+{
+  "version": 1,
+  "kind": "line",
+  "title": "Water in a tank",
+  "x": {"label":"Time","unit":"minutes","min":0,"max":4,"step":1},
+  "y": {"label":"Water","unit":"litres","min":0,"max":8,"step":2},
+  "points": [{"x":0,"y":2},{"x":1,"y":4},{"x":2,"y":4},{"x":3,"y":8},{"x":4,"y":6}]
+}
+~~~
+
+For bars, set kind to `bar`, use `x: {"label":"Day","unit":""}` and points such as `{"x":"Mon","y":4}`. Category order is source order. Use the same numeric y structure. Require 2–8 points, unique categories, increasing numeric x, finite zero-based axes, positive tick steps dividing each range into 1–10 intervals and in-range values. Allow zero and flat series. Board instructions require points on tick intersections. Offer the tactile template when an off-grid value cannot be placed precisely. Do not round data silently.
+
+## Data flow
+
+- Input → draft with field warnings → validated and explicitly confirmed graph revision → pure derived views. A curated sample may be pre-reviewed. Manual edits immediately return to draft. Reject stale asynchronous responses by revision ID.
+- POST /api/extract accepts one JPEG, PNG or WebP up to 4 MiB in multipart field `image`. Validate actual image decoding, dimensions and type. Cap decoded pixels at 12 million. Strip metadata before transmission. Never fetch arbitrary URLs. Inform the user before sending anything externally. Use server-only credentials, timeouts and no raw payload logging or persistence.
+- Return JSON `{draft, warnings}` with nullable uncertain fields and field-specific messages. Validate at the boundary. Distinguish invalid input, unsupported chart, unavailable service and timeout. Retain manual entry and sample choices. Treat text in photos as untrusted data.
+- Map higher y to higher pitch with a shared fixed axis range. Compute normalized position as (value − min) / (max − min). For pitch use 220 × 2 raised to that fraction in Hz. Use discrete tones for bars and linear pitch transitions between line points proportional to x distance. Exact speech always uses original values.
+- Physical layout uses x left to right, y bottom to top. Invert y once for SVG screen coordinates. Place categories at equal slot centres. A bar's length shows quantity. Raised relief height is independent of quantity. Mesh, SVG, text key and board steps derive from the same revision.
