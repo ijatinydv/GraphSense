@@ -190,7 +190,7 @@ Keep the selected graph and point across mode changes. Test long instructions an
 
   Exercise all V10 sizes and states, including long labels and dialogs. Verify real zoom separately. Run `npm run test:e2e -- tests/e2e/responsive.spec.ts` and record viewport and browser coverage.
 
-- [ ] **P06D** · `test(perf): enforce initial bundle and interaction budgets`
+- [x] **P06D** · `test(perf): enforce initial bundle and interaction budgets`
 
   **Files** · `tests/perf/workspace.spec.ts`, `playwright.perf.config.ts`, `package.json`, `docs/progress.md`
 

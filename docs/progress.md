@@ -9,7 +9,7 @@ The checkboxes in [PHASES.md](../PHASES.md) track chunk completion.
 | P03 · Photo to checked data | Verified | Improved prompt matched the original tank fixture. See phase summary. |
 | P04 · Tactile and printable outputs | Verified | Software gate passed. Slicing and physical printing unverified. |
 | P05 · Reusable board and practice | Verified | Software checks passed. Physical board and learner validation unverified. |
-| P06 · Accessibility and release checks | Pending | No checks run |
+| P06 · Accessibility and release checks | Blocked | Automated chunks verified. Manual NVDA and device/physical checks remain open. |
 | P07 · Demo and submission package | Pending | No checks run |
 
 ## Recording rules
@@ -105,3 +105,38 @@ P05B npm test -- tests/unit/exercises.test.ts failed on the missing module, and 
 Final npm run lint, npm run typecheck, npm test (62), npm run build passed. $env:PRODUCTION='1'; npm run test:e2e passed all 43 Chromium 161 production checks, including ten viewport sizes, question errors and feedback, long category board steps, keyboard-only practice, selected-point persistence, cancellation, absence of pre-submit derived hints in text/accessibility tree and speech, missing speech support, and graph revision reset. Axe found no violations in the tested practice state. Initial scripts measured 182113 encoded bytes and 606714 decoded bytes across seven requests, within 220 KiB. No dependencies were added. Routine browser requests use mocked photo responses and a disabled provider key.
 
 V6 instruction derivation and V7 software behavior pass. Actual board construction by a learner or teacher, NVDA narration, real phone keyboards, real browser zoom and learning outcomes remain unverified. No physical or learner validation inferred from automation. Phase 6 accessibility and release work has not started.
+
+### 2026-12-18 · Phase 6 automated verification
+
+Branch codex/release-verification started from main at 74b67a3. No live provider calls were made. Photo responses were mocked and routine servers used an empty NOVITA_API_KEY. NVDA was absent from the checked Windows installation paths. The release exit gate remains open for the manual checks below.
+
+P06A initially failed on a serious axe label-content-name-mismatch for board buttons and on unchanged repeated-point announcements. Fixed the visible/spoken label mismatch in a separate commit, then refreshed the point live region on every manual repeat. npm run test:e2e -- tests/e2e/accessibility.spec.ts tests/e2e/player.spec.ts passed 12 production checks. Axe covered home, data, player options, practice errors/feedback, tactile, printer/craft disclosures, 3D preview, graph chooser, manual review errors and photo uncertainty. Keyboard and forced-colour focus passed at 360 px. These checks do not substitute for NVDA.
+
+P06B npm run test:e2e -- tests/e2e/journey.spec.ts passed both release journeys. Correcting minute 3 from 8 to 6 was verified independently in the table, SVG marker and template, exact speech, scheduled pitch, downloaded STL vertices and board row. Editing invalidated the outputs and original exercise. Provider downtime preserved the image and manual draft. Tracked-file privacy scan passed 90 files. node tests/scripts/audit-build.mjs passed all 18 browser scripts.
+
+A clean staged-tree snapshot in ignored scratch/phase6-clean-release had no .env.local. npm ci --offline installed 400 packages with zero reported vulnerabilities. npx playwright install chromium, npm run lint, npm run typecheck, npm test (62), npm run build, client audit and the production browser suite (49 at that stage) passed. TypeScript initially included 72 copied snapshot inputs. Excluding scratch reduced that count to zero. The snapshot also exposed Next.js choosing a parent lockfile. Explicit Turbopack and tracing roots were verified with normal and isolated-snapshot builds. Final production build and all 52 browser tests passed after the root fix.
+
+P06C npm run test:e2e -- tests/e2e/responsive.spec.ts tests/e2e/touch.spec.ts tests/e2e/zoom.spec.ts passed 14 checks. All ten V10 sizes, first-screen controls, review errors, long categories, practice feedback, tactile controls, emulated touch and reduced-motion guide behavior passed. A local extension in a temporary Chromium profile applied real tab zoom. At 200% the viewport was 640 CSS px with DPR 2; at 400% it was 320 CSS px with DPR 4, starting from 1280 px. All implemented modes and dialogs remained usable without horizontal overflow. Real phone keyboard behavior remains unverified.
+
+P06D npm run test:perf initially failed because the script was absent. Added the independent production-only config, instrumentation and durable reports. A focused lifecycle rerun caught a fixed wall-clock wait racing the audio clock. Waiting for actual player completion preserved the strict cleanup assertions and passed. Final npm run test:perf passed all five checks on the restarted production build. Raw Chrome traces, metrics and failure traces stay under ignored scratch/performance and test-results. Trace markers separate steady playback from model work.
+
+Final verification commands npm run lint, npm run typecheck, npm test (62), npm run build, production npm run test:e2e (52), node tests/scripts/audit-build.mjs (18 scripts) and npm run test:perf (5) passed. Hardware was Windows with an Intel Core i5-1155G7, Node 24.14.1 and Chromium 161.0.8219.4. Final measured app commit was 8804dc8, build 2sgpMrTBaZ9dPnBMUctWU.
+
+| Profile | Cold LCP runs, ms | Median / worst, ms | CLS per run | Encoded / decoded JS bytes |
+|---|---|---|---|---|
+| 1366×768, unthrottled | 172, 116, 76 | 116 / 172 | 0.000260 | 182136 / 606846 |
+| 390×844, 4× CPU, 1.6 Mbps down, 750 Kbps up, 150 ms latency | 508, 564, 600 | 564 / 600 | 0.000508 | 182136 / 606846 |
+
+Cache was disabled in fresh browser contexts without extensions. No failed resource requests or initial CAD/WASM/vision modules were found. The 220 KiB JavaScript, 2.5 s median LCP and 0.1 CLS budgets passed. Across 30 control interactions per CPU profile, normal p95 was 24 ms with a 216 ms maximum; 4× CPU p95 and maximum were 64 ms. Event Timing entries below 16 ms use 16 ms as a conservative upper bound. These laboratory results do not establish field percentiles.
+
+Steady playback had no task above 50 ms. The marked trace had a 1.627 ms maximum FunctionCall during the steady window. Twenty play/stop cycles left zero tones and guide frames. Five preview cycles left zero tracked GPU buffers or workers and made no idle draw calls. Worker-generation frame gaps peaked at 17.9 ms. Resource counters verify explicit cleanup, not browser garbage collection or user-perceived audio quality.
+
+| Remaining check | Status |
+|---|---|
+| NVDA narration, focus and duplication with a real screen reader | Unverified. NVDA unavailable here. |
+| Physical phone and on-screen keyboard | Unverified. Emulated touch and browser zoom passed. |
+| Slicer inspection, physical print and tactile-reader use | Unverified from previous phases. Digital STL checks passed. |
+| Physical reusable board construction and learner outcomes | Unverified. Instruction derivation and software flows passed. |
+| Real-visit Core Web Vitals and renewed human stutter/marker assessment | Unmeasured. Lab traces and earlier owner sound confirmation are recorded separately. |
+
+All four automated chunks are implemented. Required manual validation remains open, so Phase 6 is not marked fully verified. Phase 7 has not started.

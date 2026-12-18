@@ -29,3 +29,9 @@ Keep one current graph revision, one player and at most one active job per expen
 2. Capture three cold loads per profile at 1366 × 768 unthrottled and 390 × 844 with 4× CPU slowdown, 1.6 Mbps down, 750 Kbps up and 150 ms latency. Disable cache. Log each LCP, CLS and JS transfer, plus median and worst. Require median LCP ≤ 2.5 s and CLS ≤ 0.1 in each run. Record network failures separately.
 3. Inspect the production waterfall and build output for forbidden eager modules. Run the interaction sequence above. Trace a slow extraction, cancellation and model generation while navigating the page. Confirm pending feedback renders promptly and existing controls remain usable.
 4. Prefer a real phone check in addition to emulation. Store a concise results table in docs/progress.md. Keep large traces outside Git. Document device gaps and missed budgets, fix the largest measured cause and retest. Never label emulated results as field data.
+
+## Implemented lab harness
+
+npm run test:perf runs the production checks in playwright.perf.config.ts independently of the development suite. See tests/README.md for the server command and measurement method. Keep the same checkout and build for the server and test runner.
+
+Reports include the build ID, source commit, browser and CPU model. Raw Chrome timeline traces and JSON results are local artifacts outside Git. Steady playback excludes the initial 250 ms, while the interaction test includes first activation and reports its maximum. Resource counters verify explicit cleanup and idle behavior. Browser garbage collection remains outside these checks.

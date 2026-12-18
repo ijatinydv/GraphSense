@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:perf": "playwright test --config playwright.perf.config.ts",
     "diagnose:tank": "vitest run --config tests/diagnostics/vitest.config.mts"
   },
   "dependencies": {
