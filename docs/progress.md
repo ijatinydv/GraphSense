@@ -5,7 +5,7 @@ The checkboxes in [PHASES.md](../PHASES.md) track chunk completion.
 | Phase | Status | Evidence |
 |---|---|---|
 | P01 · Foundation and graph review | Verified | Review gate passed. See below |
-| P02 · Listening experience | Blocked | Software checks passed. Human listening check pending. |
+| P02 · Listening experience | Verified | Automated checks and owner sound confirmation below. |
 | P03 · Photo to checked data | Pending | No checks run |
 | P04 · Tactile and printable outputs | Pending | No checks run |
 | P05 · Reusable board and practice | Pending | No checks run |
@@ -43,3 +43,7 @@ npm run test:e2e -- tests/e2e/review.spec.ts -g "new row" failed with no focus b
 npm run test:e2e -- tests/e2e/player.spec.ts --max-failures=1 first failed on missing Play graph. Fixed phone overflow, hidden marker measurement and singular speech. npm run lint, npm run typecheck, npm test (16), npm run test:e2e -- tests/e2e/player.spec.ts tests/e2e/responsive.spec.ts (16), npm run build and $env:PRODUCTION='1'; npm run test:e2e (23) passed. V1/V3 and keyboard V8 automation covered native activation, arrows, repeat, stop, all examples, no speech, reduced motion, page exit, 20 oscillator disconnect cycles, real Web Audio frequency samples and mocked speech cancellation. V10 ten sizes, four first-screen targets in idle/play/pause.
 
 V11 Chromium 161.0.8219.4 on Windows i5-1155G7, 173539 encoded JS bytes, 582521 decoded, six scripts. Local diagnostic node scratch/listen.cjs (untracked) on 1366x768 production, Event Timing maxima by interaction ID, one play plus 29 alternating previous/next clicks per profile. Nearest-rank p95 16 ms normal and 4x CPU. First play outlier 200 ms with a 191 ms long task. Two timed repeats found a 133 ms task ending at click dispatch and no long task respectively. No steady playback long tasks observed. Lab only. P02B software passed. Phase gate still open until someone hears the output and records browser, stutter, pitch, marker alignment and speech behaviour.
+
+### 2026-12-18 · P02 listening
+
+Owner confirmed that sound works after testing. Chromium 161 was used for automated checks. The owner did not specify a browser or separately rate speech, stutter or synchronization. No learner validation inferred. Checked the PHASES.md link with Test-Path PHASES.md.
