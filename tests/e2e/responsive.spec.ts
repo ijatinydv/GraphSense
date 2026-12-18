@@ -175,3 +175,19 @@ for (const [width, height] of [
     await check(page);
   });
 }
+test("reduced motion steps the guide at points in forced colours", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce", forcedColors: "active" });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Play graph", exact: true }).click();
+  const guide = page.locator("[data-guide]");
+  await expect(guide).toHaveCount(1);
+  const first = await guide.getAttribute("transform");
+  await page.waitForTimeout(200);
+  await expect(guide).toHaveAttribute("transform", first!);
+  await expect(page.locator("output")).toContainText("Point 2");
+  expect(await guide.getAttribute("transform")).not.toBe(first);
+  await page.getByRole("button", { name: "Stop", exact: true }).click();
+  await expect(page.locator("[data-guide]")).toHaveCount(0);
+});

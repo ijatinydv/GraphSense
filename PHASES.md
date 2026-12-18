@@ -184,7 +184,7 @@ Keep the selected graph and point across mode changes. Test long instructions an
 
   **Verify** · `npm run test:e2e -- tests/e2e/journey.spec.ts`. Run all commands in tests/README.md from a clean checkout. Compare the changed value in V2 to every derived output. Check no private data is tracked.
 
-- [ ] **P06C** · `test(layout): verify reflow and player visibility across screen sizes`
+- [x] **P06C** · `test(layout): verify reflow and player visibility across screen sizes`
 
   **Files** · `tests/e2e/responsive.spec.ts`, `docs/progress.md`
 
