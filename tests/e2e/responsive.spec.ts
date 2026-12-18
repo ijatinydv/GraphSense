@@ -63,6 +63,16 @@ for (const [width, height] of [
     await page.getByRole("button", { name: "Tactile", exact: true }).click();
     await check(page);
     await expect(page.locator(".paper svg")).toBeVisible();
+    await page.getByText("Generate STL", { exact: true }).click();
+    await expect(page.getByText("Download STL", { exact: true })).toBeVisible({
+      timeout: 60000,
+    });
+    await page.getByRole("button", { name: "Show 3D model" }).click();
+    await expect(
+      page.getByRole("button", { name: "Reset view" }),
+    ).toBeVisible();
+    await check(page);
+    await page.getByRole("button", { name: "Close 3D model" }).click();
     await page.getByRole("button", { name: "Listen", exact: true }).click();
     const change = page.getByRole("button", { name: "Change graph" });
     await change.click();

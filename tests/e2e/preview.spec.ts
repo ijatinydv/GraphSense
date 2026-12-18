@@ -2,7 +2,8 @@ import { test, expect } from "@playwright/test";
 test("STL and paper work without WebGL", async ({ page }) => {
   await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.getContext = function (this:HTMLCanvasElement,
+    HTMLCanvasElement.prototype.getContext = function (
+      this: HTMLCanvasElement,
       type: string,
       ...args: unknown[]
     ) {
@@ -19,6 +20,9 @@ test("STL and paper work without WebGL", async ({ page }) => {
   const download = page.waitForEvent("download");
   await page.getByText("Download STL", { exact: true }).click();
   expect((await download).suggestedFilename()).toBe("graph.stl");
+  await page.getByRole("button", { name: "Show 3D model" }).click();
+  await expect(page.getByText(/3D preview is unavailable/)).toBeVisible();
+  await expect(page.getByText("Download STL", { exact: true })).toBeVisible();
 });
 test("editing cancels the pending worker and removes stale exports", async ({
   page,
@@ -37,4 +41,53 @@ test("editing cancels the pending worker and removes stale exports", async ({
   await expect(page.getByText("Download STL", { exact: true })).toBeVisible({
     timeout: 60000,
   });
+});
+test("preview loads on request and can be closed", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Tactile", exact: true }).click();
+  await page.getByText("Generate STL", { exact: true }).click();
+  await expect(page.getByText("Download STL", { exact: true })).toBeVisible({
+    timeout: 60000,
+  });
+  await page
+    .getByRole("button", { name: "Show 3D model" })
+    .click({ timeout: 2000 });
+  await expect(page.getByRole("button", { name: "Reset view" })).toBeVisible();
+  for (const name of ["Rotate left", "Zoom in", "Reset view"])
+    await page.getByRole("button", { name }).press("Enter");
+  await page.getByRole("button", { name: "Close 3D model" }).click();
+  await expect(page.locator("canvas")).toHaveCount(0);
+});
+test("five preview lifecycles retain no canvas and printing keeps real dimensions", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Tactile", exact: true }).click();
+  await page.getByText("Generate STL", { exact: true }).click();
+  await expect(page.getByText("Download STL", { exact: true })).toBeVisible({
+    timeout: 60000,
+  });
+  for (let i = 0; i < 5; i++) {
+    await page.getByRole("button", { name: "Show 3D model" }).click();
+    await expect(page.locator("canvas")).toHaveCount(1);
+    await page.getByRole("button", { name: "Close 3D model" }).click();
+    await expect(page.locator("canvas")).toHaveCount(0);
+  }
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator(".paper svg")).toHaveCSS("width", /566.9/);
+  await expect(page.getByText("Generate STL", { exact: true })).toHaveCount(0);
+  await expect(page.locator(".solid-export")).toBeHidden();
+});
+test("paper mode never requests the solid worker or WASM", async ({ page }) => {
+  const requests: string[] = [];
+  page.on("request", (request) => requests.push(request.url()));
+  await page.goto("/");
+  await page.getByRole("button", { name: "Tactile", exact: true }).click();
+  await page.waitForLoadState("networkidle");
+  expect(
+    requests.some(
+      (url) => url.includes(".wasm") || url.includes("solid.worker"),
+    ),
+  ).toBe(false);
+  await expect(page.locator("canvas")).toHaveCount(0);
 });

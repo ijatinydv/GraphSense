@@ -6,8 +6,8 @@ The checkboxes in [PHASES.md](../PHASES.md) track chunk completion.
 |---|---|---|
 | P01 · Foundation and graph review | Verified | Review gate passed. See below |
 | P02 · Listening experience | Verified | Automated checks and owner sound confirmation below. |
-| P03 · Photo to checked data | Blocked | Local checks passed. Latest Novita response contained a null draft. Accuracy unmeasured. |
-| P04 · Tactile and printable outputs | Pending | No checks run |
+| P03 · Photo to checked data | Verified | Improved prompt matched the original tank fixture. See phase summary. |
+| P04 · Tactile and printable outputs | Verified | Software gate passed. Slicing and physical printing unverified. |
 | P05 · Reusable board and practice | Pending | No checks run |
 | P06 · Accessibility and release checks | Pending | No checks run |
 | P07 · Demo and submission package | Pending | No checks run |
@@ -83,3 +83,13 @@ One authorized tank request via npx vitest run --config scratch/live.config.mjs 
 ### 2026-12-18 · P03 updated key
 
 Ran npx vitest run --config scratch/live.config.mjs --reporter verbose once with the updated local key and original tank PNG. Novita returned HTTP 200 with a null draft. GraphSense returned 422 as designed for unsupported or uncertain inputs. The known supported chart yielded no points to score. Live test failed in 11.88 s. No automatic retries. Checked the PHASES.md link with Test-Path PHASES.md.
+
+### 2026-12-18 · Phase 4 software verification
+
+Prior gate evidence was inspected in scratch/tank-1797581812191.json. The authorized improved-prompt Novita tank test matched 23/23 scalar fields, including 10/10 coordinates, in 10038 ms. No API calls were made during Phase 4.
+
+P04A layout.test.ts first failed on missing implementation. P04B solid.test.ts first failed on missing implementation and then caught a disconnected base, which was corrected before export. P04C preview browser test caught the missing preview controls. All were rerun successfully. Implemented one shared 150 × 120 mm layout, a 2 mm rounded base, distinct axes and trace, orientation marker, zero-bar markers, escaped SVG and coordinate key. Generation and WASM run only in a cancellable worker. Three.js loads when the preview opens. Its mesh is the exported mesh.
+
+npm run lint, npm run typecheck, npm test (54), npm run build passed. npm run test:e2e -- tests/e2e/responsive.spec.ts passed all ten viewports after fixing mode resize and short-phone player layout. The final production command $env:PRODUCTION='1'; npm run test:e2e passed 35 Chromium 161 tests including five preview open/close cycles, keyboard controls, WebGL-off STL download, print media dimensions, stale-job cancellation, corrected mesh regression and paper-only resource requests. Independent Three.js STL parsing checked positive volume, two faces per welded edge and 150 × 120 × 5 mm bounds for tank and books. Manifold checked a single connected component. Initial JS transfer was 179661 encoded bytes (598608 decoded, seven scripts), within 220 KiB. node scratch/capture-tactile.cjs captured the screen and generated a PDF. Screen inspected, automated print media dimensions passed. No CAD/WASM requested for paper mode.
+
+Slicer inspection, physical 100% print, NVDA, real browser zoom, phone hardware and tactile-reader validation remain unverified. These are not software failures and no physical usability claim is made. Board narration and practice remain Phase 5 work.

@@ -469,3 +469,18 @@ nav button[aria-pressed="true"] {
 .player-options summary {
   margin-bottom: 4px;
 }
+.model-preview canvas {
+  display: block;
+  max-width: 100%;
+}
+.model-preview {
+  margin-block: 16px;
+}
+.solid-export {
+  margin-top: 24px;
+}
+@media print {
+  .solid-export {
+    display: none !important;
+  }
+}

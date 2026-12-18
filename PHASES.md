@@ -130,7 +130,7 @@ Place model generation in src/tactile/solid.worker.ts and load the preview only 
 
   **Verify** · `npm test -- tests/unit/solid.test.ts`. Check V5 on both chart types. Reject empty, disconnected or invalid meshes with an actionable message.
 
-- [ ] **P04C** · `feat(preview): add keyboard controlled tactile model inspection`
+- [x] **P04C** · `feat(preview): add keyboard controlled tactile model inspection`
 
   **Files** · `src/components/ModelPreview.tsx, src/app/page.tsx`
 

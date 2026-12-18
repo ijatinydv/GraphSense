@@ -1,9 +1,15 @@
+import dynamic from "next/dynamic";
+const ModelPreview = dynamic(() => import("./ModelPreview"), {
+  ssr: false,
+  loading: () => <p role="status">Loading preview…</p>,
+});
 import { useEffect, useRef, useState } from "react";
 import type { Graph } from "../graph/schema";
 import type { MeshData } from "../tactile/solid";
 
 export default function SolidExport({ graph }: { graph: Graph }) {
   const worker = useRef<Worker | null>(null);
+  const [preview, setPreview] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<{ url: string; mesh: MeshData }>();
@@ -84,6 +90,14 @@ export default function SolidExport({ graph }: { graph: Graph }) {
         <a className="download" href={result.url} download="graph.stl">
           Download STL
         </a>
+      )}
+      {result && (
+        <>
+          <button onClick={() => setPreview(!preview)}>
+            {preview ? "Close 3D model" : "Show 3D model"}
+          </button>
+          {preview && <ModelPreview mesh={result.mesh} />}
+        </>
       )}
     </section>
   );

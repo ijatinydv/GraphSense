@@ -42,3 +42,14 @@ it("rejects empty meshes", () =>
   expect(() =>
     stl({ positions: new Float32Array(), indices: new Uint32Array() }),
   ).toThrow());
+it("a corrected peak changes the actual mesh and STL", async () => {
+  const before = await solid(examples[0]);
+  const after = await solid({
+    ...examples[0],
+    points: examples[0].points.map((p, index) => ({
+      ...p,
+      y: index === 3 ? 6 : p.y,
+    })),
+  } as (typeof examples)[0]);
+  expect(new Uint8Array(stl(before))).not.toEqual(new Uint8Array(stl(after)));
+});
