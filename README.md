@@ -19,6 +19,8 @@ GraphSense is a ZuraHack project for blind and low-vision learners practising se
 |---|---|
 | [PHASES.md](PHASES.md) | Ordered build checklist and completion tests |
 | [docs/architecture.md](docs/architecture.md) | Data contract, code layout and technical choices |
+| [docs/design.md](docs/design.md) | Final visual direction, component behaviour and responsive layouts |
+| [docs/performance.md](docs/performance.md) | Loading strategy, audio scheduling, workers and measurement budgets |
 | [docs/verification.md](docs/verification.md) | Test cases, manual checks and print validation |
 | [docs/research.md](docs/research.md) | Evidence, prior work and limits on claims |
 | [submission](submission/README.md) | Demo, write-up, credit and event checklist |

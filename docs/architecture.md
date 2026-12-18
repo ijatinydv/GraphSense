@@ -2,6 +2,8 @@
 
 ## Proposed implementation
 
+Use [design.md](design.md) for interaction and layout decisions and [performance.md](performance.md) for rendering, scheduling, resource ownership and production budgets. Keep the page shell server-rendered and use small client components for the interactive workspace.
+
 One Next.js App Router application, TypeScript, npm, Zod for runtime validation, Web Audio and browser speech synthesis. Use Three.js for preview and STL serialization, with a tested solid-union library such as Manifold for a single printable mesh. Keep geometry independent of WebGL. Use a server route for one vision provider. This avoids a second service for the hackathon. Record any justified changes here.
 
 ## Source layout to create as needed
