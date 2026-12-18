@@ -4,6 +4,8 @@ Work at this repository root. Read README.md, docs/idea.md, docs/architecture.md
 
 ## One phase per request
 
+Before implementing any phase, read [the design specification](docs/design.md) and [performance plan](docs/performance.md). Apply V10 to every new screen from its first commit. Check the relevant V11 budgets as features land. Record real evidence in the progress log. Keep the main graph visible and usable on short screens without blocking reflow or zoom.
+
 1. Run `git status --short --branch` and `git log -5 --oneline`. Preserve unrelated changes. Inspect the actual implementation before relying on checkboxes.
 2. Select the requested phase or the first unfinished one. Verify prerequisites. Reuse existing work. If a previous gate is incomplete, report the exact gap and fix it within scope before claiming dependent work.
 3. For each chunk, write the smallest relevant failing test, run it and confirm the failure reason. Implement, then rerun it and the checks in tests/README.md. For docs or setup, use direct inspection and command checks instead. No false green results from skipping tests.

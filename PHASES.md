@@ -10,6 +10,8 @@ Read [AGENTS.md](AGENTS.md) first. Use the executing-plans skill if available. W
 
 ## How to run a chunk
 
+Use [design.md](docs/design.md) and [performance.md](docs/performance.md) throughout. Add V10 cases to tests/e2e/responsive.spec.ts with every new screen, starting in P01A. Run `npm run test:e2e -- tests/e2e/responsive.spec.ts` before the corresponding UI commit. Use the full V11 protocol in P06 and check the initial load budget in P01, P02 and P04.
+
 1. Open the listed paths. Create missing files only as needed. Braces list alternative filenames in the same directory.
 2. Add a failing assertion for the stated outcome. Run the focused command shown and verify why it fails. Bootstrap tooling first in P01A. Use a manual checklist for documentation.
 3. Implement the smallest working change. Re-run that command and the [shared checks](tests/README.md). Review the diff and record actual evidence in [progress](docs/progress.md).
@@ -19,6 +21,8 @@ Read [AGENTS.md](AGENTS.md) first. Use the executing-plans skill if available. W
 **Priority under deadline pressure** · Protect the sample, real photo review, keyboard audio, tactile output and submission time. Use browser print for PDF. Skip cosmetic animation before cutting accessibility checks. Flag any scope change to the owner.
 
 ## P01 · Foundation and graph review
+
+In P01A establish the paper, ink, teal and type tokens in globals.css. Implement the sample-first shell and header. In P01C use src/components/GraphFigure.tsx for accessible responsive SVG, the data disclosure and zero-to-eight tick scale of the tank. Test long categories and focus return from Change graph. Reserve player space without shipping inert controls.
 
 **Outcome** · Open a labelled sample or enter a simple chart and correct its values.
 
@@ -50,6 +54,8 @@ Read [AGENTS.md](AGENTS.md) first. Use the executing-plans skill if available. W
 
 ## P02 · Listening experience
 
+Attach the player directly to the figure. Implement the ring, time guide and exact readout from one audio clock. Include pause, stop, speed, reduced motion and speech-off states. Verify the first-screen fit for the four sizes in design.md. Check that playback stops cleanly after 20 cycles.
+
 **Outcome** · Deliver the first working judge demo without an external API.
 
 - [ ] **P02A** · `feat(audio): map graph values and spacing to pitch and timing`
@@ -71,6 +77,8 @@ Read [AGENTS.md](AGENTS.md) first. Use the executing-plans skill if available. W
 **Exit gate** · V1, V3 and keyboard portion of V8 pass. Listen to real audio and record the browser used.
 
 ## P03 · Photo to checked data
+
+Apply the review layout and pending states from design.md. Test cancellation and stale results with a delayed response. Verify the photo and editable rows stack without clipped warnings or obscured buttons on mobile.
 
 **Outcome** · Extract a draft from a real photo with a transparent correction step.
 
@@ -102,6 +110,8 @@ Read [AGENTS.md](AGENTS.md) first. Use the executing-plans skill if available. W
 
 ## P04 · Tactile and printable outputs
 
+Place model generation in src/tactile/solid.worker.ts and load the preview only on demand. Confirm the production network trace excludes heavy modules on initial load and paper export. Test a revision change while the worker runs and ensure stale output is discarded.
+
 **Outcome** · Use one millimetre layout for an affordable template and a printable raised model.
 
 - [ ] **P04A** · `feat(tactile): generate scaled templates and an accessible key`
@@ -131,6 +141,8 @@ Read [AGENTS.md](AGENTS.md) first. Use the executing-plans skill if available. W
 **Exit gate** · V2 and V5. Check files in a slicer when available. Record untested physical outcomes explicitly.
 
 ## P05 · Reusable board and practice
+
+Keep the selected graph and point across mode changes. Test long instructions and keyboard-open answer entry. Practice must never expose the board coaching or derived answer.
 
 **Outcome** · Let learners construct a graph or solve an exercise without premature hints.
 
@@ -172,7 +184,19 @@ Read [AGENTS.md](AGENTS.md) first. Use the executing-plans skill if available. W
 
   **Verify** · `npm run test:e2e -- tests/e2e/journey.spec.ts`. Run all commands in tests/README.md from a clean checkout. Compare the changed value in V2 to every derived output. Check no private data is tracked.
 
-**Exit gate** · Run all applicable V1–V9 checks, clean install and release build. Record any remaining gaps and keep unresolved required gates open.
+- [ ] **P06C** · `test(layout): verify reflow and player visibility across screen sizes`
+
+  **Files** · `tests/e2e/responsive.spec.ts`, `docs/progress.md`
+
+  Exercise all V10 sizes and states, including long labels and dialogs. Verify real zoom separately. Run `npm run test:e2e -- tests/e2e/responsive.spec.ts` and record viewport and browser coverage.
+
+- [ ] **P06D** · `test(perf): enforce initial bundle and interaction budgets`
+
+  **Files** · `tests/perf/workspace.spec.ts`, `playwright.perf.config.ts`, `package.json`, `docs/progress.md`
+
+  Configure `npm run test:perf` to target the running production server independently of the dev suite. Capture initial script transfer and interaction timings, fail on budget breaches and run the manual trace checks in performance.md. Verify with `npm run test:perf`. Commit fixes separately.
+
+**Exit gate** · Run all applicable V1–V11 checks, clean install and release build. Record any remaining gaps and keep unresolved required gates open.
 
 ## P07 · Demo and submission package
 
