@@ -68,14 +68,14 @@ export default function BoardGuide({ graph }: { graph: Graph }) {
               aria-disabled={step === 0}
               onClick={() => read(step - 1)}
             >
-              Previous step
+              Previous board step
             </button>
             <button
               aria-label="Next board step"
               aria-disabled={step === guide.steps.length - 1}
               onClick={() => read(step + 1)}
             >
-              Next step
+              Next board step
             </button>
             <button onClick={() => read(step)}>Repeat step</button>
             <button

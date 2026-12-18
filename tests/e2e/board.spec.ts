@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { test, expect } from "@playwright/test";
 test("keyboard steps match the tank placements and preserve the selected point", async ({
   page,
@@ -10,6 +11,7 @@ test("keyboard steps match the tank placements and preserve the selected point",
   await expect(
     page.getByRole("button", { name: "Tactile", exact: true }),
   ).toBeFocused();
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await expect(page.locator(".board-step")).toContainText("lower left");
   const next = page.getByRole("button", { name: "Next board step" });
   for (const text of [

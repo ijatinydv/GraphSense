@@ -52,6 +52,6 @@ The STL is a single solid built locally in a worker. **Show 3D model** loads the
 
 ### Board guidance and practice
 
-In **Tactile**, **Build on a reusable board** gives one construction step at a time. Use Previous step, Next step and Repeat step, with optional Board speech. Exact placement uses the graph ticks. Off-grid values block placement instructions instead of rounding. Zero bars retain a baseline marker. The STL workflow remains the primary tactile output.
+In **Tactile**, **Build on a reusable board** gives one construction step at a time. Use Previous board step, Next board step and Repeat step, with optional Board speech. Exact placement uses the graph ticks. Off-grid values block placement instructions instead of rounding. Zero bars retain a baseline marker. The STL workflow remains the primary tactile output.
 
 In **Practice**, explore the same graph with the player, enter a numeric answer and choose **Check answer**. **Try again** clears feedback and returns focus to the answer field. Questions are provided for the unchanged Water in a tank and Books borrowed by day examples. Editing the graph clears the attempt and requires selecting the original example again for its question. No construction guidance or derived answer is shown before submission. Physical board usability and learner outcomes remain unverified.
