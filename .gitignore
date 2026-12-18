@@ -18,3 +18,4 @@ uploads/
 exports/
 .venv/
 __pycache__/
+next-env.d.ts

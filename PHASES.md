@@ -26,7 +26,7 @@ In P01A establish the paper, ink, teal and type tokens in globals.css. Implement
 
 **Outcome** · Open a labelled sample or enter a simple chart and correct its values.
 
-- [ ] **P01A** · `chore(app): bootstrap accessible GraphSense workspace`
+- [x] **P01A** · `chore(app): bootstrap accessible GraphSense workspace`
 
   **Files** · `package.json, package-lock.json, tsconfig.json, eslint.config.mjs, next.config.ts, vitest.config.ts, playwright.config.ts, src/app/{layout.tsx,page.tsx,globals.css}`
 

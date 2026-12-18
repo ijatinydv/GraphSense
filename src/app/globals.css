@@ -1,0 +1,121 @@
+:root {
+  --paper: #f7f7f2;
+  --ink: #142822;
+  --accent: #006653;
+  --support: #495f58;
+  --line: #d7e0da;
+  --border: #60766f;
+  --player: #073f36;
+  --error: #962d25;
+  --gutter: 32px;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: auto;
+  padding-inline: max(var(--gutter), env(safe-area-inset-left))
+    max(var(--gutter), env(safe-area-inset-right));
+  max-width: calc(1080px + 2 * var(--gutter));
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    1rem/1.5 "DM Sans Variable",
+    "Segoe UI",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+header,
+header strong,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+header {
+  min-height: 64px;
+  border-bottom: 1px solid var(--line);
+  justify-content: space-between;
+  padding-block: 8px;
+}
+header strong {
+  font-size: 1.25rem;
+  fill: var(--accent);
+}
+h1 {
+  font:
+    bold clamp(2rem, 4vw, 3rem)/1.12 Georgia,
+    serif;
+  margin: 0;
+}
+p {
+  margin: 16px 0 4px;
+  color: var(--support);
+}
+button,
+input,
+select,
+summary {
+  font: inherit;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  color: var(--ink);
+  max-width: 100%;
+}
+button,
+summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 700;
+}
+summary {
+  width: fit-content;
+}
+button:hover,
+summary:hover {
+  background: #e3eee8;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.skip {
+  position: absolute;
+  top: -100%;
+  background: white;
+  color: var(--accent);
+  padding: 12px;
+}
+.skip:focus {
+  top: 8px;
+}
+@media (max-width: 959px) {
+  :root {
+    --gutter: 24px;
+  }
+}
+@media (max-width: 599px) {
+  :root {
+    --gutter: 16px;
+  }
+  header strong {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 340px) {
+  :root {
+    --gutter: 12px;
+  }
+}
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}
