@@ -23,14 +23,26 @@ const bar = z.strictObject({
     .min(2)
     .max(8),
 });
-const response = z.strictObject({ draft: z.union([line, bar, z.null()]) });
-export type Draft = NonNullable<z.infer<typeof response>["draft"]>;
+const failure = z.strictObject({
+  reason: z.enum([
+    "unclear_origin",
+    "unclear_count",
+    "unsupported_chart",
+    "unreadable_image",
+  ]),
+});
+const response = z.strictObject({ draft: z.union([line, bar, failure]) });
+export type Draft = z.infer<typeof line> | z.infer<typeof bar>;
 export type Extraction = { draft: Draft; warnings: Record<string, string> };
 export const outputSchema = z.toJSONSchema(response, { target: "draft-7" });
 
-export function parseDraft(value: unknown): Extraction | null {
+export function parseDraft(
+  value: unknown,
+): Extraction | z.infer<typeof failure> | null {
+  // Older responses may omit the reason. Keep that distinct from a definite rejection.
+  if (z.strictObject({ draft: z.null() }).safeParse(value).success) return null;
   const { draft } = response.parse(value);
-  if (!draft) return null;
+  if ("reason" in draft) return draft;
   const warnings: Record<string, string> = {};
   function flagUnknowns(item: unknown, path: string) {
     if (item === null)

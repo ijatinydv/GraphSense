@@ -1,5 +1,6 @@
 import { readImage } from "../../../server/image";
-import { extract, ExtractionError } from "../../../server/vision";
+import { ExtractionError } from "../../../server/extractionError";
+import { extract } from "../../../server/vision";
 import { imageHelp } from "../../../graph/imageLimits";
 function reply(body: unknown, status: number) {
   return Response.json(body, {
@@ -23,7 +24,7 @@ export async function POST(request: Request) {
     return reply(await extract(image, request.signal), 200);
   } catch (error) {
     if (error instanceof ExtractionError)
-      return reply({ error: error.message }, error.status);
+      return reply({ code: error.code, error: error.message }, error.status);
     return reply({ error: "Photo reading is unavailable." }, 503);
   }
 }

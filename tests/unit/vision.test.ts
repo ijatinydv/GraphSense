@@ -87,3 +87,69 @@ it("times out without retries", async () => {
   expect((await request()).status).toBe(504);
   expect(network).toHaveBeenCalledTimes(1);
 });
+it("requests a partial transcription without leaking reference answers", async () => {
+  answer(tank);
+  await request();
+  const payload = JSON.parse(network.mock.calls[0][1].body);
+  const text = payload.messages[1].content.find(
+    (part: { type: string }) => part.type === "text",
+  ).text;
+  expect(text).toContain("left to right");
+  expect(text).toContain("null");
+  expect(text).not.toContain(tank.title);
+  expect(JSON.stringify(payload.response_format)).toContain("unclear_origin");
+});
+it.each([
+  "unclear_origin",
+  "unclear_count",
+  "unsupported_chart",
+  "unreadable_image",
+] as const)("reports %s without echoing model prose", async (reason) => {
+  answer({ reason });
+  const response = await request();
+  expect(response.status).toBe(422);
+  expect(await response.json()).toMatchObject({
+    code: reason,
+    error: expect.any(String),
+  });
+});
+it.each([
+  [401, "authentication"],
+  [403, "access_denied"],
+  [429, "rate_limit"],
+  [500, "provider_unavailable"],
+] as const)("classifies HTTP %i safely", async (status, code) => {
+  network.mockResolvedValue(
+    new Response("private provider details", { status }),
+  );
+  const result = await (await request()).json();
+  expect(result.code).toBe(code);
+  expect(JSON.stringify(result)).not.toContain("private");
+});
+it("distinguishes balance exhaustion from other access failures", async () => {
+  network.mockResolvedValue(
+    Response.json(
+      { error: { message: "not enough balance private details" } },
+      { status: 403 },
+    ),
+  );
+  const result = await (await request()).json();
+  expect(result.code).toBe("insufficient_balance");
+  expect(JSON.stringify(result)).not.toContain("private");
+});
+it.each([
+  ["length", "{}", "truncated"],
+  ["stop", "bad", "invalid_json"],
+  ["stop", '{"draft":null}', "empty_draft"],
+  ["stop", '{"draft":{"reason":"private details"}}', "invalid_schema"],
+])(
+  "distinguishes response failures %#",
+  async (finish_reason, content, code) => {
+    network.mockResolvedValue(
+      Response.json({ choices: [{ finish_reason, message: { content } }] }),
+    );
+    const result = await (await request()).json();
+    expect(result.code).toBe(code);
+    expect(JSON.stringify(result)).not.toContain("private");
+  },
+);
