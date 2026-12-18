@@ -1,0 +1,17 @@
+# Phase status
+
+Only planning documents exist at initialization. First action → P01A. The checkboxes in [PHASES.md](../PHASES.md) track chunk completion.
+
+| Phase | Status | Evidence |
+|---|---|---|
+| P01 · Foundation and graph review | Pending | No checks run |
+| P02 · Listening experience | Pending | No checks run |
+| P03 · Photo to checked data | Pending | No checks run |
+| P04 · Tactile and printable outputs | Pending | No checks run |
+| P05 · Reusable board and practice | Pending | No checks run |
+| P06 · Accessibility and release checks | Pending | No checks run |
+| P07 · Demo and submission package | Pending | No checks run |
+
+## Recording rules
+
+Use Pending, In progress, Blocked or Verified. For each completed chunk append the date, chunk ID, exact commands, results and any manual observations. Name any blocked check and explain what is needed to finish it. Keep entries in the same commit as the work. Retrieve commit IDs with `git log --oneline -- PHASES.md` and include them in agent reports. Do not try to embed a commit's own hash in itself.

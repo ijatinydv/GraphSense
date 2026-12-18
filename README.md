@@ -1,0 +1,31 @@
+# GraphSense
+**Explore maths graphs through sound and touch.**
+
+GraphSense is a ZuraHack project for blind and low-vision learners practising secondary-school maths in Nigeria. A teacher or learner checks a graph once. The same values drive spoken navigation, pitch, a tactile model and a reusable board exercise.
+
+**Current stage** · Planning complete. Application development begins with P01. No app, test run, deployment or physical print is claimed yet.
+
+## Start here
+
+1. Read [the product brief](docs/idea.md) and [agent instructions](AGENTS.md).
+2. Check [progress](docs/progress.md) and open [the phase plan](PHASES.md).
+3. Give your coding agent the instruction below.
+
+> Read AGENTS.md and PHASES.md. Complete the first unfinished phase only, in order. Verify every chunk, commit each meaningful change separately, update the progress log, then report evidence, commit hashes and blockers. Do not publish or start another phase.
+
+## Project map
+
+| Path | Responsibility |
+|---|---|
+| [PHASES.md](PHASES.md) | Ordered build checklist and completion tests |
+| [docs/architecture.md](docs/architecture.md) | Data contract, code layout and technical choices |
+| [docs/verification.md](docs/verification.md) | Test cases, manual checks and print validation |
+| [docs/research.md](docs/research.md) | Evidence, prior work and limits on claims |
+| [submission](submission/README.md) | Demo, write-up, credit and event checklist |
+| [fixtures](fixtures/README.md) | Original sample graphs and expected values |
+| [hardware](hardware/README.md) | Reusable board and tactile production notes |
+| [tests](tests/README.md) | Test organisation and commands |
+| src/ | Application code, created in P01 |
+| public/ | Static app assets, created when first needed |
+
+The working name is shared with an unrelated [blockchain project](https://graphsense.org/). Use **GraphSense — Maths through sound and touch** and a descriptive public repository slug such as `graphsense-maths`. No affiliation is implied.
