@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "kind": "line",
+  "title": "Uneven readings",
+  "x": {
+    "label": "Time",
+    "unit": "minutes",
+    "min": 0,
+    "max": 4,
+    "step": 1
+  },
+  "y": {
+    "label": "Water",
+    "unit": "litres",
+    "min": 0,
+    "max": 8,
+    "step": 2
+  },
+  "points": [
+    {
+      "x": 0,
+      "y": 2
+    },
+    {
+      "x": 1,
+      "y": 3
+    },
+    {
+      "x": 4,
+      "y": 6
+    }
+  ]
+}

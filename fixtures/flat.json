@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "kind": "line",
+  "title": "Steady water level",
+  "x": {
+    "label": "Time",
+    "unit": "minutes",
+    "min": 0,
+    "max": 2,
+    "step": 1
+  },
+  "y": {
+    "label": "Water",
+    "unit": "litres",
+    "min": 0,
+    "max": 8,
+    "step": 2
+  },
+  "points": [
+    {
+      "x": 0,
+      "y": 4
+    },
+    {
+      "x": 1,
+      "y": 4
+    },
+    {
+      "x": 2,
+      "y": 4
+    }
+  ]
+}

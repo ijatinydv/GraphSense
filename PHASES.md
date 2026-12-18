@@ -34,7 +34,7 @@ In P01A establish the paper, ink, teal and type tokens in globals.css. Implement
 
   **Verify** · `npm run test:e2e -- tests/e2e/home.spec.ts`. Page title, heading, skip link and visible keyboard focus work at 360 and 1280 px. Run the browser smoke test and build. Add unit script now and run once B adds its first test.
 
-- [ ] **P01B** · `feat(graph): validate line and bar data against a shared contract`
+- [x] **P01B** · `feat(graph): validate line and bar data against a shared contract`
 
   **Files** · `src/graph/schema.ts, fixtures/{tank,books,flat,uneven}.json`
 
