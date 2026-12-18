@@ -6,7 +6,7 @@ The checkboxes in [PHASES.md](../PHASES.md) track chunk completion.
 |---|---|---|
 | P01 · Foundation and graph review | Verified | Review gate passed. See below |
 | P02 · Listening experience | Verified | Automated checks and owner sound confirmation below. |
-| P03 · Photo to checked data | Blocked | Software passed. Live draft accuracy count outstanding. |
+| P03 · Photo to checked data | Blocked | Local checks passed. Second live request returned HTTP 403. Accuracy unmeasured. |
 | P04 · Tactile and printable outputs | Pending | No checks run |
 | P05 · Reusable board and practice | Pending | No checks run |
 | P06 · Accessibility and release checks | Pending | No checks run |
@@ -71,3 +71,7 @@ Production npm run test:e2e -- tests/e2e/player.spec.ts -g "delayed suspend" rep
 ### 2026-12-18 · P03C
 
 npm run test:e2e -- tests/e2e/import.spec.ts --max-failures=1 caught missing Upload photo. npm run test:e2e -- tests/e2e/import.spec.ts passed 5 including axe and keyboard. npm run test:e2e -- tests/e2e/responsive.spec.ts --max-failures=1 passed all 10 V10 sizes. npm run lint, npm run typecheck, npm test (31), npm run build, node scratch/check-client.cjs (10 scripts clean), $env:PRODUCTION='1'; npm run test:e2e passed 30 Chromium 161 checks after both regression fixes. Six initial scripts, 175235 compressed bytes and 587656 decoded. Browser photo calls mocked with key disabled. V4/V9 local cases cover consent, ambiguous draft, edit, retry, stale result rejection, cancellation, invalid upload, unavailable provider and manual entry. One authorized live tank draft passed schema validation in B, but pre-correction exact match count remains unverified. No second live call. Physical phones and real classroom photo accuracy untested.
+
+### 2026-12-18 · P03 live accuracy check
+
+Ran npx vitest run --config scratch/live.config.mjs --reporter verbose once with the original tank PNG and retries disabled. Novita returned HTTP 403. GraphSense returned the expected unavailable response (503), so the live success assertion failed. No draft was returned for comparison with the five points and 23 scalar fields in fixtures/tank.json. Pre-correction accuracy is unmeasured. The earlier successful request established schema validity only. The reason for the refusal is unknown. No retries, private images, credentials or raw responses were committed. V4 accuracy remains open. Verified the PHASES.md link using Test-Path PHASES.md.
