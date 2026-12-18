@@ -46,4 +46,4 @@ V11 Chromium 161.0.8219.4 on Windows i5-1155G7, 173539 encoded JS bytes, 582521 
 
 ### 2026-12-18 · P02 listening
 
-Owner confirmed that sound works after testing. Chromium 161 was used for automated checks. The owner did not specify a browser or separately rate speech, stutter or synchronization. No learner validation inferred. Checked the PHASES.md link with Test-Path PHASES.md.
+Owner confirmed that sound works in Chrome. Chromium 161 was used for automated checks. Speech, stutter and synchronization were not separately rated by the owner. No learner validation inferred. Checked the PHASES.md link with Test-Path PHASES.md.
