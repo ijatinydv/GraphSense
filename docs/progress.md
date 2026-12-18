@@ -6,7 +6,7 @@ The checkboxes in [PHASES.md](../PHASES.md) track chunk completion.
 |---|---|---|
 | P01 · Foundation and graph review | Verified | Review gate passed. See below |
 | P02 · Listening experience | Verified | Automated checks and owner sound confirmation below. |
-| P03 · Photo to checked data | Blocked | Local checks passed. Second live request returned HTTP 403. Accuracy unmeasured. |
+| P03 · Photo to checked data | Blocked | Local checks passed. Latest Novita response contained a null draft. Accuracy unmeasured. |
 | P04 · Tactile and printable outputs | Pending | No checks run |
 | P05 · Reusable board and practice | Pending | No checks run |
 | P06 · Accessibility and release checks | Pending | No checks run |
@@ -79,3 +79,7 @@ Ran npx vitest run --config scratch/live.config.mjs --reporter verbose once with
 ### 2026-12-18 · P03 live retry
 
 One authorized tank request via npx vitest run --config scratch/live.config.mjs --reporter verbose returned Novita HTTP 403 with “not enough balance”. GraphSense returned 503. No draft was available to compare, so pre-correction accuracy remains unmeasured. No automatic retry. Checked the PHASES.md link with Test-Path PHASES.md.
+
+### 2026-12-18 · P03 updated key
+
+Ran npx vitest run --config scratch/live.config.mjs --reporter verbose once with the updated local key and original tank PNG. Novita returned HTTP 200 with a null draft. GraphSense returned 422 as designed for unsupported or uncertain inputs. The known supported chart yielded no points to score. Live test failed in 11.88 s. No automatic retries. Checked the PHASES.md link with Test-Path PHASES.md.
