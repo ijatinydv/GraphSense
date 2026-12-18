@@ -25,6 +25,7 @@ export default function Player({ graph, selected, select, draw, ref }: Props) {
     "unavailable",
   );
   const [speed, setSpeed] = useState(1);
+  const [initialized, setInitialized] = useState(false);
   const [error, setError] = useState("");
   const [announcement, announce] = useState("");
   const notes = useMemo(() => score(graph, speed), [graph, speed]);
@@ -61,6 +62,7 @@ export default function Player({ graph, selected, select, draw, ref }: Props) {
     document.addEventListener("visibilitychange", hide);
     window.addEventListener("pagehide", stop);
     const ready = requestAnimationFrame(() => {
+      setInitialized(true);
       if (window.speechSynthesis && window.SpeechSynthesisUtterance)
         setSpeech("off");
     });
@@ -155,7 +157,7 @@ export default function Player({ graph, selected, select, draw, ref }: Props) {
           }
         }}
       >
-        <button className="play" onClick={toggle}>
+        <button disabled={!initialized} className="play" onClick={toggle}>
           <span aria-hidden="true">{state === "playing" ? "Ⅱ" : "▶"}</span>{" "}
           {state === "idle"
             ? "Play graph"

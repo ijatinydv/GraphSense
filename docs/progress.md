@@ -47,3 +47,7 @@ V11 Chromium 161.0.8219.4 on Windows i5-1155G7, 173539 encoded JS bytes, 582521 
 ### 2026-12-18 · P02 listening
 
 Owner confirmed that sound works in Chrome. Chromium 161 was used for automated checks. Speech, stutter and synchronization were not separately rated by the owner. No learner validation inferred. Checked the PHASES.md link with Test-Path PHASES.md.
+
+### 2026-12-18 · P03 player fix
+
+The full dev suite caught a first Enter press with no playback. npm run test:e2e -- tests/e2e/player.spec.ts -g initialization confirmed Play was enabled before hydration. After the fix npm run lint, npm run typecheck, npm test (21 with pending upload tests) and npm run test:e2e -- tests/e2e/player.spec.ts tests/e2e/responsive.spec.ts (17) passed. The pre-rendered data table remains readable with JS disabled.

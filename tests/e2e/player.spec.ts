@@ -5,6 +5,7 @@ test("keyboard controls pause, resume, step, repeat and stop", async ({
   await page.goto("/");
   const button = (name: string) =>
     page.getByRole("button", { name, exact: true });
+  await expect(button("Play graph")).toBeEnabled();
   await button("Play graph").press("Enter", { timeout: 4000 });
   await expect(page.locator("output")).toContainText("4 litres");
   await button("Pause").press("Space");
@@ -139,4 +140,14 @@ test("rapid transport input and page exit stop the guide", async ({ page }) => {
   await page.evaluate(() => window.dispatchEvent(new Event("pagehide")));
   await expect(page.locator("[data-guide]")).toHaveCount(0);
   await expect(play).toHaveAccessibleName("Play graph");
+});
+test("play waits for initialization while data stays readable", async ({
+  browser,
+}) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.goto("/");
+  await expect(page.locator(".play")).toBeDisabled({ timeout: 1000 });
+  await page.getByText("View data").click();
+  await expect(page.locator("tbody tr")).toHaveCount(5);
+  await page.close();
 });
