@@ -262,3 +262,83 @@ button:disabled {
     stroke: Highlight;
   }
 }
+.guide:not([data-guide]),
+.ring:has(+ [data-guide]) {
+  display: none;
+}
+.guide {
+  pointer-events: none;
+}
+.selection {
+  container-type: inline-size;
+  gap: 8px;
+}
+.selection button:not(.play):not(:disabled) {
+  background: transparent;
+  border-color: #a0c3bb;
+  color: white;
+}
+.selection button:not(.play):hover {
+  background: #16584b;
+}
+.selection [aria-disabled="true"] {
+  opacity: 0.7;
+}
+.selection .play {
+  min-width: 8rem;
+}
+.selection output {
+  font-weight: 700;
+  flex: 1 1 11rem;
+}
+.selection small {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.selection select {
+  display: inline-block;
+  width: auto;
+  margin: 0;
+}
+@container (max-width: 440px) {
+  .selection output {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 599px) {
+  .selection {
+    padding: 8px;
+  }
+  .selection button,
+  .selection select {
+    padding-inline: 8px;
+  }
+  figure {
+    padding: 8px;
+  }
+  .heading {
+    margin-bottom: 8px;
+  }
+  main {
+    padding-top: 0;
+  }
+  section > p {
+    margin-top: 8px;
+  }
+  figure svg {
+    height: clamp(180px, calc(100svh - 470px), 300px);
+  }
+}
+@media (max-width: 599px) and (max-height: 700px) {
+  header {
+    min-height: 56px;
+    padding-block: 4px;
+  }
+  section > p {
+    margin-top: 4px;
+  }
+  .selection {
+    row-gap: 4px;
+  }
+}

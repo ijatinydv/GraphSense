@@ -3,9 +3,11 @@
 
 GraphSense is a ZuraHack project for blind and low-vision learners practising secondary-school maths in Nigeria. A teacher or learner checks a graph once. The same values drive spoken navigation, pitch, a tactile model and a reusable board exercise.
 
-**Current stage** · Graph review is available locally. Audio, photos, tactile exports and practice are planned.
+**Current stage** · Graph review and listening are available locally. Photos, tactile exports and practice are planned.
 
 With Node.js 24 and npm 11, run `npm ci`, then `npm run dev`. Open [localhost:3000](http://localhost:3000). No credentials are needed. Choose **View data** to inspect or edit the tank, or **Change graph** to select another example or enter values. Changes stay in this tab until reload.
+
+Choose **Play graph** to trace the whole graph. Space or Enter activates the focused button. Use the left and right arrow keys on player buttons to step through the values. **Repeat** replays one point. Turn **Speech** on for spoken steps using the browser voice. Speech starts off so screen readers can use the text announcement. Changing speed stops playback. Press Play graph to restart at the new speed.
 
 ## Start here
 

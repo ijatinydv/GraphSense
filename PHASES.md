@@ -66,7 +66,7 @@ Attach the player directly to the figure. Implement the ring, time guide and exa
 
   **Verify** · `npm test -- tests/unit/score.test.ts`. Tank volumes 0, 4 and 8 on the same scale map to 220, about 311.13 and 440 Hz. Verify flat, zero and uneven fixtures.
 
-- [ ] **P02B** · `feat(player): play and explore individual points with speech controls`
+- [x] **P02B** · `feat(player): play and explore individual points with speech controls`
 
   **Files** · `src/audio/player.ts, src/components/Player.tsx, src/app/page.tsx`
 

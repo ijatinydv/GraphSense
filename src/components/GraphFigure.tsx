@@ -1,3 +1,4 @@
+import Player from "./Player";
 import { useEffect, useRef, useState } from "react";
 import type { Graph } from "../graph/schema";
 
@@ -69,6 +70,27 @@ export default function GraphFigure({
     y: vertical(y),
   }));
   const active = positions[selected];
+  const player = useRef<{ step: (index: number) => void }>(null);
+  const guide = useRef<SVGGElement>(null);
+  function draw(index: number, fraction: number) {
+    const marker = guide.current;
+    if (!marker) return;
+    if (index < 0) {
+      marker.removeAttribute("data-guide");
+      return;
+    }
+    const start = positions[index];
+    const end = positions[index + 1] ?? start;
+    marker.setAttribute("data-guide", "true");
+    marker.setAttribute(
+      "transform",
+      "translate(" +
+        (start.x + (end.x - start.x) * fraction) +
+        " " +
+        (start.y + (end.y - start.y) * fraction) +
+        ")",
+    );
+  }
   const compact =
     left < labelWidth(yTicks) + 12 ||
     right - left < 2 * (labelWidth(xTicks) + 8);
@@ -111,7 +133,7 @@ export default function GraphFigure({
           onClick={(event) => {
             const target =
               event.clientX - event.currentTarget.getBoundingClientRect().left;
-            select(
+            player.current?.step(
               positions.reduce(
                 (best, point, index) =>
                   Math.abs(point.x - target) <
@@ -209,6 +231,7 @@ export default function GraphFigure({
             ),
           )}
           <circle
+            className="ring"
             cx={active.x}
             cy={active.y}
             r="9"
@@ -216,6 +239,15 @@ export default function GraphFigure({
             stroke="var(--ink)"
             strokeWidth="2"
           />
+          <g ref={guide} className="guide">
+            <path
+              d={"M0 -" + height + " V" + height}
+              stroke="var(--ink)"
+              strokeDasharray="4 4"
+            />
+            <circle r="9" fill="var(--accent)" stroke="white" strokeWidth="4" />
+            <circle r="12" fill="none" stroke="var(--ink)" strokeWidth="2" />
+          </g>
         </svg>
         <figcaption>{caption(graph.x)}</figcaption>
         {graph.kind === "bar" && (numbered || compact) && (
@@ -231,22 +263,13 @@ export default function GraphFigure({
           Vertical 0 to {graph.y.max} step {graph.y.step}.
         </div>
       </figure>
-      <div className="selection row">
-        <button disabled={!selected} onClick={() => select(selected - 1)}>
-          Previous
-        </button>
-        <button
-          disabled={selected === positions.length - 1}
-          onClick={() => select(selected + 1)}
-        >
-          Next
-        </button>
-        <output>
-          Point {selected + 1} of {positions.length} ·{" "}
-          {graph.points[selected].x} {graph.x.unit} · {graph.points[selected].y}{" "}
-          {graph.y.unit}
-        </output>
-      </div>
+      <Player
+        ref={player}
+        graph={graph}
+        selected={selected}
+        select={select}
+        draw={draw}
+      />
     </>
   );
 }

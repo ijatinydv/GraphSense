@@ -48,8 +48,16 @@ for (const [width, height] of [
     await page.goto("/");
     await expect(page.locator("h1")).toBeVisible();
     await page.evaluate(() => document.fonts.ready.then(() => true));
-    if ([360, 390, 1280, 1366].includes(width))
-      await expect(page.locator(".selection")).toBeInViewport({ ratio: 1 });
+    if ([360, 390, 1280, 1366].includes(width)) {
+      for (const name of ["Play graph", "Pause", "Resume"]) {
+        const button = page.getByRole("button", { name });
+        await expect(button).toBeVisible();
+        for (const selector of ["figure", ".selection", "output"])
+          await expect(page.locator(selector)).toBeInViewport({ ratio: 1 });
+        if (name !== "Resume") await button.click();
+      }
+      await page.getByRole("button", { name: "Stop" }).click();
+    }
     await check(page);
     const change = page.getByRole("button", { name: "Change graph" });
     await change.click();
@@ -82,6 +90,7 @@ for (const [width, height] of [
         page.locator("figure svg").evaluate((svg) => {
           const bounds = svg.getBoundingClientRect();
           return [...svg.querySelectorAll("text,circle,rect")].every((item) => {
+            if (!item.getClientRects().length) return true;
             const box = item.getBoundingClientRect();
             return (
               box.left >= bounds.left - 1 &&
