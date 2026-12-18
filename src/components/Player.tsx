@@ -28,7 +28,10 @@ export default function Player({ graph, selected, select, draw, ref }: Props) {
   const [speed, setSpeed] = useState(1);
   const [initialized, setInitialized] = useState(false);
   const [error, setError] = useState("");
-  const [announcement, announce] = useState("");
+  const [announcement, setAnnouncement] = useState({ sequence: 0, text: "" });
+  function announce(text: string) {
+    setAnnouncement((previous) => ({ sequence: previous.sequence + 1, text }));
+  }
   const notes = useMemo(() => score(graph, speed), [graph, speed]);
   const audio = useRef<GraphAudio | null>(null);
   const renderFrame = useRef(draw);
@@ -208,7 +211,7 @@ export default function Player({ graph, selected, select, draw, ref }: Props) {
         </details>
       </div>
       <span className="accessible" role="status">
-        {announcement}
+        <span key={announcement.sequence}>{announcement.text}</span>
       </span>
       {error && <p role="alert">{error}</p>}
     </>

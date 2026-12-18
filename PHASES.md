@@ -168,7 +168,7 @@ Keep the selected graph and point across mode changes. Test long instructions an
 
 **Outcome** · Prove the full learning loop and fix regression risks.
 
-- [ ] **P06A** · `test(accessibility): cover keyboard navigation and responsive learning flows`
+- [x] **P06A** · `test(accessibility): cover keyboard navigation and responsive learning flows`
 
   **Files** · `tests/e2e/accessibility.spec.ts, src/app/globals.css, affected controls in src/components/`
 
