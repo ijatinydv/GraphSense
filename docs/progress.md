@@ -75,3 +75,7 @@ npm run test:e2e -- tests/e2e/import.spec.ts --max-failures=1 caught missing Upl
 ### 2026-12-18 · P03 live accuracy check
 
 Ran npx vitest run --config scratch/live.config.mjs --reporter verbose once with the original tank PNG and retries disabled. Novita returned HTTP 403. GraphSense returned the expected unavailable response (503), so the live success assertion failed. No draft was returned for comparison with the five points and 23 scalar fields in fixtures/tank.json. Pre-correction accuracy is unmeasured. The earlier successful request established schema validity only. The reason for the refusal is unknown. No retries, private images, credentials or raw responses were committed. V4 accuracy remains open. Verified the PHASES.md link using Test-Path PHASES.md.
+
+### 2026-12-18 · P03 live retry
+
+One authorized tank request via npx vitest run --config scratch/live.config.mjs --reporter verbose returned Novita HTTP 403 with “not enough balance”. GraphSense returned 503. No draft was available to compare, so pre-correction accuracy remains unmeasured. No automatic retry. Checked the PHASES.md link with Test-Path PHASES.md.
