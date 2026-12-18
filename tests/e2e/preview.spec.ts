@@ -73,6 +73,7 @@ test("five preview lifecycles retain no canvas and printing keeps real dimension
     await page.getByRole("button", { name: "Close 3D model" }).click();
     await expect(page.locator("canvas")).toHaveCount(0);
   }
+  await page.getByText("Optional craft template", { exact: true }).click();
   await page.emulateMedia({ media: "print" });
   await expect(page.locator(".paper svg")).toHaveCSS("width", /566.9/);
   await expect(page.getByText("Generate STL", { exact: true })).toHaveCount(0);
@@ -90,4 +91,19 @@ test("paper mode never requests the solid worker or WASM", async ({ page }) => {
     ),
   ).toBe(false);
   await expect(page.locator("canvas")).toHaveCount(0);
+});
+test("tactile opens on the 3D printer workflow", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Tactile", exact: true }).click();
+  await expect(page.locator(".tactile h2").first()).toHaveText(
+    "3D printable tactile graph",
+  );
+  await expect(
+    page.getByRole("button", { name: "Generate STL", exact: true }),
+  ).toBeVisible();
+  await expect(page.locator(".paper")).toBeHidden();
+  await expect(
+    page.getByRole("button", { name: "Print or save PDF" }),
+  ).toHaveCount(0);
+  await expect(page.locator(".solid-export")).toContainText("slicer");
 });

@@ -46,6 +46,6 @@ Choose **Change graph → Upload photo** and preview a cropped chart. **Send to 
 
 ### Tactile materials
 
-Choose **Tactile** for the paper template and coordinate key. Download SVG or use **Print or save PDF** with 100% scale on A4 paper. Check the 10 mm ruler. Use raised craft materials to make a tactile trace.
+Choose **Tactile**, then **Generate STL** and **Download STL** for a raised graph tile. Open the STL in your printer’s slicer, confirm millimetres and place the flat base on the build plate. Inspect the layers and export the printer-specific instructions using the correct printer and material profile. A slicer is required between the model and the printer.
 
-**Generate STL** builds a single solid locally in a worker. **Show 3D model** loads the optional preview. Rotate, zoom and reset with buttons or keyboard. Downloads remain available without WebGL. The prototype is 150 × 120 mm with a 2 mm base. Check the file in a slicer before printing. Physical print quality and tactile-reader usability are unverified.
+The STL is a single solid built locally in a worker. **Show 3D model** loads the optional preview. Rotate, zoom and reset with buttons or keyboard. Downloads remain available without WebGL. The prototype is 150 × 120 mm with a 2 mm base. Check the file in a slicer before printing. Physical print quality and tactile-reader usability are unverified. The coordinate key explains how to orient and explore the raised graph. An optional craft outline supports handmade raised diagrams.

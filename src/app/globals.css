@@ -484,3 +484,14 @@ nav button[aria-pressed="true"] {
     display: none !important;
   }
 }
+.tactile > .solid-export {
+  margin-top: 0;
+}
+.printer-guide,
+.craft-template {
+  margin-block: 16px;
+}
+.printer-guide summary,
+.craft-template summary {
+  max-width: 100%;
+}

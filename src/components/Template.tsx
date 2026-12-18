@@ -5,29 +5,22 @@ export default function Template({ graph }: { graph: Graph }) {
   const svg = templateSvg(graph);
   return (
     <section aria-label="Tactile materials" className="tactile">
-      <h2>Paper template</h2>
-      <p>
-        Print at 100% on A4 paper. The tile is 150 × 120 mm. Check the 10 mm
-        ruler before tracing.
-      </p>
-      <div className="paper" dangerouslySetInnerHTML={{ __html: svg }} />
-      <div className="row">
-        <a
-          className="download"
-          href={"data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg)}
-          download="graph-template.svg"
-        >
-          Download SVG
-        </a>
-        <button onClick={() => window.print()}>Print or save PDF</button>
-      </div>
+      <SolidExport graph={graph} />
       <div className="print-key">
-        <h3>Coordinate key</h3>
+        <h3>Explore the printed graph</h3>
         <p>
-          Orientation dot at the upper left. Origin at the lower left.
-          Horizontal values increase rightwards. Vertical values increase
-          upwards.
+          Find the raised dot in the upper-left corner. Follow the stronger
+          horizontal and vertical axes from the lower-left origin. Small ticks
+          mark the scale. The higher raised trace follows the line graph;
+          separate raised bars show a bar chart. A raised marker keeps a
+          zero-value bar in place.
         </p>
+        <p>
+          Use this coordinate key or return to Listen for spoken values. Height
+          above the tile helps distinguish features. Position along the axes
+          represents the values.
+        </p>
+        <h3>Coordinate key</h3>
         <p>
           {graph.x.label} {graph.x.unit} · {graph.y.label} {graph.y.unit}.
           Vertical scale 0 to {graph.y.max}, step {graph.y.step}.
@@ -40,13 +33,22 @@ export default function Template({ graph }: { graph: Graph }) {
             </li>
           ))}
         </ol>
-        <p>
-          Trace the axes and data with yarn or raised craft material. Connect
-          adjacent points for lines. Keep bars separate and retain a marker for
-          zero. An ordinary print has no tactile relief.
-        </p>
       </div>
-      <SolidExport graph={graph} />
+      <details className="craft-template">
+        <summary>Optional craft template</summary>
+        <p>
+          For a handmade version, use this outline to place yarn or raised craft
+          material. Flat paper alone has no tactile relief.
+        </p>
+        <div className="paper" dangerouslySetInnerHTML={{ __html: svg }} />
+        <a
+          className="download"
+          href={"data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg)}
+          download="graph-template.svg"
+        >
+          Download SVG outline
+        </a>
+      </details>
     </section>
   );
 }

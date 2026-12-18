@@ -60,11 +60,11 @@ export default function SolidExport({ graph }: { graph: Graph }) {
   }
   return (
     <section className="solid-export">
-      <h3>Raised model</h3>
+      <h2>3D printable tactile graph</h2>
       <p>
-        150 × 120 mm tile with a 2 mm base. Relief height shows the trace, while
-        horizontal and vertical position represent values. Inspect in a slicer
-        before printing.
+        Generate a raised graph tile for a 3D printer. Download the STL, then
+        prepare it for your printer in a slicer. The tile is 150 × 120 mm with a
+        2 mm base and raised features up to 5 mm total height.
       </p>
       {!result && (
         <button onClick={generate} disabled={pending}>
@@ -99,6 +99,30 @@ export default function SolidExport({ graph }: { graph: Graph }) {
           {preview && <ModelPreview mesh={result.mesh} />}
         </>
       )}
+      <details className="printer-guide">
+        <summary>How to 3D print</summary>
+        <ol>
+          <li>Generate and download the STL file.</li>
+          <li>
+            Open it in the slicer used for your 3D printer. Confirm millimetres
+            and a 150 × 120 mm footprint. Place the flat base on the build plate
+            with the raised graph facing up.
+          </li>
+          <li>
+            Select the profile for your printer and material. Inspect the sliced
+            layers for the axes, trace, orientation dot and zero markers.
+          </li>
+          <li>
+            Save the printer-specific output and send it to the printer. The STL
+            is the model file; the slicer creates the printer instructions.
+          </li>
+        </ol>
+        <p>
+          The mesh passed digital checks. Slicer inspection, a physical print
+          and feedback from a tactile reader are still needed to verify this
+          prototype.
+        </p>
+      </details>
     </section>
   );
 }

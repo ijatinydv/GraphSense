@@ -62,7 +62,10 @@ for (const [width, height] of [
     await check(page);
     await page.getByRole("button", { name: "Tactile", exact: true }).click();
     await check(page);
+    await expect(page.locator(".paper svg")).toBeHidden();
+    await page.getByText("Optional craft template", { exact: true }).click();
     await expect(page.locator(".paper svg")).toBeVisible();
+    await page.getByText("Optional craft template", { exact: true }).click();
     await page.getByText("Generate STL", { exact: true }).click();
     await expect(page.getByText("Download STL", { exact: true })).toBeVisible({
       timeout: 60000,
