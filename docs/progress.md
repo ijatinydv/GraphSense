@@ -6,7 +6,7 @@ The checkboxes in [PHASES.md](../PHASES.md) track chunk completion.
 |---|---|---|
 | P01 · Foundation and graph review | Verified | Review gate passed. See below |
 | P02 · Listening experience | Verified | Automated checks and owner sound confirmation below. |
-| P03 · Photo to checked data | Pending | No checks run |
+| P03 · Photo to checked data | In progress | See below |
 | P04 · Tactile and printable outputs | Pending | No checks run |
 | P05 · Reusable board and practice | Pending | No checks run |
 | P06 · Accessibility and release checks | Pending | No checks run |
@@ -51,3 +51,7 @@ Owner confirmed that sound works in Chrome. Chromium 161 was used for automated 
 ### 2026-12-18 · P03 player fix
 
 The full dev suite caught a first Enter press with no playback. npm run test:e2e -- tests/e2e/player.spec.ts -g initialization confirmed Play was enabled before hydration. After the fix npm run lint, npm run typecheck, npm test (21 with pending upload tests) and npm run test:e2e -- tests/e2e/player.spec.ts tests/e2e/responsive.spec.ts (17) passed. The pre-rendered data table remains readable with JS disabled.
+
+### 2026-12-18 · P03A
+
+npm test -- tests/unit/image.test.ts failed on missing module then passed 5 tests. npm run lint, npm run typecheck, npm test (21), npm run build and npm run test:e2e (23 after player fix) passed. node fixtures/images/generate.mjs created line, bar, blurred and unsupported PNG fixtures from independent drawing instructions. Server returns no-store errors and normalizes valid static images to oriented JPEG without input metadata.

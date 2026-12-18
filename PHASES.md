@@ -82,7 +82,7 @@ Apply the review layout and pending states from design.md. Test cancellation and
 
 **Outcome** · Extract a draft from a real photo with a transparent correction step.
 
-- [ ] **P03A** · `feat(import): validate private chart uploads and reject unsafe inputs`
+- [x] **P03A** · `feat(import): validate private chart uploads and reject unsafe inputs`
 
   **Files** · `src/server/image.ts, src/app/api/extract/route.ts, fixtures/images/`
 
