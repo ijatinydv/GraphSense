@@ -187,32 +187,35 @@ export default function Player({ graph, selected, select, draw, ref }: Props) {
         </output>
         <button onClick={() => step(selected)}>Repeat</button>
         <button onClick={stop}>Stop</button>
-        <label>
-          Speed{" "}
-          <select
-            value={speed}
-            onChange={(event) => {
-              stop();
-              setSpeed(Number(event.target.value));
+        <details className="player-options">
+          <summary>Options</summary>
+          <label>
+            Speed{" "}
+            <select
+              value={speed}
+              onChange={(event) => {
+                stop();
+                setSpeed(Number(event.target.value));
+              }}
+            >
+              {[0.5, 1, 1.5, 2].map((rate) => (
+                <option key={rate} value={rate}>
+                  {rate}×
+                </option>
+              ))}
+            </select>
+          </label>
+          <button
+            disabled={speech === "unavailable"}
+            aria-pressed={speech === "on"}
+            onClick={() => {
+              cancelSpeech();
+              setSpeech(speech === "on" ? "off" : "on");
             }}
           >
-            {[0.5, 1, 1.5, 2].map((rate) => (
-              <option key={rate} value={rate}>
-                {rate}×
-              </option>
-            ))}
-          </select>
-        </label>
-        <button
-          disabled={speech === "unavailable"}
-          aria-pressed={speech === "on"}
-          onClick={() => {
-            cancelSpeech();
-            setSpeech(speech === "on" ? "off" : "on");
-          }}
-        >
-          Speech {speech}
-        </button>
+            Speech {speech}
+          </button>
+        </details>
       </div>
       <span className="accessible" role="status">
         {announcement}

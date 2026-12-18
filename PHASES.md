@@ -114,7 +114,7 @@ Place model generation in src/tactile/solid.worker.ts and load the preview only 
 
 **Outcome** · Use one millimetre layout for an affordable template and a printable raised model.
 
-- [ ] **P04A** · `feat(tactile): generate scaled templates and an accessible key`
+- [x] **P04A** · `feat(tactile): generate scaled templates and an accessible key`
 
   **Files** · `src/tactile/layout.ts, src/tactile/svg.ts, src/components/Template.tsx, src/app/globals.css, src/app/page.tsx`
 

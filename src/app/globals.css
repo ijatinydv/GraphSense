@@ -385,3 +385,87 @@ button:disabled {
     }
   }
 }
+nav[aria-label="Output mode"] {
+  display: flex;
+  gap: 8px;
+  margin-block: 4px;
+}
+nav button {
+  background: none;
+  border: 0;
+}
+nav button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: 8px;
+  font-weight: 800;
+}
+.paper svg {
+  width: 100%;
+  height: auto;
+  max-width: 600px;
+}
+.paper {
+  margin-block: 16px;
+}
+.download {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+  body {
+    padding: 0;
+    background: white;
+  }
+  header,
+  .skip,
+  .heading,
+  nav,
+  section > p,
+  .tactile > .row {
+    display: none !important;
+  }
+  .paper svg {
+    width: 150mm;
+    height: 120mm;
+    max-width: none;
+  }
+  .print-key {
+    break-inside: avoid;
+  }
+}
+@media (max-width: 599px) and (max-height: 700px) {
+  figure svg {
+    height: 180px;
+  }
+  nav[aria-label="Output mode"] {
+    margin-block: 0;
+  }
+  .selection {
+    gap: 4px;
+  }
+  .selection output {
+    flex-basis: 100%;
+  }
+}
+.player-options summary {
+  color: white;
+  background: transparent;
+}
+.player-options[open] {
+  flex-basis: 100%;
+}
+.player-options label {
+  margin-inline-end: 12px;
+}
+.player-options summary {
+  margin-bottom: 4px;
+}

@@ -60,6 +60,10 @@ for (const [width, height] of [
       await page.getByRole("button", { name: "Stop" }).click();
     }
     await check(page);
+    await page.getByRole("button", { name: "Tactile", exact: true }).click();
+    await check(page);
+    await expect(page.locator(".paper svg")).toBeVisible();
+    await page.getByRole("button", { name: "Listen", exact: true }).click();
     const change = page.getByRole("button", { name: "Change graph" });
     await change.click();
     await check(page);

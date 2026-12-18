@@ -54,6 +54,7 @@ test("no speech, reduced motion and all examples", async ({ page }) => {
   );
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
+  await page.getByText("Options", { exact: true }).click();
   await expect(page.getByRole("button", { name: /Speech/ })).toBeDisabled();
   for (const [name, last] of [
     ["Water in a tank", "6 litres"],
@@ -63,6 +64,7 @@ test("no speech, reduced motion and all examples", async ({ page }) => {
   ]) {
     await page.getByText("Change graph", { exact: true }).first().click();
     await page.getByRole("dialog").getByText(name).click();
+    await page.getByText("Options", { exact: true }).click();
     await page.getByLabel("Speed").selectOption("2");
     await page.getByText("Play graph").click();
     await expect(page.getByRole("button", { name: "Pause" })).toBeVisible();
@@ -120,6 +122,7 @@ test("manual speech cancels on stop and edit", async ({ page }) => {
     });
   });
   await page.goto("/");
+  await page.getByText("Options", { exact: true }).click();
   await page.getByRole("button", { name: "Speech off" }).click();
   await page.getByRole("button", { name: "Next" }).click();
   await page.getByRole("button", { name: "Stop" }).click();

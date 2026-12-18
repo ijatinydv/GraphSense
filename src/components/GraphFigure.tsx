@@ -1,3 +1,4 @@
+import Template from "./Template";
 import Player from "./Player";
 import { useEffect, useRef, useState } from "react";
 import type { Graph } from "../graph/schema";
@@ -26,10 +27,13 @@ export default function GraphFigure({
     font: 14,
     measure: (text: string) => text.length * 12,
   });
+  const [mode, setMode] = useState("listen");
   const [selected, select] = useState(0);
   useEffect(() => {
-    const svg = plot.current!;
+    const svg = plot.current;
+    if (!svg) return;
     const observer = new ResizeObserver(([entry]) => {
+      if (!entry.contentRect.width || !entry.contentRect.height) return;
       const context = document.createElement("canvas").getContext("2d")!;
       context.font = getComputedStyle(svg).font;
       resize({
@@ -41,7 +45,7 @@ export default function GraphFigure({
     });
     observer.observe(svg);
     return () => observer.disconnect();
-  }, []);
+  }, [mode]);
   const yTicks = ticks(graph.y);
   const xTicks =
     graph.kind === "line"
@@ -123,153 +127,189 @@ export default function GraphFigure({
           <button onClick={edit}>Edit values</button>
         </details>
       </div>
-      <figure>
-        <strong>{caption(graph.y)}</strong>
-        <svg
-          ref={plot}
-          role="img"
-          aria-label={graph.title + ". Values available under View data."}
-          viewBox={"0 0 " + width + " " + height}
-          onClick={(event) => {
-            const target =
-              event.clientX - event.currentTarget.getBoundingClientRect().left;
-            player.current?.step(
-              positions.reduce(
-                (best, point, index) =>
-                  Math.abs(point.x - target) <
-                  Math.abs(positions[best].x - target)
-                    ? index
-                    : best,
-                0,
-              ),
-            );
-          }}
-        >
-          {!compact &&
-            yTicks.map((value, index) => {
-              const y = vertical(value);
-              return (
-                <g key={index}>
-                  <path
-                    d={"M" + left + " " + y + " H" + right}
-                    stroke="var(--line)"
+      <nav aria-label="Output mode">
+        {["listen", "tactile"].map((item) => (
+          <button
+            key={item}
+            aria-pressed={mode === item}
+            onClick={() => setMode(item)}
+          >
+            {item === "listen" ? "Listen" : "Tactile"}
+          </button>
+        ))}
+      </nav>
+      <div role="region" aria-label={mode === "listen" ? "Listen" : "Tactile"}>
+        {mode === "listen" ? (
+          <>
+            <figure>
+              <strong>{caption(graph.y)}</strong>
+              <svg
+                ref={plot}
+                role="img"
+                aria-label={graph.title + ". Values available under View data."}
+                viewBox={"0 0 " + width + " " + height}
+                onClick={(event) => {
+                  const target =
+                    event.clientX -
+                    event.currentTarget.getBoundingClientRect().left;
+                  player.current?.step(
+                    positions.reduce(
+                      (best, point, index) =>
+                        Math.abs(point.x - target) <
+                        Math.abs(positions[best].x - target)
+                          ? index
+                          : best,
+                      0,
+                    ),
+                  );
+                }}
+              >
+                {!compact &&
+                  yTicks.map((value, index) => {
+                    const y = vertical(value);
+                    return (
+                      <g key={index}>
+                        <path
+                          d={"M" + left + " " + y + " H" + right}
+                          stroke="var(--line)"
+                        />
+                        {(index === 0 ||
+                          index === yTicks.length - 1 ||
+                          (baseline - top) / (yTicks.length - 1) >
+                            font * 1.3) && (
+                          <text
+                            x={left - 10}
+                            y={y}
+                            textAnchor="end"
+                            dominantBaseline="middle"
+                          >
+                            {value}
+                          </text>
+                        )}
+                      </g>
+                    );
+                  })}
+                {!compact &&
+                  xTicks.map((value, index) => {
+                    if (
+                      graph.kind === "line" &&
+                      index > 0 &&
+                      index < xTicks.length - 1 &&
+                      (right - left) / (xTicks.length - 1) <
+                        labelWidth(xTicks) + 8
+                    )
+                      return null;
+                    return (
+                      <text
+                        key={index}
+                        x={horizontal(value, index)}
+                        y={height - 4}
+                        textAnchor="middle"
+                      >
+                        {graph.kind === "bar" && !numbered
+                          ? graph.points[index].x
+                          : value}
+                      </text>
+                    );
+                  })}
+                <path
+                  d={"M" + left + " " + top + " V" + baseline + " H" + right}
+                  fill="none"
+                  stroke="var(--border)"
+                  strokeWidth="2"
+                />
+                {graph.kind === "line" && (
+                  <polyline
+                    points={positions.map(({ x, y }) => x + "," + y).join(" ")}
+                    fill="none"
+                    stroke="var(--accent)"
+                    strokeWidth="3"
                   />
-                  {(index === 0 ||
-                    index === yTicks.length - 1 ||
-                    (baseline - top) / (yTicks.length - 1) > font * 1.3) && (
-                    <text
-                      x={left - 10}
-                      y={y}
-                      textAnchor="end"
-                      dominantBaseline="middle"
-                    >
-                      {value}
-                    </text>
-                  )}
+                )}
+                {positions.map(({ x, y }, index) =>
+                  graph.kind === "bar" ? (
+                    <rect
+                      key={index}
+                      x={x - slot * 0.3}
+                      width={slot * 0.6}
+                      y={y === baseline ? y - 2 : y}
+                      height={Math.max(2, baseline - y)}
+                      stroke="var(--accent)"
+                      strokeWidth="2"
+                      fill={y === baseline ? "white" : "var(--accent)"}
+                    />
+                  ) : (
+                    <circle
+                      key={index}
+                      cx={x}
+                      cy={y}
+                      r="5"
+                      data-value={graph.points[index].y}
+                      stroke="var(--accent)"
+                      strokeWidth="3"
+                      fill={selected === index ? "var(--accent)" : "white"}
+                    />
+                  ),
+                )}
+                <circle
+                  className="ring"
+                  cx={active.x}
+                  cy={active.y}
+                  r="9"
+                  fill="none"
+                  stroke="var(--ink)"
+                  strokeWidth="2"
+                />
+                <g ref={guide} className="guide">
+                  <path
+                    d={"M0 -" + height + " V" + height}
+                    stroke="var(--ink)"
+                    strokeDasharray="4 4"
+                  />
+                  <circle
+                    r="9"
+                    fill="var(--accent)"
+                    stroke="white"
+                    strokeWidth="4"
+                  />
+                  <circle
+                    r="12"
+                    fill="none"
+                    stroke="var(--ink)"
+                    strokeWidth="2"
+                  />
                 </g>
-              );
-            })}
-          {!compact &&
-            xTicks.map((value, index) => {
-              if (
-                graph.kind === "line" &&
-                index > 0 &&
-                index < xTicks.length - 1 &&
-                (right - left) / (xTicks.length - 1) < labelWidth(xTicks) + 8
-              )
-                return null;
-              return (
-                <text
-                  key={index}
-                  x={horizontal(value, index)}
-                  y={height - 4}
-                  textAnchor="middle"
-                >
-                  {graph.kind === "bar" && !numbered
-                    ? graph.points[index].x
-                    : value}
-                </text>
-              );
-            })}
-          <path
-            d={"M" + left + " " + top + " V" + baseline + " H" + right}
-            fill="none"
-            stroke="var(--border)"
-            strokeWidth="2"
-          />
-          {graph.kind === "line" && (
-            <polyline
-              points={positions.map(({ x, y }) => x + "," + y).join(" ")}
-              fill="none"
-              stroke="var(--accent)"
-              strokeWidth="3"
+              </svg>
+              <figcaption>{caption(graph.x)}</figcaption>
+              {graph.kind === "bar" && (numbered || compact) && (
+                <ol>
+                  {graph.points.map((point) => (
+                    <li key={point.x}>{point.x}</li>
+                  ))}
+                </ol>
+              )}
+              <div className={compact ? "" : "accessible"}>
+                {graph.kind === "line" &&
+                  "Horizontal 0 to " +
+                    graph.x.max +
+                    " step " +
+                    graph.x.step +
+                    ". "}
+                Vertical 0 to {graph.y.max} step {graph.y.step}.
+              </div>
+            </figure>
+            <Player
+              ref={player}
+              graph={graph}
+              selected={selected}
+              select={select}
+              draw={draw}
             />
-          )}
-          {positions.map(({ x, y }, index) =>
-            graph.kind === "bar" ? (
-              <rect
-                key={index}
-                x={x - slot * 0.3}
-                width={slot * 0.6}
-                y={y === baseline ? y - 2 : y}
-                height={Math.max(2, baseline - y)}
-                stroke="var(--accent)"
-                strokeWidth="2"
-                fill={y === baseline ? "white" : "var(--accent)"}
-              />
-            ) : (
-              <circle
-                key={index}
-                cx={x}
-                cy={y}
-                r="5"
-                data-value={graph.points[index].y}
-                stroke="var(--accent)"
-                strokeWidth="3"
-                fill={selected === index ? "var(--accent)" : "white"}
-              />
-            ),
-          )}
-          <circle
-            className="ring"
-            cx={active.x}
-            cy={active.y}
-            r="9"
-            fill="none"
-            stroke="var(--ink)"
-            strokeWidth="2"
-          />
-          <g ref={guide} className="guide">
-            <path
-              d={"M0 -" + height + " V" + height}
-              stroke="var(--ink)"
-              strokeDasharray="4 4"
-            />
-            <circle r="9" fill="var(--accent)" stroke="white" strokeWidth="4" />
-            <circle r="12" fill="none" stroke="var(--ink)" strokeWidth="2" />
-          </g>
-        </svg>
-        <figcaption>{caption(graph.x)}</figcaption>
-        {graph.kind === "bar" && (numbered || compact) && (
-          <ol>
-            {graph.points.map((point) => (
-              <li key={point.x}>{point.x}</li>
-            ))}
-          </ol>
+          </>
+        ) : (
+          <Template graph={graph} />
         )}
-        <div className={compact ? "" : "accessible"}>
-          {graph.kind === "line" &&
-            "Horizontal 0 to " + graph.x.max + " step " + graph.x.step + ". "}
-          Vertical 0 to {graph.y.max} step {graph.y.step}.
-        </div>
-      </figure>
-      <Player
-        ref={player}
-        graph={graph}
-        selected={selected}
-        select={select}
-        draw={draw}
-      />
+      </div>
     </>
   );
 }
