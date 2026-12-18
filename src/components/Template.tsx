@@ -1,3 +1,4 @@
+import SolidExport from "./SolidExport";
 import type { Graph } from "../graph/schema";
 import { templateSvg } from "../tactile/svg";
 export default function Template({ graph }: { graph: Graph }) {
@@ -45,6 +46,7 @@ export default function Template({ graph }: { graph: Graph }) {
           zero. An ordinary print has no tactile relief.
         </p>
       </div>
+      <SolidExport graph={graph} />
     </section>
   );
 }

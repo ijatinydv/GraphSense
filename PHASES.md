@@ -122,7 +122,7 @@ Place model generation in src/tactile/solid.worker.ts and load the preview only 
 
   **Verify** · `npm test -- tests/unit/layout.test.ts`. Check bounds, monotonic positions, zero bar slot, escaped labels, tank peak at 75 percent plot width and correct SVG y inversion. Inspect print preview.
 
-- [ ] **P04B** · `feat(cad): export a single watertight tactile STL`
+- [x] **P04B** · `feat(cad): export a single watertight tactile STL`
 
   **Files** · `src/tactile/solid.ts, src/tactile/stl.ts, src/components/Template.tsx`
 
