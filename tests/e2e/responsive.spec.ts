@@ -72,7 +72,7 @@ for (const [width, height] of [
     });
     await page.getByRole("button", { name: "Show 3D model" }).click();
     await expect(
-      page.getByRole("button", { name: "Reset view" }),
+      page.getByRole("img", { name: "Interactive raised graph model" }),
     ).toBeVisible();
     await check(page);
     await page.getByRole("button", { name: "Close 3D model" }).click();

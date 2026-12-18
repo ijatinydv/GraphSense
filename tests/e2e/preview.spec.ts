@@ -52,9 +52,56 @@ test("preview loads on request and can be closed", async ({ page }) => {
   await page
     .getByRole("button", { name: "Show 3D model" })
     .click({ timeout: 2000 });
-  await expect(page.getByRole("button", { name: "Reset view" })).toBeVisible();
-  for (const name of ["Rotate left", "Zoom in", "Reset view"])
-    await page.getByRole("button", { name }).press("Enter");
+  const canvas = page.locator("canvas");
+  await expect(canvas).toBeVisible();
+  await expect(
+    page.getByRole("button", {
+      name: /Rotate left|Rotate right|Zoom in|Zoom out|Reset view/,
+    }),
+  ).toHaveCount(0);
+  const initial = await canvas.screenshot();
+  const bounds = (await canvas.boundingBox())!;
+  await page.mouse.move(
+    bounds.x + bounds.width * 0.5,
+    bounds.y + bounds.height * 0.5,
+  );
+  await page.mouse.down();
+  await page.mouse.move(
+    bounds.x + bounds.width * 0.8,
+    bounds.y + bounds.height * 0.5,
+    { steps: 12 },
+  );
+  await page.mouse.up();
+  const side = await canvas.screenshot();
+  expect(side.equals(initial)).toBe(false);
+  await page.mouse.move(
+    bounds.x + bounds.width * 0.5,
+    bounds.y + bounds.height * 0.5,
+  );
+  await page.mouse.down();
+  await page.mouse.move(
+    bounds.x + bounds.width * 0.5,
+    bounds.y + bounds.height * 0.9,
+    { steps: 12 },
+  );
+  await page.mouse.up();
+  const tilted = await canvas.screenshot();
+  expect(tilted.equals(side)).toBe(false);
+  await page.mouse.move(
+    bounds.x + bounds.width * 0.5,
+    bounds.y + bounds.height * 0.5,
+  );
+  await page.mouse.wheel(0, -250);
+  await expect
+    .poll(async () => !(await canvas.screenshot()).equals(tilted))
+    .toBe(true);
+  const wheelZoomed = await canvas.screenshot();
+  await canvas.focus();
+  await canvas.press("Shift+ArrowLeft");
+  const keyboard = await canvas.screenshot();
+  expect(keyboard.equals(wheelZoomed)).toBe(false);
+  await canvas.press("+");
+  expect((await canvas.screenshot()).equals(keyboard)).toBe(false);
   await page.getByRole("button", { name: "Close 3D model" }).click();
   await expect(page.locator("canvas")).toHaveCount(0);
 });
