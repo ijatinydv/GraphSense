@@ -9,7 +9,9 @@ function reply(body: unknown, status: number) {
 }
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
-  if (origin && origin !== new URL(request.url).origin)
+  const url = new URL(request.url);
+  const host = request.headers.get("host") ?? url.host;
+  if (origin && origin !== url.protocol + "//" + host)
     return reply({ error: "Open the graph workspace to send a photo." }, 403);
   let image: Buffer;
   try {

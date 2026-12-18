@@ -56,3 +56,17 @@ it("returns a private unavailable response without credentials", async () => {
     vi.unstubAllEnvs();
   }
 });
+it("checks the browser origin against the actual host when Next normalizes loopback", async () => {
+  for (const [origin, status] of [
+    ["http://127.0.0.1:3198", 400],
+    ["https://invalid.example", 403],
+    ["null", 403],
+  ] as const) {
+    const request = new Request("http://localhost:3198/api/extract", {
+      method: "POST",
+      headers: { origin, host: "127.0.0.1:3198" },
+      body: new FormData(),
+    });
+    expect((await POST(request)).status).toBe(status);
+  }
+});

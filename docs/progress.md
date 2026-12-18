@@ -59,3 +59,7 @@ npm test -- tests/unit/image.test.ts failed on missing module then passed 5 test
 ### 2026-12-18 · P03B
 
 npm test -- tests/unit/vision.test.ts first failed 8 cases against the unavailable stub then passed all 9 mocks. npm run lint, npm run typecheck, npm test (30), npm run build and node scratch/check-client.cjs (10 scripts, no secret, variable name or provider URL) passed after moving a local diagnostic out of TS compilation. npx vitest run --config scratch/live.config.mjs (untracked, one authorized Novita tank request) returned HTTP 200 with validated draft, 13.28 s test. Success output suppressed the field comparison. No accuracy inferred. No raw response retained.
+
+### 2026-12-18 · P03 origin fix
+
+An empty same-origin POST to 127.0.0.1:3198/api/extract returned 403 because Next normalized the request URL. npm test -- tests/unit/image.test.ts reproduced it, then passed all 6. npm run lint, npm run typecheck, npm test (31) and npm run build passed. Node fetch to the rebuilt route yielded 400 locally and 403 cross-origin, both private no-store. Production Playwright 28/29, keyboard audio resume still under investigation.
