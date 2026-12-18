@@ -58,7 +58,7 @@ Attach the player directly to the figure. Implement the ring, time guide and exa
 
 **Outcome** · Deliver the first working judge demo without an external API.
 
-- [ ] **P02A** · `feat(audio): map graph values and spacing to pitch and timing`
+- [x] **P02A** · `feat(audio): map graph values and spacing to pitch and timing`
 
   **Files** · `src/audio/score.ts`
 

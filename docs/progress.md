@@ -5,7 +5,7 @@ The checkboxes in [PHASES.md](../PHASES.md) track chunk completion.
 | Phase | Status | Evidence |
 |---|---|---|
 | P01 · Foundation and graph review | Verified | Review gate passed. See below |
-| P02 · Listening experience | Pending | No checks run |
+| P02 · Listening experience | In progress | See below |
 | P03 · Photo to checked data | Pending | No checks run |
 | P04 · Tactile and printable outputs | Pending | No checks run |
 | P05 · Reusable board and practice | Pending | No checks run |
@@ -29,3 +29,7 @@ npm test -- tests/unit/schema.test.ts failed on missing schema after rerunning o
 npm run test:e2e -- tests/e2e/review.spec.ts --timeout=8000 failed on missing edit and chooser actions. npm run test:e2e -- tests/e2e/review.spec.ts passed both after implementation. V2 changed minute 3 to 6 in table and SVG and hid outputs on edit. Keyboard books entry covered row removal, restoration and linked field correction. Fixed late focus after a 1280 px failure.
 
 npm ci --prefer-offline (391 packages, zero reported vulnerabilities), npm run lint, npm run typecheck, npm test (13), npm run build (static /) passed without credentials. npm run test:e2e -- tests/e2e/responsive.spec.ts passed all ten V10 sizes including chooser return, errors and eight long categories. $env:PRODUCTION='1'; npm run test:e2e passed 16 Chromium 161.0.8219.4 tests including axe on home, emulated touch and rotation. V11 cold production resource timing measured 171500 encoded bytes for six scripts (576721 decoded), below 220 KiB. No CAD or vision dependencies. ESLint 9 deprecated, pinned for React, import and accessibility plugin peer ranges. Actual zoom, forced colours, physical phone, NVDA and learner checks remain unverified. Full runtime protocol belongs to P06.
+
+### 2026-12-18 · P02A
+
+npm test -- tests/unit/score.test.ts caught missing module then passed 3 tests. npm run lint, npm run typecheck and npm test passed (16). Normal speed spans four seconds between line endpoints or one second per bar. Values use the full y scale including zero.
