@@ -151,3 +151,26 @@ test("play waits for initialization while data stays readable", async ({
   await expect(page.locator("tbody tr")).toHaveCount(5);
   await page.close();
 });
+test("a delayed suspend event during resume is not an interruption", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const resume = AudioContext.prototype.resume;
+    let calls = 0;
+    AudioContext.prototype.resume = async function () {
+      if (++calls === 2) {
+        await this.suspend();
+        this.dispatchEvent(new Event("statechange"));
+      }
+      return resume.call(this);
+    };
+  });
+  await page.goto("/");
+  const transport = page.locator(".play");
+  await transport.click();
+  await transport.click();
+  await expect(transport).toHaveAccessibleName("Resume");
+  await transport.click();
+  await expect(page.locator("output")).toContainText("4 litres");
+  await expect(page.locator("main [role=alert]")).toHaveCount(0);
+});

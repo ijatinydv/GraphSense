@@ -63,3 +63,7 @@ npm test -- tests/unit/vision.test.ts first failed 8 cases against the unavailab
 ### 2026-12-18 · P03 origin fix
 
 An empty same-origin POST to 127.0.0.1:3198/api/extract returned 403 because Next normalized the request URL. npm test -- tests/unit/image.test.ts reproduced it, then passed all 6. npm run lint, npm run typecheck, npm test (31) and npm run build passed. Node fetch to the rebuilt route yielded 400 locally and 403 cross-origin, both private no-store. Production Playwright 28/29, keyboard audio resume still under investigation.
+
+### 2026-12-18 · P03 resume fix
+
+Production npm run test:e2e -- tests/e2e/player.spec.ts -g "delayed suspend" reproduced the race. npm run lint, npm run typecheck, npm test (31), npm run build, node scratch/check-client.cjs (10 clean scripts) and $env:PRODUCTION="1"; npm run test:e2e -- tests/e2e/player.spec.ts passed after transition tracking.

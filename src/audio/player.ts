@@ -6,6 +6,7 @@ export class GraphAudio {
   private frame = 0;
   private generation = 0;
   private paused = false;
+  private transition = 0;
   private tick?: () => void;
 
   constructor(private interrupted: () => void) {}
@@ -19,6 +20,7 @@ export class GraphAudio {
 
   stop() {
     this.generation++;
+    this.transition++;
     cancelAnimationFrame(this.frame);
     this.tick = undefined;
     this.paused = false;
@@ -39,22 +41,27 @@ export class GraphAudio {
 
   pause() {
     this.paused = true;
+    const transition = ++this.transition;
     cancelAnimationFrame(this.frame);
-    void this.context?.suspend().catch(this.interrupted);
+    void this.context?.suspend().catch(() => {
+      if (this.transition === transition) this.interrupted();
+    });
   }
 
   resume() {
-    this.paused = false;
-    const generation = this.generation;
+    const transition = ++this.transition;
     void this.context
       ?.resume()
       .then(() => {
-        if (generation === this.generation && !this.paused) {
+        if (transition === this.transition) {
+          this.paused = false;
           cancelAnimationFrame(this.frame);
           this.tick?.();
         }
       })
-      .catch(this.interrupted);
+      .catch(() => {
+        if (this.transition === transition) this.interrupted();
+      });
   }
 
   private tone(
