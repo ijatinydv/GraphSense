@@ -176,7 +176,7 @@ Keep the selected graph and point across mode changes. Test long instructions an
 
   **Verify** · `npm run test:e2e -- tests/e2e/accessibility.spec.ts`. No unresolved serious or critical automated findings. Record manual NVDA results separately. Confirm keyboard use at narrow width.
 
-- [ ] **P06B** · `test(release): verify a corrected graph across every output`
+- [x] **P06B** · `test(release): verify a corrected graph across every output`
 
   **Files** · `tests/e2e/journey.spec.ts, docs/verification.md`
 

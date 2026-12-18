@@ -29,3 +29,11 @@ Run the [production measurement protocol](performance.md). Check the initial rou
 ## User validation
 
 With consent, invite a blind or low-vision learner or specialist teacher to try finding a point, comparing values and building a trace. Record completion, time, help needed and reported confusion without identifiers. Separate developer checks, teacher feedback and learner evidence. Do not imply that closing one's eyes replaces user research.
+
+## Release regression commands
+
+Run the production browser suite with the provider key disabled by playwright.config.ts. tests/e2e/journey.spec.ts mocks a photo draft, corrects minute 3 from 8 to 6 and checks the table, SVG, speech, scheduled pitch, downloaded STL vertices and board row against independent expected values. It also checks provider downtime and graph revision invalidation.
+
+Use node tests/scripts/audit-build.mjs after npm run build to reject server configuration in browser scripts. This checks generated JavaScript and does not call the provider. Keep the live diagnostic separate and obtain explicit approval before every live request.
+
+Automated axe and keyboard results do not establish NVDA usability. Record real screen-reader, phone, slicer, physical-print and learner observations separately in the phase evidence.
