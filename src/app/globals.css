@@ -119,3 +119,146 @@ summary:hover {
     outline-color: Highlight;
   }
 }
+main {
+  padding-block: 8px 32px;
+}
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+details[open] {
+  width: 100%;
+}
+figure {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px 12px 0 0;
+  margin: 0;
+  padding: 12px;
+}
+figure svg {
+  display: block;
+  width: 100%;
+  height: clamp(180px, calc(100svh - 430px), 360px);
+  font-size: 0.875rem;
+  fill: var(--ink);
+  cursor: crosshair;
+}
+figcaption {
+  text-align: center;
+}
+.selection,
+.primary {
+  background: var(--player);
+  color: white;
+}
+.selection {
+  padding: 16px;
+  border-radius: 0 0 12px 12px;
+}
+.selection :focus-visible {
+  outline-color: white;
+}
+.primary:hover {
+  background: var(--accent);
+}
+.accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+dialog {
+  width: min(24rem, 90%);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: inherit;
+  padding: 24px;
+}
+dialog::backdrop {
+  background: #14282288;
+}
+dialog button {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+}
+h2,
+h3 {
+  margin: 4px 0;
+}
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-block: 12px;
+  background: white;
+}
+th,
+td,
+caption {
+  padding: 8px;
+  text-align: start;
+  border-bottom: 1px solid var(--line);
+}
+fieldset {
+  margin: 16px 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: end;
+  gap: 12px;
+}
+input,
+select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+}
+form h1 {
+  margin-block: 16px;
+}
+.error,
+.error a {
+  color: var(--error);
+  display: block;
+}
+.error a {
+  padding: 12px 0;
+}
+[aria-invalid="true"] {
+  border-color: var(--error);
+}
+button:disabled {
+  cursor: default;
+  color: var(--support);
+}
+@media (max-width: 599px) {
+  .selection {
+    padding: 12px;
+  }
+  figure svg {
+    height: clamp(180px, calc(100svh - 440px), 300px);
+  }
+}
+@media (forced-colors: active) {
+  figure svg * {
+    stroke: CanvasText;
+  }
+  figure text {
+    stroke: none;
+    fill: CanvasText;
+  }
+  figure circle:last-child {
+    stroke: Highlight;
+  }
+}

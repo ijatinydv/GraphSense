@@ -8,7 +8,11 @@ async function check(page: Page) {
     ),
   ).toBeLessThanOrEqual(1);
   for (const action of await page
-    .locator("button:visible,summary:visible,input:visible,select:visible")
+    .locator(
+      (await page.locator("dialog").isVisible())
+        ? "dialog button"
+        : "button:visible,summary:visible,input:visible,select:visible",
+    )
     .all()) {
     await action.scrollIntoViewIfNeeded();
     expect(
@@ -43,6 +47,51 @@ for (const [width, height] of [
     await page.setViewportSize({ width, height });
     await page.goto("/");
     await expect(page.locator("h1")).toBeVisible();
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    if ([360, 390, 1280, 1366].includes(width))
+      await expect(page.locator(".selection")).toBeInViewport({ ratio: 1 });
     await check(page);
+    const change = page.getByRole("button", { name: "Change graph" });
+    await change.click();
+    await check(page);
+    await page.keyboard.press("Escape");
+    await expect(change).toBeFocused();
+    await change.click();
+    await page.getByText("Books borrowed by day", { exact: true }).click();
+    await page.getByText("View data").click();
+    await page.getByText("Edit values").click();
+    await page.getByLabel("Horizontal label").fill("");
+    await page.getByText("Confirm graph").click();
+    await expect(page.locator("#issues")).toBeFocused();
+    await check(page);
+    await page.getByLabel("Horizontal label").fill("Day");
+    for (let row = 1; row <= 8; row++) {
+      if (row > 4) {
+        await page.getByText("Add row").click();
+        await page.getByLabel("Vertical value " + row).fill("2");
+      }
+      await page
+        .getByLabel("Category " + row)
+        .fill("SchoolLibraryWithAnExtremelyLongCategoryName" + row);
+    }
+    await page.getByText("Confirm graph").click();
+    await expect(page.locator("figure li")).toHaveCount(8);
+    await check(page);
+    await expect
+      .poll(() =>
+        page.locator("figure svg").evaluate((svg) => {
+          const bounds = svg.getBoundingClientRect();
+          return [...svg.querySelectorAll("text,circle,rect")].every((item) => {
+            const box = item.getBoundingClientRect();
+            return (
+              box.left >= bounds.left - 1 &&
+              box.right <= bounds.right + 1 &&
+              box.top >= bounds.top - 1 &&
+              box.bottom <= bounds.bottom + 1
+            );
+          });
+        }),
+      )
+      .toBe(true);
   });
 }

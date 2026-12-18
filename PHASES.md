@@ -42,7 +42,7 @@ In P01A establish the paper, ink, teal and type tokens in globals.css. Implement
 
   **Verify** · `npm test -- tests/unit/schema.test.ts`. Accept all four valid fixtures, preserve zero and category order, reject each invalid input and point to the offending field.
 
-- [ ] **P01C** · `feat(review): add editable chart tables and revision confirmation`
+- [x] **P01C** · `feat(review): add editable chart tables and revision confirmation`
 
   **Files** · `src/graph/review.ts, src/components/GraphReview.tsx, src/app/page.tsx`
 

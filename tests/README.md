@@ -1,6 +1,6 @@
 # Test conventions
 
-P01 creates these scripts and pins dependencies. They do not exist at planning time. Run at the repository root in PowerShell.
+Use Node.js 24 and npm 11. After building, run `$env:PRODUCTION="1"; npm run test:e2e; Remove-Item Env:PRODUCTION` to include the cold-route JavaScript budget check. Run at the repository root in PowerShell.
 
 | Command | Required outcome |
 |---|---|

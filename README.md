@@ -3,7 +3,9 @@
 
 GraphSense is a ZuraHack project for blind and low-vision learners practising secondary-school maths in Nigeria. A teacher or learner checks a graph once. The same values drive spoken navigation, pitch, a tactile model and a reusable board exercise.
 
-**Current stage** · Planning complete. Application development begins with P01. No app, test run, deployment or physical print is claimed yet.
+**Current stage** · Graph review is available locally. Audio, photos, tactile exports and practice are planned.
+
+With Node.js 24 and npm 11, run `npm ci`, then `npm run dev`. Open [localhost:3000](http://localhost:3000). No credentials are needed. Choose **View data** to inspect or edit the tank, or **Change graph** to select another example or enter values. Changes stay in this tab until reload.
 
 ## Start here
 
@@ -27,7 +29,7 @@ GraphSense is a ZuraHack project for blind and low-vision learners practising se
 | [fixtures](fixtures/README.md) | Original sample graphs and expected values |
 | [hardware](hardware/README.md) | Reusable board and tactile production notes |
 | [tests](tests/README.md) | Test organisation and commands |
-| src/ | Application code, created in P01 |
+| src/ | Application routes, components and graph data rules |
 | public/ | Static app assets, created when first needed |
 
 The working name is shared with an unrelated [blockchain project](https://graphsense.org/). Use **GraphSense — Maths through sound and touch** and a descriptive public repository slug such as `graphsense-maths`. No affiliation is implied.
