@@ -90,7 +90,7 @@ Apply the review layout and pending states from design.md. Test cancellation and
 
   **Verify** · `npm test -- tests/unit/image.test.ts`. Exercise missing image, malformed bytes, oversize and valid inputs. Rejections occur before provider calls.
 
-- [ ] **P03B** · `feat(vision): extract uncertain chart fields into reviewable drafts`
+- [x] **P03B** · `feat(vision): extract uncertain chart fields into reviewable drafts`
 
   **Files** · `src/server/vision.ts, src/server/draft.ts, src/app/api/extract/route.ts, .env.example, README.md`
 

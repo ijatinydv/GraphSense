@@ -1,4 +1,5 @@
 import { readImage } from "../../../server/image";
+import { extract, ExtractionError } from "../../../server/vision";
 import { imageHelp } from "../../../graph/imageLimits";
 function reply(body: unknown, status: number) {
   return Response.json(body, {
@@ -7,13 +8,20 @@ function reply(body: unknown, status: number) {
   });
 }
 export async function POST(request: Request) {
+  const origin = request.headers.get("origin");
+  if (origin && origin !== new URL(request.url).origin)
+    return reply({ error: "Open the graph workspace to send a photo." }, 403);
+  let image: Buffer;
   try {
-    await readImage(request);
+    image = await readImage(request);
   } catch {
     return reply({ error: imageHelp }, 400);
   }
-  return reply(
-    { error: "Photo reading is unavailable. Enter values manually." },
-    503,
-  );
+  try {
+    return reply(await extract(image, request.signal), 200);
+  } catch (error) {
+    if (error instanceof ExtractionError)
+      return reply({ error: error.message }, error.status);
+    return reply({ error: "Photo reading is unavailable." }, 503);
+  }
 }

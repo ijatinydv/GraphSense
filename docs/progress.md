@@ -55,3 +55,7 @@ The full dev suite caught a first Enter press with no playback. npm run test:e2e
 ### 2026-12-18 · P03A
 
 npm test -- tests/unit/image.test.ts failed on missing module then passed 5 tests. npm run lint, npm run typecheck, npm test (21), npm run build and npm run test:e2e (23 after player fix) passed. node fixtures/images/generate.mjs created line, bar, blurred and unsupported PNG fixtures from independent drawing instructions. Server returns no-store errors and normalizes valid static images to oriented JPEG without input metadata.
+
+### 2026-12-18 · P03B
+
+npm test -- tests/unit/vision.test.ts first failed 8 cases against the unavailable stub then passed all 9 mocks. npm run lint, npm run typecheck, npm test (30), npm run build and node scratch/check-client.cjs (10 scripts, no secret, variable name or provider URL) passed after moving a local diagnostic out of TS compilation. npx vitest run --config scratch/live.config.mjs (untracked, one authorized Novita tank request) returned HTTP 200 with validated draft, 13.28 s test. Success output suppressed the field comparison. No accuracy inferred. No raw response retained.

@@ -35,3 +35,9 @@ Choose **Play graph** to trace the whole graph. Space or Enter activates the foc
 | public/ | Static app assets, created when first needed |
 
 The working name is shared with an unrelated [blockchain project](https://graphsense.org/). Use **GraphSense — Maths through sound and touch** and a descriptive public repository slug such as `graphsense-maths`. No affiliation is implied.
+
+### Photo extraction setup
+
+Copy the empty variable from `.env.example` into an ignored `.env.local` and set `NOVITA_API_KEY` on the server. Restart Next.js after changing it. Without credentials, use examples or enter values. Never put a key in client code or commit it.
+
+Photo reading uses the [Novita API](https://api.novita.ai/openai/models) with `deepseek/deepseek-v4.1-flash-1214`. Each explicit send or retry may incur charges. Use cropped, non-personal charts only. GraphSense checks the decoded image, removes metadata and sends normalized JPEG pixels to Novita. Text visible in pixels remains visible. GraphSense does not log or store images or provider responses. Provider handling is separate. Cancel stops waiting and cannot recall an image already sent. Before public deployment, restrict access to this billable endpoint.

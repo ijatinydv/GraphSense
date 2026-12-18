@@ -45,7 +45,7 @@ it.each(["jpeg", "png", "webp"] as const)(
   },
 );
 it("returns a private unavailable response without credentials", async () => {
-  vi.stubEnv("OPENROUTER_API_KEY", "");
+  vi.stubEnv("NOVITA_API_KEY", "");
   try {
     const response = await POST(
       upload(photo(await picture().png().toBuffer())),
