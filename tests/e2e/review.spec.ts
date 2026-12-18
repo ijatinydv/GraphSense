@@ -86,3 +86,17 @@ test("keyboard books entry and error recovery", async ({ page }) => {
   await page.getByText("View data").press("Enter");
   await expect(page.locator("tbody td")).toHaveText(["4", "0", "6", "2"]);
 });
+test("new row receives focus before the next animation frame", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByText("View data").click();
+  await page.getByText("Edit values").click();
+  expect(
+    await page.getByText("Add row").evaluate(async (button) => {
+      if (button instanceof HTMLButtonElement) button.click();
+      await Promise.resolve();
+      return document.activeElement?.id;
+    }),
+  ).toBe("points.5.x");
+});

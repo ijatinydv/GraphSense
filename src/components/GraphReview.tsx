@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { Graph } from "../graph/schema";
 import { readDraft } from "../graph/review";
 
@@ -132,9 +132,15 @@ export default function GraphReview({ initial, onConfirm, onCancel }: Props) {
       ))}
     </>
   );
+  const pendingFocus = useRef("");
   function focusAfterRender(id: string) {
-    requestAnimationFrame(() => document.getElementById(id)?.focus());
+    pendingFocus.current = id;
   }
+  useLayoutEffect(() => {
+    if (pendingFocus.current)
+      document.getElementById(pendingFocus.current)?.focus();
+    pendingFocus.current = "";
+  });
   return (
     <form
       noValidate

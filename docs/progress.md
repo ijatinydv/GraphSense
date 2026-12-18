@@ -33,3 +33,7 @@ npm ci --prefer-offline (391 packages, zero reported vulnerabilities), npm run l
 ### 2026-12-18 · P02A
 
 npm test -- tests/unit/score.test.ts caught missing module then passed 3 tests. npm run lint, npm run typecheck and npm test passed (16). Normal speed spans four seconds between line endpoints or one second per bar. Values use the full y scale including zero.
+
+### 2026-12-18 · P02 review fix
+
+npm run test:e2e -- tests/e2e/review.spec.ts -g "new row" failed with no focus before animation. Moved focus to layout commit. npm run lint, npm run typecheck, npm test (16), npm run test:e2e -- tests/e2e/review.spec.ts tests/e2e/responsive.spec.ts (13) passed with the pending player changes.
