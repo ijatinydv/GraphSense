@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1220" viewBox="0 0 1440 1220" role="img" aria-labelledby="title description">
+<title id="title">GraphSense architecture</title>
+<desc id="description">A photo is sent explicitly to a server route for validation and metadata removal, then to Novita-hosted DeepSeek for draft transcription. A teacher reviews the draft or manual values and confirms one graph revision. Pre-reviewed examples can also supply that revision. Local browser outputs include audio, a Manifold-generated STL and Three.js preview, board guidance and practice.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#60766f"/></marker></defs>
+<rect width="1440" height="1220" fill="#f7f7f2"/>
+<style>text{font-family:'Segoe UI',Arial,sans-serif;fill:#142822}.label{font-size:17px;font-weight:700;letter-spacing:1.8px;fill:#006653}.heading{font-size:24px;font-weight:600}.detail{font-size:18px;fill:#495f58}.edge{fill:none;stroke:#60766f;stroke-width:2;marker-end:url(#arrow)}.card{fill:#fff;stroke:#cbd7cf;stroke-width:1.5}.white{fill:#fff}.pale{fill:#dcece2}</style>
+
+<text x="64" y="78" style="font-family:Georgia,serif;font-size:48px;letter-spacing:-1px">GraphSense</text>
+<text x="64" y="116" class="detail" text-anchor="start">One checked graph. Sound, touch and practice.</text>
+<text x="1376" y="76" class="label" text-anchor="end">TEACHER-ASSISTED CLASSROOM</text>
+<text x="64" y="170" class="label" text-anchor="start">01  ADD A GRAPH</text>
+<rect x="456" y="150" width="436" height="208" rx="10" fill="#e9efe8" stroke="#cbd7cf" stroke-width="1.5"/>
+<text x="480" y="183" class="label" text-anchor="start">OPTIONAL PHOTO READING · SERVER</text>
+<rect x="480" y="205" width="388" height="104" rx="10" fill="#fff" stroke="#cbd7cf" stroke-width="1.5"/>
+<text x="504" y="240" class="heading" text-anchor="start">Next.js API route</text>
+<text x="504" y="269" class="detail" text-anchor="start">Sharp · image checks · metadata removal</text>
+<text x="504" y="294" class="detail" text-anchor="start">API key stays on the server</text>
+<rect x="964" y="150" width="412" height="208" rx="10" fill="#fff4de" stroke="#a98951" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="988" y="183" class="label" text-anchor="start">EXTERNAL MODEL SERVICE</text>
+<text x="988" y="240" class="heading" text-anchor="start">Novita-hosted DeepSeek</text>
+<text x="988" y="274" class="detail" text-anchor="start">Returns draft values and warnings</text>
+<text x="988" y="302" class="detail" text-anchor="start">The model cannot approve a graph</text>
+<rect x="64" y="205" width="304" height="104" rx="10" fill="#fff" stroke="#cbd7cf" stroke-width="1.5"/>
+<text x="88" y="247" class="heading" text-anchor="start">Graph photo</text>
+<text x="88" y="280" class="detail" text-anchor="start">User chooses Read graph photo</text>
+<path d="M368 257 H480" class="edge"/>
+<text x="424" y="235" class="detail" text-anchor="middle">Explicit send</text>
+<path d="M868 257 H964" class="edge"/>
+<text x="916" y="235" class="detail" text-anchor="middle">Image</text>
+<text x="482" y="407" class="label" text-anchor="start">02  REVIEW AND CONFIRM</text>
+<rect x="64" y="434" width="304" height="118" rx="10" fill="#fff" stroke="#cbd7cf" stroke-width="1.5"/>
+<text x="88" y="477" class="heading" text-anchor="start">Manual values</text>
+<text x="88" y="509" class="detail" text-anchor="start">Entered directly in the browser</text>
+<rect x="482" y="434" width="436" height="118" rx="10" fill="#fff" stroke="#cbd7cf" stroke-width="1.5"/>
+<text x="506" y="476" class="heading" text-anchor="start">Teacher review + Zod validation</text>
+<text x="506" y="507" class="detail" text-anchor="start">Check title, axes, units and every point</text>
+<path d="M368 493 H482" class="edge"/>
+<path d="M1170 309 V493 H918" class="edge"/>
+<text x="1044" y="470" class="detail" text-anchor="middle">Draft + warnings</text>
+<rect x="64" y="632" width="304" height="118" rx="10" fill="#fff" stroke="#cbd7cf" stroke-width="1.5"/>
+<text x="88" y="675" class="heading" text-anchor="start">Original examples</text>
+<text x="88" y="707" class="detail" text-anchor="start">Chosen explicitly by the user</text>
+<rect x="482" y="632" width="436" height="118" rx="10" fill="#073f36" stroke="#073f36" stroke-width="1.5"/>
+<text x="700" y="678" class="heading white" text-anchor="middle">ONE CONFIRMED GRAPH</text>
+<text x="700" y="711" class="detail pale" text-anchor="middle">Shared revision · edits invalidate outputs</text>
+<path d="M700 552 V632" class="edge"/>
+<text x="724" y="599" class="detail" text-anchor="start">Confirm</text>
+<path d="M368 691 H482" class="edge"/>
+<text x="424" y="671" class="detail" text-anchor="middle">Pre-reviewed</text>
+<text x="64" y="829" class="label" text-anchor="start">03  EXPLORE THE SAME DATA · LOCAL BROWSER PROCESSING</text>
+<path d="M700 750 V852 M216 852 H1224" fill="none" stroke="#60766f" stroke-width="2"/>
+<rect x="64" y="888" width="304" height="196" rx="10" fill="#fff" stroke="#cbd7cf" stroke-width="1.5"/>
+<path d="M216 852 V888" class="edge"/>
+<text x="88" y="932" class="heading" text-anchor="start">Listen</text>
+<text x="88" y="970" class="detail" text-anchor="start">Web Audio pitch</text>
+<text x="88" y="1001" class="detail" text-anchor="start">Optional browser speech</text>
+<text x="88" y="1032" class="detail" text-anchor="start">Exact point navigation</text>
+<rect x="400" y="888" width="304" height="196" rx="10" fill="#fff" stroke="#cbd7cf" stroke-width="1.5"/>
+<path d="M552 852 V888" class="edge"/>
+<text x="424" y="932" class="heading" text-anchor="start">3D model + STL</text>
+<text x="424" y="970" class="detail" text-anchor="start">Manifold in a Web Worker</text>
+<text x="424" y="1001" class="detail" text-anchor="start">Three.js interactive preview</text>
+<text x="424" y="1032" class="detail" text-anchor="start">STL download for slicing</text>
+<rect x="736" y="888" width="304" height="196" rx="10" fill="#fff" stroke="#cbd7cf" stroke-width="1.5"/>
+<path d="M888 852 V888" class="edge"/>
+<text x="760" y="932" class="heading" text-anchor="start">Build by touch</text>
+<text x="760" y="970" class="detail" text-anchor="start">Reusable-board guidance</text>
+<text x="760" y="1001" class="detail" text-anchor="start">Optional SVG craft outline</text>
+<text x="760" y="1032" class="detail" text-anchor="start">Shared graph coordinates</text>
+<rect x="1072" y="888" width="304" height="196" rx="10" fill="#fff" stroke="#cbd7cf" stroke-width="1.5"/>
+<path d="M1224 852 V888" class="edge"/>
+<text x="1096" y="932" class="heading" text-anchor="start">Practice</text>
+<text x="1096" y="970" class="detail" text-anchor="start">Original tank + books</text>
+<text x="1096" y="1001" class="detail" text-anchor="start">Typed answers</text>
+<text x="1096" y="1032" class="detail" text-anchor="start">Feedback after submission</text>
+<path d="M64 1122 H1376" stroke="#cbd7cf"/>
+<text x="720" y="1160" class="detail" text-anchor="middle">Teacher verifies the input. The learner explores, with assistance available.</text>
+<text x="720" y="1192" class="detail" text-anchor="middle">Prototype · independent use and physical print usability remain unvalidated.</text>
+</svg>
