@@ -3,7 +3,7 @@
 
 GraphSense is a classroom prototype for blind and low-vision secondary-school learners in Nigeria. Review one graph, explore its values through sound, download a raised 3D model and practise a question using the same data.
 
-The application works locally without an account or a vision key. Photo transcription is optional. Automated verification is recorded in [progress](docs/progress.md). Manual NVDA, physical-phone, slicer, print and learner checks remain open.
+The application works locally without an account or a vision key. Photo transcription is optional. Automated verification is recorded in [validation notes](docs/validation.md). Manual NVDA, physical-phone, slicer, print and learner checks remain open.
 
 ## Run locally
 
@@ -94,7 +94,7 @@ The raised dot indicates the upper-left corner. Stronger axes, smaller ticks, a 
 | Initial compressed JavaScript | Homepage 137.6 KiB; workspace 181.1 KiB, each within 220 KiB |
 | Live extraction | One authorized synthetic tank request matched 23/23 fields, including 10/10 coordinates |
 
-The extraction result covers one original synthetic chart. It does not establish accuracy on classroom photos. Performance numbers are laptop laboratory measurements, with mobile throttling where specified. Full results and remaining gaps are in [progress](docs/progress.md).
+The extraction result covers one original synthetic chart. It does not establish accuracy on classroom photos. Performance numbers are laptop laboratory measurements, with mobile throttling where specified. Full results and remaining gaps are in [validation notes](docs/validation.md).
 
 Manual NVDA, real-phone keyboards, slicer inspection, physical printing, tactile-reader use and learning outcomes remain unverified. This is a prototype, with no JAMB endorsement or approval for live exams. Earlier [reporting on mathematical access barriers](https://www.premiumtimesng.com/news/more-news/781587-blind-students-association-seeks-solutions-to-utme-challenges.html) motivates the project.
 
@@ -125,10 +125,12 @@ Run the production build first. Browser tests mock photo extraction and disable 
 | fixtures/ | Original values and synthetic images |
 | tests/ | Unit, browser and performance verification |
 | docs/ | [Brief](docs/idea.md), [architecture](docs/architecture.md), [design](docs/design.md), [verification](docs/verification.md) and [performance](docs/performance.md) |
-| submission/ | Demo script, write-up, credits and posting checklist |
+| submission/ | Project write-up, dependency credits and font licence |
 
 ## Licence and credits
 
 GraphSense project code is licensed under the [MIT licence](LICENSE). Dependencies and assets retain their respective licences. See [credits](submission/credits.md).
 
 The name is shared with an unrelated [blockchain project](https://graphsense.org/). This project is **GraphSense — Maths through sound and touch**, with no affiliation.
+
+Internal phase plans, agent instructions, progress logs and posting drafts are kept locally and excluded from version control. Public setup, architecture, design, acceptance checks, validation results and credits remain available for contributors.

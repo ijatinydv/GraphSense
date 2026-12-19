@@ -20,11 +20,11 @@ The rising, level and falling pitch follows these values. The same coordinates g
 
 ## Results and limits
 
-The Phase 6 record contains 62 passing unit tests, 52 passing production Chromium checks and 5 passing production performance checks. Actual Chromium zoom at 200% and 400% passed. Initial encoded JavaScript measured 177.9 KiB against a 220 KiB budget. These are laptop laboratory results, with mobile throttling where documented, not field Web Vitals.
+The homepage release has 62 passing unit tests, 65 passing production Chromium checks and 6 passing production performance checks. Actual Chromium zoom at 200% and 400% passed. Initial encoded JavaScript measured 137.6 KiB for the homepage and 181.1 KiB for the workspace, each within a 220 KiB budget. These are laptop laboratory results, with mobile throttling where documented, not field Web Vitals.
 
 One previously authorized live request on the original synthetic tank matched 23/23 expected scalar fields, including 10/10 coordinates, with no warnings, in 10.038 seconds. This single fixture does not establish classroom-photo accuracy. Routine browser tests and the local rehearsal use mocked provider responses.
 
-The owner confirmed audible output in Chrome. NVDA, a physical phone keyboard, slicing, physical printing, tactile-reader usability, physical board construction and learning gains remain unverified. The Phase 6 release gate remains open. See [verification evidence](../docs/progress.md).
+The owner confirmed audible output in Chrome. NVDA, a physical phone keyboard, slicing, physical printing, tactile-reader usability, physical board construction and learning gains remain unverified. Manual release checks remain open. See [verification evidence](../docs/validation.md).
 
 ## How it was built and credited
 
@@ -36,4 +36,4 @@ Validate the physical model with a slicer and tactile readers, test NVDA and a r
 
 ## Submission status
 
-This is a prepared draft. Public repository access, the public X video, event registration/Discord role and workspace submission are unverified or pending. No external posting or submission has been performed. Follow the [submission checklist](README.md) before publishing.
+This is a prepared draft. Public repository access, the public X video, event registration/Discord role and workspace submission are unverified or pending. No external posting or submission has been performed. Review the [setup and verification limits](../README.md#verification-and-limits) before publishing.

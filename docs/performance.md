@@ -1,6 +1,6 @@
 # Performance and system design
 
-Keep the sample usable before any upload, provider request or 3D work. These are engineering targets for the implementation agent. No measurements exist at planning time.
+Keep the sample usable before any upload, provider request or 3D work. These are engineering targets. Recorded results and remaining limits are in [validation](validation.md).
 
 ## Critical path
 
@@ -28,7 +28,7 @@ Keep one current graph revision, one player and at most one active job per expen
 1. Run npm run build, then npm run start with no provider key. Start a fresh Chromium profile without extensions. Close development servers. Record hardware, browser, build commit and throttling.
 2. Capture three cold loads per profile at 1366 × 768 unthrottled and 390 × 844 with 4× CPU slowdown, 1.6 Mbps down, 750 Kbps up and 150 ms latency. Disable cache. Log each LCP, CLS and JS transfer, plus median and worst. Require median LCP ≤ 2.5 s and CLS ≤ 0.1 in each run. Record network failures separately.
 3. Inspect the production waterfall and build output for forbidden eager modules. Run the interaction sequence above. Trace a slow extraction, cancellation and model generation while navigating the page. Confirm pending feedback renders promptly and existing controls remain usable.
-4. Prefer a real phone check in addition to emulation. Store a concise results table in docs/progress.md. Keep large traces outside Git. Document device gaps and missed budgets, fix the largest measured cause and retest. Never label emulated results as field data.
+4. Prefer a real phone check in addition to emulation. Store a concise results table in docs/validation.md. Keep large traces outside Git. Document device gaps and missed budgets, fix the largest measured cause and retest. Never label emulated results as field data.
 
 ## Implemented lab harness
 

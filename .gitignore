@@ -19,3 +19,12 @@ exports/
 .venv/
 __pycache__/
 next-env.d.ts
+
+# Local planning and submission drafts
+/AGENTS.md
+/PHASES.md
+/docs/progress.md
+/submission/README.md
+/submission/demo.md
+/submission/captions.srt
+/submission/x-post.md
