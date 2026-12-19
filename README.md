@@ -1,57 +1,134 @@
 # GraphSense
-**Explore maths graphs through sound and touch.**
+**Maths through sound and touch**
 
-GraphSense is a ZuraHack project for blind and low-vision learners practising secondary-school maths in Nigeria. A teacher or learner checks a graph once. The same values drive spoken navigation, pitch, a tactile model and a reusable board exercise.
+GraphSense is a classroom prototype for blind and low-vision secondary-school learners in Nigeria. Review one graph, explore its values through sound, download a raised 3D model and practise a question using the same data.
 
-**Current stage** · Graph review, listening and optional photo transcription are available locally. Scaled paper templates, STL exports and an optional 3D preview are available. Reusable board instructions and two sample practice exercises are available.
+The application works locally without an account or a vision key. Photo transcription is optional. Automated verification is recorded in [progress](docs/progress.md). Manual NVDA, physical-phone, slicer, print and learner checks remain open.
 
-With Node.js 24 and npm 11, run `npm ci`, then `npm run dev`. Open [localhost:3000](http://localhost:3000). Examples and manual entry need no credentials. Choose **View data** to inspect or edit the tank, or **Change graph** to select another example or enter values. Changes stay in this tab until reload.
+## Run locally
 
-Choose **Play graph** to trace the whole graph. Space or Enter activates the focused button. Use the left and right arrow keys on player buttons to step through the values. **Repeat** replays one point. Turn **Speech** on for spoken steps using the browser voice. Speech starts off so screen readers can use the text announcement. Changing speed stops playback. Press Play graph to restart at the new speed.
+Use Node.js 24 and npm 11. The verified environment used Node 24.14.1 and npm 11.21.0. Start in a source checkout with `package.json` at the root.
 
-## Start here
+~~~powershell
+npm ci
+npm run build
+npm run start
+~~~
 
-1. Read [the product brief](docs/idea.md) and [agent instructions](AGENTS.md).
-2. Check [progress](docs/progress.md) and open [the phase plan](PHASES.md).
-3. Give your coding agent the instruction below.
+Open [localhost:3000](http://localhost:3000). For development, use `npm run dev` instead of the build and start commands.
 
-> Read AGENTS.md and PHASES.md. Complete the first unfinished phase only, in order. Verify every chunk, commit each meaningful change separately, update the progress log, then report evidence, commit hashes and blockers. Do not publish or start another phase.
+Source access is currently required. The configured [GitHub repository](https://github.com/ijatinydv/GraphSense) returned 404 when checked without authentication on 19 December 2026. Public access must be verified before sharing it with judges.
+
+## Try the sample
+
+1. The page opens on **Water in a tank**. Choose **Play graph**.
+2. Use **Previous**, **Next** or **Repeat** to explore exact values. Expand **Options** for speed and speech.
+3. Use **View data → Edit values** to change a value. Confirm it to update the graph and its outputs.
+4. Choose **Tactile → Generate STL → Download STL** for a raised model. **Show 3D model** opens the optional preview.
+5. Choose **Practice**, enter an answer and select **Check answer**. **Try again** clears the attempt.
+
+**Change graph** offers four original examples, manual entry and photo upload. Tank rises, holds, rises and falls. Books includes a zero bar. Flat and uneven examples test constant values and unequal spacing.
+
+Practice questions are tied to the unchanged tank and books data. Editing the graph clears attempts and can make its original question unavailable. Attempts also reset when leaving Practice.
+
+## Keyboard, speech and touch
+
+Tab moves between controls with visible focus. Enter and Space activate the focused button. Left and right arrows step through points within the player controls. Typing in forms keeps normal input behaviour.
+
+Speech starts off so screen readers can use the text announcements. Enable **Speech** for spoken point values, or **Board speech** for construction instructions. Browser voice availability varies. Written values remain available when speech is unavailable.
+
+The 3D preview supports drag to orbit and scroll to zoom. Touch users can drag and pinch. Focus the model for Shift + arrow rotation, +/− zoom and Home to restore the view. The preview renders on interaction and can be closed.
+
+Changing modes or editing stops playback. Stop, cancellation and page exit release active work. Graph changes invalidate old exports.
+
+## Supported graphs
+
+| Input | Supported scope |
+|---|---|
+| Line | One series, 2–8 finite points with strictly increasing numeric x |
+| Bar | One series, 2–8 unique categories in source order |
+| Axes | Numeric scales start at zero and use equal linear steps |
+| Ticks | Positive steps divide each scale into 1–10 intervals |
+| Values | Within the axis bounds. Zero, flat series and unequal x spacing are allowed |
+
+Multi-series charts, pie charts, logarithmic axes, equations and general PDF ingestion are outside this build. See the [data contract](docs/architecture.md).
+
+## Optional photo transcription
+
+Create an ignored `.env.local` in the project root and copy the variable name from [.env.example](.env.example).
+
+~~~dotenv
+NOVITA_API_KEY=
+~~~
+
+Set the value locally and restart the app. Keep the key out of chat, screenshots, client code and Git.
+
+Choose **Change graph → Upload photo**, preview the image, then explicitly select **Send to Novita**. The server uses `deepseek/deepseek-v4.1-flash-1214` through [Novita](https://novita.ai/). Each send or retry may incur charges. Approval is required before an agent makes a live request.
+
+Uploads accept one static JPEG, PNG or WebP up to 4 MiB and 12 million decoded pixels. The server checks actual decoding and type, applies orientation, removes metadata and converts the image to JPEG within 2400 × 2400 pixels before forwarding it.
+
+Use cropped charts without personal information. Text visible in image pixels remains visible after metadata removal. Review every extracted field against the photo before confirming. A missing warning does not guarantee accuracy.
+
+GraphSense keeps images and drafts in memory for the current tab and request. It does not deliberately save images or log raw provider replies. The provider receives the normalized image and has its own data handling terms. Cancel stops waiting and cannot recall an image already transmitted.
+
+If the key is absent, access is denied or the service fails, the app explains the failure and retains sample and manual-entry paths. Photo requests have a 20-second timeout with no automatic paid retry. Before public deployment, review provider data handling and protect the billable endpoint against abuse.
+
+## 3D printing and reusable board
+
+The STL is a single solid generated locally in a worker. It measures 150 × 120 mm, with a 2 mm base and raised features up to 5 mm total height. Relief height distinguishes graph features; position on the axes represents values.
+
+Open the STL in the slicer used for your printer. Confirm millimetres, place the flat base on the build plate with raised features facing up, select your printer and material profile, and inspect the sliced layers. Export the printer-specific instructions from the slicer.
+
+The raised dot indicates the upper-left corner. Stronger axes, smaller ticks, a raised line or separate bars, and zero markers support touch exploration. The coordinate key and audio provide exact values. STL and SVG downloads work without WebGL. Physical print quality and tactile-reader usability remain unverified.
+
+**Build on a reusable board** gives optional step-by-step instructions for a pegboard or cardboard grid. Off-grid values block exact placement rather than being rounded. An optional SVG outline supports handmade raised diagrams.
+
+## Verification and limits
+
+| Evidence | Recorded result |
+|---|---|
+| Unit tests | 62 passed |
+| Production browser checks | 52 passed |
+| Production performance checks | 5 passed |
+| Actual browser zoom | 200% and 400% passed in isolated Chromium |
+| Initial compressed JavaScript | 177.9 KiB against a 220 KiB budget |
+| Live extraction | One authorized synthetic tank request matched 23/23 fields, including 10/10 coordinates |
+
+The extraction result covers one original synthetic chart. It does not establish accuracy on classroom photos. Performance numbers are laptop laboratory measurements, with mobile throttling where specified. Full results and remaining gaps are in [progress](docs/progress.md).
+
+Manual NVDA, real-phone keyboards, slicer inspection, physical printing, tactile-reader use and learning outcomes remain unverified. This is a prototype, with no JAMB endorsement or approval for live exams. Earlier [reporting on mathematical access barriers](https://www.premiumtimesng.com/news/more-news/781587-blind-students-association-seeks-solutions-to-utme-challenges.html) motivates the project.
+
+## Developer checks
+
+~~~powershell
+npm run lint
+npm run typecheck
+npm test
+npx playwright install chromium
+$env:PRODUCTION = "1"
+npm run test:e2e
+Remove-Item Env:PRODUCTION
+~~~
+
+Run the production build first. Browser tests mock photo extraction and disable the provider key. The optional `npm run diagnose:tank` makes a billable live request and needs explicit approval every time. Production performance runs independently with `npm run test:perf`. See [test instructions](tests/README.md) for its server setup and measurement method.
 
 ## Project map
 
 | Path | Responsibility |
 |---|---|
-| [PHASES.md](PHASES.md) | Ordered build checklist and completion tests |
-| [docs/architecture.md](docs/architecture.md) | Data contract, code layout and technical choices |
-| [docs/design.md](docs/design.md) | Final visual direction, component behaviour and responsive layouts |
-| [docs/performance.md](docs/performance.md) | Loading strategy, audio scheduling, workers and measurement budgets |
-| [docs/verification.md](docs/verification.md) | Test cases, manual checks and print validation |
-| [docs/research.md](docs/research.md) | Evidence, prior work and limits on claims |
-| [submission](submission/README.md) | Demo, write-up, credit and event checklist |
-| [fixtures](fixtures/README.md) | Original sample graphs and expected values |
-| [hardware](hardware/README.md) | Reusable board and tactile production notes |
-| [tests](tests/README.md) | Test organisation and commands |
-| src/ | Application routes, components and graph data rules |
-| public/ | Static app assets, created when first needed |
+| src/graph/ | Validation and reviewed graph revisions |
+| src/audio/ | Pitch, timing and playback cancellation |
+| src/components/ | Review, player, tactile and practice controls |
+| src/server/ | Image checks and the server-only provider boundary |
+| src/tactile/ | Shared physical layout, SVG, solid geometry and STL |
+| src/practice/ | Original questions and answer checks |
+| fixtures/ | Original values and synthetic images |
+| tests/ | Unit, browser and performance verification |
+| docs/ | [Brief](docs/idea.md), [architecture](docs/architecture.md), [design](docs/design.md), [verification](docs/verification.md) and [performance](docs/performance.md) |
+| submission/ | Demo script, write-up, credits and posting checklist |
 
-The working name is shared with an unrelated [blockchain project](https://graphsense.org/). Use **GraphSense — Maths through sound and touch** and a descriptive public repository slug such as `graphsense-maths`. No affiliation is implied.
+## Licence and credits
 
-### Photo extraction setup
+GraphSense project code is licensed under the [MIT licence](LICENSE). Dependencies and assets retain their respective licences. See [credits](submission/credits.md).
 
-Copy the empty variable from `.env.example` into an ignored `.env.local` and set `NOVITA_API_KEY` on the server. Restart Next.js after changing it. Without credentials, use examples or enter values. Never put a key in client code or commit it.
-
-Photo reading uses the [Novita API](https://api.novita.ai/openai/models) with `deepseek/deepseek-v4.1-flash-1214`. Each explicit send or retry may incur charges. Use cropped, non-personal charts only. GraphSense checks the decoded image, removes metadata and sends normalized JPEG pixels to Novita. Text visible in pixels remains visible. GraphSense does not log or store images or provider responses. Provider handling is separate. Cancel stops waiting and cannot recall an image already sent. Before public deployment, restrict access to this billable endpoint.
-
-Choose **Change graph → Upload photo** and preview a cropped chart. **Send to Novita** starts extraction. Review the photo alongside the editable fields, correct any mistakes and choose **Confirm graph** before listening. A missing warning does not guarantee accuracy. **Retake** discards the photo draft. **Cancel** returns to the previous graph.
-
-### Tactile materials
-
-Choose **Tactile**, then **Generate STL** and **Download STL** for a raised graph tile. Open the STL in your printer’s slicer, confirm millimetres and place the flat base on the build plate. Inspect the layers and export the printer-specific instructions using the correct printer and material profile. A slicer is required between the model and the printer.
-
-The STL is a single solid built locally in a worker. **Show 3D model** loads the optional preview. Drag to orbit the model, including above and below the tile, and scroll to zoom. Touch users can drag and pinch. Focus the model for Shift + arrow rotation, +/− zoom and Home to restore the view. Downloads remain available without WebGL. The prototype is 150 × 120 mm with a 2 mm base. Check the file in a slicer before printing. Physical print quality and tactile-reader usability are unverified. The coordinate key explains how to orient and explore the raised graph. An optional craft outline supports handmade raised diagrams.
-
-### Board guidance and practice
-
-In **Tactile**, **Build on a reusable board** gives one construction step at a time. Use Previous board step, Next board step and Repeat step, with optional Board speech. Exact placement uses the graph ticks. Off-grid values block placement instructions instead of rounding. Zero bars retain a baseline marker. The STL workflow remains the primary tactile output.
-
-In **Practice**, explore the same graph with the player, enter a numeric answer and choose **Check answer**. **Try again** clears feedback and returns focus to the answer field. Questions are provided for the unchanged Water in a tank and Books borrowed by day examples. Editing the graph clears the attempt and requires selecting the original example again for its question. No construction guidance or derived answer is shown before submission. Physical board usability and learner outcomes remain unverified.
+The name is shared with an unrelated [blockchain project](https://graphsense.org/). This project is **GraphSense — Maths through sound and touch**, with no affiliation.

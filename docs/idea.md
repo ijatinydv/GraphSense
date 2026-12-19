@@ -15,7 +15,7 @@ A blind or low-vision secondary-school learner wants to explore a graph independ
 
 - One series. Straight segments between numeric points, or vertical bars with category labels. Support labelled axes and equal linear scale increments. See architecture.md for limits.
 - Accessible photo review, manual entry, trusted examples, audio playback, spoken point navigation, keyboard and touch buttons, screen reader support.
-- Interactive 3D preview with equivalent text, downloadable STL, printable SVG and PDF via browser print, reusable board narration, independent practice.
+- Interactive 3D preview with equivalent text, downloadable STL as the primary tactile output, an optional SVG craft outline, reusable board narration and independent practice. Following the owner's Phase 4 scope correction, there is no dedicated PDF print flow.
 - Maintain a usable local sample path if vision, speech synthesis or 3D rendering is unavailable. No printer or microphone required.
 
 **Excluded** · Mobile vibration, camera-based finger tracking, complex geometry and calculus. Also defer general PDF ingestion, equation parsing, STEP, automatic Braille, live voice commands, multi-series charts and full offline installation until the core works. The proposed defaults can be revised by the owner.

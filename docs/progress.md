@@ -10,7 +10,7 @@ The checkboxes in [PHASES.md](../PHASES.md) track chunk completion.
 | P04 · Tactile and printable outputs | Verified | Software gate passed. Slicing and physical printing unverified. |
 | P05 · Reusable board and practice | Verified | Software checks passed. Physical board and learner validation unverified. |
 | P06 · Accessibility and release checks | Blocked | Automated chunks verified. Manual NVDA and device/physical checks remain open. |
-| P07 · Demo and submission package | Pending | No checks run |
+| P07 · Demo and submission package | In progress | P07A verified. Demo recording and submission handoff checks in progress. |
 
 ## Recording rules
 
@@ -140,3 +140,12 @@ Steady playback had no task above 50 ms. The marked trace had a 1.627 ms maximum
 | Real-visit Core Web Vitals and renewed human stutter/marker assessment | Unmeasured. Lab traces and earlier owner sound confirmation are recorded separately. |
 
 All four automated chunks are implemented. Required manual validation remains open, so Phase 6 is not marked fully verified. Phase 7 has not started.
+
+
+### 2026-12-19 · P07A
+
+Replaced planning-oriented README with implemented behaviour, key-free sample walkthrough, supported graph contract, explicit Novita send/privacy boundary, STL/slicer workflow and verification limits. Added owner-approved MIT licence with GraphSense contributors as copyright holder and root package/lock metadata. Dependency versions did not change. Expanded credits from installed package licences, AI assistance and prior work. Corrected the brief’s obsolete PDF-print scope. Historical JAMB URLs now return 404; research notes identify this and retain accessible corroborating reporting.
+
+Clean source copy at ignored scratch/phase7-clean was generated from tracked files plus LICENSE without .env.local. Initial offline npm ci failed ENOTCACHED. Retrying exact npm ci outside the sandbox installed 400 packages, audited 401, and reported zero vulnerabilities. With NOVITA_API_KEY empty, npm run build passed and exact npm run start served localhost:3000. A separate isolated Chromium browser opened the sample, activated Play graph and observed Pause. No provider request was made. npm run lint, npm run typecheck and npm test passed (62 unit tests).
+
+python scratch/phase7-audit.py verified local README/credits/research targets. External GET checks returned 200 for 17 of 20 URLs, GitHub and historical JAMB returned 404, and Desmos returned 403 to the automated client. These are availability limits, not green link results. GitHub public access remains unmet. Full git log -p --all inspection found no configured current key and no high-confidence secret-token pattern; tracked paths contain no private env, uploads or exports. This bounded scan cannot prove absence of every possible secret. Earliest commit is 18 December 2026, inside the organiser’s event window. No history was changed, live API called or external publication performed. Phase 6 manual gates remain open.

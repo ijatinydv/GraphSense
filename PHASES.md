@@ -202,7 +202,7 @@ Keep the selected graph and point across mode changes. Test long instructions an
 
 **Outcome** · Prepare an honest, reproducible two-minute demonstration and public-ready documentation.
 
-- [ ] **P07A** · `docs(setup): document local launch and verified product limits`
+- [x] **P07A** · `docs(setup): document local launch and verified product limits`
 
   **Files** · `README.md, submission/credits.md`
 
