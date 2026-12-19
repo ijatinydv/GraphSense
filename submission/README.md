@@ -15,7 +15,7 @@ Checked against the [official Beta Edition event page](https://zura.com.ng/hacka
 - [x] README includes setup, demo path, limitations and privacy behaviour. Check a clean installation without credentials.
 - [x] Prepare credits.md, writeup.md, demo.md and x-post.md in this folder. Review the full Git history for secrets and sensitive fixtures.
 - [x] Rehearse 0–12 seconds on the Nigerian problem, 12–32 on photo review, 32–60 on audible exploration, 60–90 on tactile preview and board, 90–108 on practice, 108–118 on results and next steps.
-- [ ] Record with captions and audible tones. Keep the video at most two minutes. Label renders, mock data and untested capabilities honestly.
+- [x] Record with captions and audible tones. Keep the video at most two minutes. Label renders, mock data and untested capabilities honestly.
 
 ## Owner-authorized external actions
 
@@ -27,10 +27,10 @@ Checked against the [official Beta Edition event page](https://zura.com.ng/hacka
 
 The project now has an owner-approved MIT licence. Dependency and asset licences remain separate in [credits](credits.md). The earliest Git commit is dated 18 December 2026, inside the event window. This date check cannot independently prove authorship or event eligibility.
 
-The public repository URL returned 404 without authentication on 19 December. Public judge access remains unmet. Registration, team membership, Discord Builder role, track selection and workspace submission require owner verification. No external actions have been performed in Phase 7.
+The public repository URL returned 404 without authentication on 19 December. Public judge access remains unmet. Registration, team membership, Discord Builder role, track selection and workspace submission require owner verification. Public X posting and event submission have not been performed. Repository synchronization is separately authorized.
 
 Prepared documents are [the demo script](demo.md), [caption text](captions.srt), [write-up](writeup.md) and [X copy](x-post.md). Local recordings belong in ignored `scratch/phase7-demo/`. Review the final file with sound before publication. The demo's photo response is simulated and labelled. The earlier single live chart result is described separately from the rehearsal.
 
-The local `graphsense-rehearsal.mp4` is encoded with burned-in captions, H.264 video and AAC graph audio at exactly 118 seconds. Representative frames were inspected. Human listening confirmation for this recording is pending, so the combined recording checkbox remains open. The earlier Chrome sound confirmation covered the application, not this video.
+The local `graphsense-rehearsal.mp4` is encoded with burned-in captions, H.264 video and AAC graph audio at exactly 118 seconds. Representative frames were inspected. The owner confirmed that the pitch is audible in this recording. This closes the local recording check. No browser or device was specified for this listening confirmation.
 
 Phase 6 manual NVDA, device and physical/tactile checks remain open. A prepared submission package does not close those release gates or establish learning gains. Exact command evidence and recording status belong in [progress](../docs/progress.md).

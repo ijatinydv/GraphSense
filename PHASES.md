@@ -210,7 +210,7 @@ Keep the selected graph and point across mode changes. Test long instructions an
 
   **Verify** · Follow [submission checklist](submission/README.md). Follow setup verbatim. Check every link and ensure limitations agree with the verification record.
 
-- [ ] **P07B** · `docs(pitch): prepare the ZuraHack demo and project write-up`
+- [x] **P07B** · `docs(pitch): prepare the ZuraHack demo and project write-up`
 
   **Files** · `submission/demo.md, submission/writeup.md, submission/x-post.md`
 

@@ -10,7 +10,7 @@ The checkboxes in [PHASES.md](../PHASES.md) track chunk completion.
 | P04 · Tactile and printable outputs | Verified | Software gate passed. Slicing and physical printing unverified. |
 | P05 · Reusable board and practice | Verified | Software checks passed. Physical board and learner validation unverified. |
 | P06 · Accessibility and release checks | Blocked | Automated chunks verified. Manual NVDA and device/physical checks remain open. |
-| P07 · Demo and submission package | Blocked | P07A verified. P07B assets and timed recording prepared. Human listening confirmation remains open. |
+| P07 · Demo and submission package | Verified | Clean setup, prepared submission assets and 118-second captioned rehearsal verified. Owner confirmed recorded pitch is audible. External publication remains pending. |
 
 ## Recording rules
 
@@ -160,3 +160,12 @@ node scratch/phase7-rehearse.cjs completed a timed local Chromium run at 1280x72
 ffmpeg encoded scratch/phase7-demo/graphsense-rehearsal.mp4 with a separate caption band so captions do not obscure controls. ffprobe reports exactly 118.000000 seconds, H.264 1280x820 video and AAC audio. The file is 1533399 bytes. Ten caption cues cover 0–118 seconds. Full-graph audio was captured directly from the application and begins at approximately 33.37 seconds. ffmpeg volumedetect measured a -18.3 dB peak. Signal presence is not human listening evidence. Owner listening confirmation was requested and remains pending, so P07B and the phase recording gate stay unchecked. The earlier Chrome confirmation is not reused as validation of this file. Raw captures, generated MP4/STL and diagnostics remain under ignored scratch/.
 
 Local Markdown target checks passed for README and all submission documents. X draft is 242 literal characters with both required tags. The write-up keeps one-chart extraction results separate from classroom accuracy, and automated results separate from NVDA, device, physical-print and learner validation. $env:PRODUCTION="1"; npm run test:e2e passed all 52 tests in 3.1 minutes, including actual 200%/400% zoom, all ten V10 sizes, axe, corrected outputs, key-disabled fallbacks and the 182136-byte initial JavaScript budget. Lint, typecheck and 62 unit tests also passed in this phase. The five performance-suite results cited in the submission are the recorded Phase 6 run; that separate suite was not repeated for these documentation-only changes. Phase 6 required manual gates remain open. External publication remains outside this phase.
+
+
+### 2026-12-19 · P07 verification closure
+
+The owner confirmed, “The pitch is audible, I checked it,” in response to the request to listen to the prepared graphsense-rehearsal.mp4. This is human listening evidence for the recorded demo. Browser and device were not specified. The 118-second encoded duration, captions, simulated-photo disclosure, clean source installation and preceding 62 unit / 52 production browser results remain recorded above. P07B and the local recording checklist are now checked, completing Phase 7’s preparation gate. No new live API request was made.
+
+Phase 6’s NVDA, real-device and physical/tactile validation gates remain open. Signed-out public repository access was last observed as 404; changing repository visibility, public X posting and event submission are separate outstanding actions. The owner authorized committing this closure, merging the submission branch into main and pushing to origin. Raw video and capture files remain ignored rather than being committed.
+
+Final closure checks passed: npm test (62 tests); inline Python assertions for local Markdown targets, ten caption cues and checked P07B; ffprobe media inspection (118 seconds, H.264 and AAC); git diff --check; and git check-ignore for the local MP4. git fetch origin succeeded and git rev-list --left-right --count main...origin/main returned 0/0 before integration. This documentation-only closure reuses the production build and 52-browser-test evidence above; it does not claim a new browser, performance or clean-install run.
