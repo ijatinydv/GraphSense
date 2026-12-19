@@ -1,16 +1,61 @@
 # Architecture and boundaries
 
-## Proposed implementation
+## System overview
+
+```mermaid
+flowchart TB
+  subgraph Input["ADD A GRAPH"]
+    Photo["Graph photo"]
+    Manual["Enter values"]
+    Examples["Original examples"]
+  end
+
+  subgraph Server["OPTIONAL PHOTO READING · SERVER"]
+    API["Next.js API route<br/>Image validation · metadata removal<br/>Sharp · server-only key"]
+    Vision["Novita-hosted DeepSeek<br/>Draft values + warnings"]
+    API -->|"Normalized image"| Vision
+  end
+
+  Photo -->|"Read graph photo · explicit consent"| API
+  Vision --> Review
+  Manual --> Review
+  Review["Teacher review<br/>Correct values · validate with Zod"] --> Graph[["ONE CONFIRMED GRAPH REVISION"]]
+  Examples -->|"Pre-reviewed"| Graph
+
+  subgraph Browser["EXPLORE · LOCAL BROWSER PROCESSING"]
+    Audio["Listen<br/>Web Audio · optional speech"]
+    Worker["Tactile geometry<br/>Manifold in a Web Worker"]
+    Preview["Movable 3D preview<br/>Three.js"]
+    STL["STL download<br/>For slicing and 3D printing"]
+    Board["Reusable-board guide<br/>Optional SVG outline"]
+    Practice["Practice<br/>Original tank and books questions"]
+    Worker --> Preview
+    Worker --> STL
+  end
+
+  Graph --> Audio
+  Graph --> Worker
+  Graph --> Board
+  Graph --> Practice
+
+  classDef default fill:#f7f7f2,stroke:#60766f,color:#142822
+  classDef reviewed fill:#073f36,stroke:#073f36,color:#ffffff,stroke-width:2px
+  class Graph reviewed
+```
+
+The current classroom workflow assumes a teacher or facilitator verifies the input and helps introduce the controls. Independent blind use remains unvalidated.
+
+## Implementation
 
 Use [design.md](design.md) for interaction and layout decisions and [performance.md](performance.md) for rendering, scheduling, resource ownership and production budgets. Keep the page shell server-rendered and use small client components for the interactive workspace.
 
-One Next.js App Router application, TypeScript, npm, Zod for runtime validation, Web Audio and browser speech synthesis. Use Three.js for preview and STL serialization, with a tested solid-union library such as Manifold for a single printable mesh. Keep geometry independent of WebGL. Use a server route for one vision provider. This avoids a second service for the hackathon. Record any justified changes here.
+One Next.js App Router application, TypeScript, npm, Zod for runtime validation, Web Audio and browser speech synthesis. Three.js renders the preview. Manifold constructs a single solid in a worker, and the independent binary STL serializer exports it without WebGL. Keep geometry independent of WebGL. Use a server route for one vision provider. This avoids a second service for the hackathon. Record any justified changes here.
 
-## Source layout to create as needed
+## Source layout
 
 | Path | Owns |
 |---|---|
-| src/app/page.tsx, layout.tsx, globals.css | Page flow, navigation, responsive design |
+| src/app/page.tsx, explore/page.tsx, layout.tsx, globals.css | Page flow, navigation, responsive design |
 | src/graph/ | Schema, normalization, review state, transformations |
 | src/components/ | Accessible shared controls and graph review |
 | src/audio/ | Pitch mapping, speech, playback lifecycle |
