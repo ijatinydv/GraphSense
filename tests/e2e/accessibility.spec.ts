@@ -16,7 +16,7 @@ test("all implemented modes, disclosures and review errors pass axe", async ({
   page,
 }) => {
   test.setTimeout(60000);
-  await page.goto("/explore");
+  await page.goto("/explore?example=tank");
   await audit(page);
   await page.getByText("View data", { exact: true }).click();
   await audit(page);
@@ -61,7 +61,7 @@ test("photo review uncertainty has accessible labels and errors", async ({
       },
     }),
   );
-  await page.goto("/explore");
+  await page.goto("/explore?example=tank");
   await page.getByRole("button", { name: "Change graph", exact: true }).click();
   await page.getByRole("button", { name: "Upload photo" }).click();
   await audit(page);
@@ -83,7 +83,7 @@ test("repeating a point creates one fresh text announcement without speech", asy
   await page.addInitScript(() =>
     Object.defineProperty(window, "speechSynthesis", { value: undefined }),
   );
-  await page.goto("/explore");
+  await page.goto("/explore?example=tank");
   await page.getByRole("button", { name: "Repeat", exact: true }).click();
   const status = page.locator(".selection + [role=status]");
   await expect(status).toContainText("Point 1");
@@ -124,7 +124,7 @@ test("keyboard controls and system focus remain available at narrow width", asyn
 }) => {
   await page.setViewportSize({ width: 360, height: 640 });
   await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });
-  await page.goto("/explore");
+  await page.goto("/explore?example=tank");
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Skip to graph" })).toBeFocused();
   await page.keyboard.press("Enter");

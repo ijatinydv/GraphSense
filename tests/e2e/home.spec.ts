@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 for (const width of [360, 1280])
   test("keyboard at " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 640 });
-    await page.goto("/explore");
+    await page.goto("/explore?example=tank");
     await expect(page).toHaveTitle(/GraphSense/);
     await page.keyboard.press("Tab");
     const skip = page.getByRole("link", { name: "Skip to graph" });

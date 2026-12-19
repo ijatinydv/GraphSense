@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 test("keyboard controls pause, resume, step, repeat and stop", async ({
   page,
 }) => {
-  await page.goto("/explore");
+  await page.goto("/explore?example=tank");
   const button = (name: string) =>
     page.getByRole("button", { name, exact: true });
   await expect(button("Play graph")).toBeEnabled();
@@ -35,7 +35,7 @@ test("twenty play and stop cycles release nodes and cancel the guide", async ({
       Reflect.apply(disconnect, this, []);
     };
   });
-  await page.goto("/explore");
+  await page.goto("/explore?example=tank");
   for (let cycle = 0; cycle < 20; cycle++) {
     await page.getByText("Play graph").click();
     await expect
@@ -53,7 +53,7 @@ test("no speech, reduced motion and all examples", async ({ page }) => {
     Object.defineProperty(window, "speechSynthesis", { value: undefined }),
   );
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/explore");
+  await page.goto("/explore?example=tank");
   await page.getByText("Options", { exact: true }).click();
   await expect(page.getByRole("button", { name: /Speech/ })).toBeDisabled();
   for (const [name, last] of [
@@ -86,7 +86,7 @@ test("rendered Web Audio follows the tank and guide", async ({ page }) => {
       },
     });
   });
-  await page.goto("/explore");
+  await page.goto("/explore?example=tank");
   await page.getByRole("button", { name: "Play graph" }).click();
   const frequencies = await page.evaluate(async () => {
     const analyser: AnalyserNode = Reflect.get(window, "analyser");
@@ -121,7 +121,7 @@ test("manual speech cancels on stop and edit", async ({ page }) => {
       },
     });
   });
-  await page.goto("/explore");
+  await page.goto("/explore?example=tank");
   await page.getByText("Options", { exact: true }).click();
   await page.getByRole("button", { name: "Speech off" }).click();
   await page.getByRole("button", { name: "Next" }).click();
@@ -135,7 +135,7 @@ test("manual speech cancels on stop and edit", async ({ page }) => {
     .toEqual([value, "cancel", value, "cancel"]);
 });
 test("rapid transport input and page exit stop the guide", async ({ page }) => {
-  await page.goto("/explore");
+  await page.goto("/explore?example=tank");
   const play = page.locator(".play");
   await play.click();
   for (let i = 0; i < 4; i++) await play.press("Space");
@@ -148,7 +148,7 @@ test("play waits for initialization while data stays readable", async ({
   browser,
 }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });
-  await page.goto("/explore");
+  await page.goto("/explore?example=tank");
   await expect(page.locator(".play")).toBeDisabled({ timeout: 1000 });
   await page.getByText("View data").click();
   await expect(page.locator("tbody tr")).toHaveCount(5);
@@ -168,7 +168,7 @@ test("a delayed suspend event during resume is not an interruption", async ({
       return resume.call(this);
     };
   });
-  await page.goto("/explore");
+  await page.goto("/explore?example=tank");
   const transport = page.locator(".play");
   await transport.click();
   await transport.click();

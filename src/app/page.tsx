@@ -12,7 +12,7 @@ export const metadata = {
 const steps = [
   {
     title: "Start with a graph",
-    text: "Choose an example, enter your values or review a chart photo. Check the data before you explore.",
+    text: "Upload your graph or type its values. You can also try an example. Check the data before you explore.",
   },
   {
     title: "Hear the shape",
@@ -61,14 +61,18 @@ export default function Home() {
                 prefetch={false}
                 className={styles.primaryAction}
               >
-                Explore a graph <span aria-hidden="true">↗</span>
+                Add your graph <span aria-hidden="true">↗</span>
               </Link>
-              <a href="#how-it-works" className={styles.secondaryAction}>
-                See how it works <span aria-hidden="true">↓</span>
-              </a>
+              <Link
+                href="/explore?example=tank"
+                prefetch={false}
+                className={styles.secondaryAction}
+              >
+                Try an example <span aria-hidden="true">↗</span>
+              </Link>
             </div>
             <p className={styles.startNote}>
-              Start with an example. No account or API key needed.
+              Bring your own graph, or try an example. No account needed.
             </p>
           </div>
           <HomeIllustration />
@@ -122,7 +126,7 @@ export default function Home() {
               values you have checked.
             </p>
             <Link
-              href="/explore"
+              href="/explore?example=tank"
               prefetch={false}
               className={styles.lightAction}
             >

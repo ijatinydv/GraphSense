@@ -39,7 +39,7 @@ For bars, set kind to `bar`, use `x: {"label":"Day","unit":""}` and points such 
 
 ## Data flow
 
-The public homepage is server-rendered at `/`. Its links open `/explore`, which keeps the reviewed sample workspace directly addressable. Home illustrations use the original tank data. Workspace audio, review, practice and geometry are loaded on the exploration route. Navigation does not send a chart to the provider. Both routes have their own skip target and metadata.
+The public homepage is server-rendered at `/`. Its primary link opens `/explore` with photo and manual-entry choices. Reviewed samples are explicit choices, directly addressable through `/explore?example=tank` (or books, flat, uneven). Invalid sample IDs return to the entry screen. Cancelling a new draft restores the entry screen when no graph has been confirmed. Home illustrations use the original tank data. Workspace audio, review, practice and geometry are loaded on the exploration route. Navigation does not send a chart to the provider. Both routes have their own skip target and metadata.
 
 - Input → draft with field warnings → validated and explicitly confirmed graph revision → pure derived views. A curated sample may be pre-reviewed. Manual edits immediately return to draft. Reject stale asynchronous responses by revision ID.
 - POST /api/extract accepts one JPEG, PNG or WebP up to 4 MiB in multipart field `image`. Validate actual image decoding, dimensions and type. Cap decoded pixels at 12 million. Strip metadata before transmission. Never fetch arbitrary URLs. Inform the user before sending anything externally. Use server-only credentials, timeouts and no raw payload logging or persistence.

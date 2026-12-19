@@ -62,14 +62,14 @@ test("real browser zoom reflows all modes at 200 and 400 percent", async ({
         },
       }),
     );
-    await page.goto(baseURL! + "/explore");
+    await page.goto(baseURL! + "/explore?example=tank");
     const baseline = await page.evaluate(() => ({
       width: innerWidth,
       dpr: devicePixelRatio,
     }));
     const results = [];
     for (const zoom of [2, 4]) {
-      await page.goto(baseURL! + "/explore");
+      await page.goto(baseURL! + "/explore?example=tank");
       const actual = await worker.evaluate(
         async ({ url, zoom }) => {
           const api = Reflect.get(globalThis, "chrome");
@@ -148,6 +148,30 @@ test("real browser zoom reflows all modes at 200 and 400 percent", async ({
         ),
       ).toBeLessThanOrEqual(1);
       for (const link of await page.locator("a:visible:not(.skip)").all()) {
+        await link.scrollIntoViewIfNeeded();
+        expect(
+          await link.evaluate((element) => {
+            const bounds = element.getBoundingClientRect();
+            return (
+              bounds.left >= 0 &&
+              bounds.right <= innerWidth + 1 &&
+              element.contains(
+                document.elementFromPoint(
+                  bounds.x + bounds.width / 2,
+                  bounds.y + bounds.height / 2,
+                ),
+              )
+            );
+          }),
+        ).toBe(true);
+      }
+      await page.goto(baseURL! + "/explore");
+      await expect(
+        page.getByRole("heading", { name: "Add your graph" }),
+      ).toBeVisible();
+      await page.getByText("Use an example", { exact: true }).click();
+      await inspect(page);
+      for (const link of await page.locator(".entry-examples a").all()) {
         await link.scrollIntoViewIfNeeded();
         expect(
           await link.evaluate((element) => {

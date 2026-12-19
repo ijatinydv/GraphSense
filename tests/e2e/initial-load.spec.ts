@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 if (process.env.PRODUCTION) {
-  for (const route of ["/", "/explore"])
+  for (const route of ["/", "/explore", "/explore?example=tank"])
     test(
       "cold " + route + " JavaScript fits 220 KiB",
       async ({ page, browser }) => {

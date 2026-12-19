@@ -7,12 +7,24 @@ import PhotoImport from "./PhotoImport";
 import GraphFigure from "./GraphFigure";
 import Brand from "./Brand";
 import Link from "next/link";
+import GraphStart from "./GraphStart";
 
-export default function Workspace() {
-  const [current, setCurrent] = useState(() => revision(examples[0], 1));
-  const [mode, setMode] = useState<"view" | "edit" | "new" | "photo">("view");
+export default function Workspace({
+  initialExampleIndex,
+}: {
+  initialExampleIndex?: number;
+}) {
+  const [current, setCurrent] = useState(() =>
+    initialExampleIndex === undefined
+      ? undefined
+      : revision(examples[initialExampleIndex], 1),
+  );
+  const [mode, setMode] = useState<"start" | "view" | "edit" | "new" | "photo">(
+    initialExampleIndex === undefined ? "start" : "view",
+  );
   const chooser = useRef<HTMLDialogElement>(null);
-  const { graph, id } = current;
+  const graph = current?.graph;
+  const id = current?.id ?? 0;
   const example = examples.findIndex((sample) => graph === sample);
   const focusHeading = useRef(false);
   useLayoutEffect(() => {
@@ -50,20 +62,25 @@ export default function Workspace() {
       </header>
       <dialog ref={chooser} aria-labelledby="choices">
         <h2 id="choices">Change graph</h2>
+        <button className="primary" onClick={() => show("photo")}>
+          Upload photo
+        </button>
+        <button onClick={() => show("new")}>Enter values</button>
         <h3>Examples</h3>
         {examples.map((sample) => (
           <button key={sample.title} onClick={() => confirm(sample)}>
             {sample.title}
           </button>
         ))}
-        <button className="primary" onClick={() => show("new")}>
-          Enter values
-        </button>
-        <button onClick={() => show("photo")}>Upload photo</button>
         <button onClick={() => chooser.current?.close()}>Close</button>
       </dialog>
       <main id="graph" tabIndex={-1}>
-        {mode === "view" ? (
+        {mode === "start" ? (
+          <GraphStart
+            onPhoto={() => show("photo")}
+            onEnter={() => show("new")}
+          />
+        ) : mode === "view" && graph ? (
           <section key={id}>
             <p>
               {example >= 0 ? "Example 0" + (example + 1) : "Confirmed"} ·{" "}
@@ -72,12 +89,15 @@ export default function Workspace() {
             <GraphFigure graph={graph} edit={() => show("edit")} />
           </section>
         ) : mode === "photo" ? (
-          <PhotoImport onConfirm={confirm} onCancel={() => show("view")} />
+          <PhotoImport
+            onConfirm={confirm}
+            onCancel={() => show(current ? "view" : "start")}
+          />
         ) : (
           <GraphReview
             initial={mode === "edit" ? graph : undefined}
             onConfirm={confirm}
-            onCancel={() => show("view")}
+            onCancel={() => show(current ? "view" : "start")}
           />
         )}
       </main>

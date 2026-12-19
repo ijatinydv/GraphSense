@@ -21,7 +21,7 @@ Source access is currently required. The configured [GitHub repository](https://
 
 ## Try the sample
 
-1. Choose **Explore a graph** on the homepage, or open [/explore](http://localhost:3000/explore) directly. The workspace opens on **Water in a tank**. Choose **Play graph**.
+1. Choose **Add your graph** to upload a photo or enter values. For a sample, choose **Try an example** on the homepage, or open [the tank example](http://localhost:3000/explore?example=tank). Choose **Play graph**.
 2. Use **Previous**, **Next** or **Repeat** to explore exact values. Expand **Options** for speed and speech.
 3. Use **View data → Edit values** to change a value. Confirm it to update the graph and its outputs.
 4. Choose **Tactile → Generate STL → Download STL** for a raised model. The movable 3D preview opens automatically after generation.

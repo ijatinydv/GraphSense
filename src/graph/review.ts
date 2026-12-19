@@ -7,6 +7,7 @@ import uneven from "../../fixtures/uneven.json";
 export const examples = [tank, books, flat, uneven].map((sample) =>
   graphSchema.parse(sample),
 );
+export const exampleIds = ["tank", "books", "flat", "uneven"] as const;
 export function revision(graph: Graph, id: number) {
   Object.freeze(graph.x);
   Object.freeze(graph.y);

@@ -2,7 +2,7 @@
 
 ## Direction
 
-The owner's homepage addition introduces a public entry at `/`, with the learning workspace directly accessible at `/explore`. Use the existing paper, ink, teal, DM Sans and Georgia palette. The homepage has an editorial hero, original tank and raised-plate illustrations, a three-step explanation and direct workspace links. Keep it server-rendered, keyboard accessible, responsive and free of autoplay or heavy preview dependencies. The sample-first rules below apply to the `/explore` workspace.
+The owner's homepage addition introduces a public entry at `/`, with the learning workspace directly accessible at `/explore`. Use the existing paper, ink, teal, DM Sans and Georgia palette. The homepage has an editorial hero, original tank and raised-plate illustrations, a three-step explanation and direct workspace links. Keep it server-rendered, keyboard accessible, responsive and free of autoplay or heavy preview dependencies. The owner’s graph-first refinement makes `/explore` an entry screen with photo upload and manual entry first, followed by examples in a disclosure. The sample-first workspace rules below apply after an example is explicitly selected, including direct links such as `/explore?example=tank`.
 
 Treat the screen like a maths workbook with an audio player. Warm paper, dark ink, one deep teal accent, an editorial heading and generous space for the graph. Open on a usable exercise. The first memorable moment is hearing the line rise while a matching marker moves across it.
 

@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 test("keyboard steps match the tank placements and preserve the selected point", async ({
   page,
 }) => {
-  await page.goto("/explore");
+  await page.goto("/explore?example=tank");
   await page.getByRole("button", { name: "Next", exact: true }).press("Enter");
   await page
     .getByRole("button", { name: "Tactile", exact: true })
@@ -48,7 +48,7 @@ test("speech is cancelled before the player returns", async ({ page }) => {
       },
     });
   });
-  await page.goto("/explore");
+  await page.goto("/explore?example=tank");
   await page.getByRole("button", { name: "Tactile", exact: true }).click();
   await page.getByRole("button", { name: "Board speech off" }).click();
   await page.getByRole("button", { name: "Repeat step" }).click();
@@ -65,7 +65,7 @@ test("speech is cancelled before the player returns", async ({ page }) => {
 test("off-grid values block instructions and zero bars remain present", async ({
   page,
 }) => {
-  await page.goto("/explore");
+  await page.goto("/explore?example=tank");
   for (const [title, expected] of [
     ["Uneven readings", "3 litres"],
     ["Books borrowed by day", "Tue"],
@@ -96,7 +96,7 @@ test("repeating text updates the live region when speech is unavailable", async 
   await page.addInitScript(() =>
     Object.defineProperty(window, "speechSynthesis", { value: undefined }),
   );
-  await page.goto("/explore");
+  await page.goto("/explore?example=tank");
   await page.getByRole("button", { name: "Tactile", exact: true }).click();
   const repeat = page.getByRole("button", { name: "Repeat step" });
   await repeat.click();

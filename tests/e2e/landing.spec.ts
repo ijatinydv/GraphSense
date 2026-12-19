@@ -15,10 +15,8 @@ test("home introduces GraphSense and opens the playable workspace", async ({
   await page.keyboard.press("Enter");
   await expect(page.getByRole("main")).toBeFocused();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-  await page
-    .getByRole("link", { name: "Explore a graph", exact: true })
-    .click();
-  await expect(page).toHaveURL(/\/explore$/);
+  await page.getByRole("link", { name: "Try an example", exact: true }).click();
+  await expect(page).toHaveURL(/\/explore\?example=tank$/);
   await page.getByRole("button", { name: "Play graph", exact: true }).click();
   await expect(
     page.getByRole("button", { name: "Pause", exact: true }),
@@ -83,9 +81,7 @@ test("home works with reduced motion, forced colours and without JavaScript", as
   });
   const page = await context.newPage();
   await page.goto("http://127.0.0.1:3197/");
-  await page
-    .getByRole("link", { name: "Explore a graph", exact: true })
-    .click();
+  await page.getByRole("link", { name: "Try an example", exact: true }).click();
   await expect(
     page.getByRole("heading", { name: "Water in a tank" }),
   ).toBeVisible();

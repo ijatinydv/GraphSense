@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 test("generation opens the model automatically", async ({ page }) => {
-  await page.goto("/explore");
+  await page.goto("/explore?example=tank");
   await page.getByRole("button", { name: "Tactile", exact: true }).click();
   await page.getByRole("button", { name: "Generate STL", exact: true }).click();
   await expect(page.getByText("Download STL", { exact: true })).toBeVisible();
@@ -24,7 +24,7 @@ test("STL and paper work without WebGL", async ({ page }) => {
       return Reflect.apply(original, this, [type, ...args]);
     } as typeof original;
   });
-  await page.goto("/explore");
+  await page.goto("/explore?example=tank");
   await page.getByRole("button", { name: "Tactile", exact: true }).click();
   await page.getByText("Generate STL", { exact: true }).click();
   await expect(page.getByText("Download STL", { exact: true })).toBeVisible({
@@ -39,7 +39,7 @@ test("STL and paper work without WebGL", async ({ page }) => {
 test("editing cancels the pending worker and removes stale exports", async ({
   page,
 }) => {
-  await page.goto("/explore");
+  await page.goto("/explore?example=tank");
   await page.getByRole("button", { name: "Tactile", exact: true }).click();
   await page.getByText("Generate STL", { exact: true }).click();
   await page.getByText("View data").click();
@@ -57,7 +57,7 @@ test("editing cancels the pending worker and removes stale exports", async ({
 test("generated preview supports cursor, touch-equivalent and keyboard controls", async ({
   page,
 }) => {
-  await page.goto("/explore");
+  await page.goto("/explore?example=tank");
   await page.getByRole("button", { name: "Tactile", exact: true }).click();
   await page.getByText("Generate STL", { exact: true }).click();
   await expect(page.getByText("Download STL", { exact: true })).toBeVisible({
@@ -119,7 +119,7 @@ test("generated preview supports cursor, touch-equivalent and keyboard controls"
 test("five preview lifecycles retain no canvas and printing keeps real dimensions", async ({
   page,
 }) => {
-  await page.goto("/explore");
+  await page.goto("/explore?example=tank");
   for (let cycle = 0; cycle < 5; cycle++) {
     await page.getByRole("button", { name: "Tactile", exact: true }).click();
     await page.getByText("Generate STL", { exact: true }).click();
@@ -136,7 +136,7 @@ test("five preview lifecycles retain no canvas and printing keeps real dimension
 test("paper mode never requests the solid worker or WASM", async ({ page }) => {
   const requests: string[] = [];
   page.on("request", (request) => requests.push(request.url()));
-  await page.goto("/explore");
+  await page.goto("/explore?example=tank");
   await page.getByRole("button", { name: "Tactile", exact: true }).click();
   await page.waitForLoadState("networkidle");
   expect(
@@ -147,7 +147,7 @@ test("paper mode never requests the solid worker or WASM", async ({ page }) => {
   await expect(page.locator("canvas")).toHaveCount(0);
 });
 test("tactile opens on the 3D printer workflow", async ({ page }) => {
-  await page.goto("/explore");
+  await page.goto("/explore?example=tank");
   await page.getByRole("button", { name: "Tactile", exact: true }).click();
   await expect(page.locator(".tactile h2").first()).toHaveText(
     "3D printable tactile graph",

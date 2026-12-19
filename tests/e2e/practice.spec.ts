@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 test("keyboard practice keeps the graph explorable and reveals feedback only after submit", async ({
   page,
 }) => {
-  await page.goto("/explore");
+  await page.goto("/explore?example=tank");
   await page.getByRole("button", { name: "Next", exact: true }).press("Enter");
   await page
     .getByRole("button", { name: "Practice", exact: true })
@@ -45,7 +45,7 @@ test("keyboard practice keeps the graph explorable and reveals feedback only aft
 test("books feedback uses Wednesday and is cleared on graph revision", async ({
   page,
 }) => {
-  await page.goto("/explore");
+  await page.goto("/explore?example=tank");
   await page.getByRole("button", { name: "Change graph", exact: true }).click();
   await page
     .getByRole("dialog")
@@ -93,7 +93,7 @@ test("mode change stops playback and practice contains no construction speech", 
       },
     });
   });
-  await page.goto("/explore");
+  await page.goto("/explore?example=tank");
   await page.getByRole("button", { name: "Play graph", exact: true }).click();
   await expect(page.locator("[data-guide]")).toHaveCount(1);
   await page.getByRole("button", { name: "Practice", exact: true }).click();

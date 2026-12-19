@@ -8,7 +8,7 @@ import {
   saveTrace,
 } from "./metrics";
 
-for (const route of ["/", "/explore"])
+for (const route of ["/", "/explore", "/explore?example=tank"])
   test(
     route + " cold production loads meet transfer and paint budgets",
     async ({ browser, baseURL }, testInfo) => {
@@ -139,7 +139,11 @@ for (const route of ["/", "/explore"])
         check(result.medianLcpMs).toBeLessThanOrEqual(2500);
       }
       await saveReport(
-        route === "/" ? "home-cold-loads" : "cold-loads",
+        route === "/"
+          ? "home-cold-loads"
+          : route.includes("?")
+            ? "cold-loads"
+            : "entry-cold-loads",
         {
           route,
           environment: environment(browser.version()),
@@ -158,7 +162,9 @@ for (const rate of [1, 4])
       try {
         const page = await context.newPage();
         await instrument(page);
-        await page.goto(baseURL! + "/explore", { waitUntil: "networkidle" });
+        await page.goto(baseURL! + "/explore?example=tank", {
+          waitUntil: "networkidle",
+        });
         await expect(
           page.getByRole("button", { name: "Play graph", exact: true }),
         ).toBeEnabled();
@@ -220,7 +226,9 @@ test("playback and five model cycles release resources and render only when need
   try {
     const page = await context.newPage();
     await instrument(page);
-    await page.goto(baseURL! + "/explore", { waitUntil: "networkidle" });
+    await page.goto(baseURL! + "/explore?example=tank", {
+      waitUntil: "networkidle",
+    });
     const client = await context.newCDPSession(page);
     const endTrace = await trace(client);
     await page.getByRole("button", { name: "Play graph", exact: true }).click();
@@ -309,7 +317,7 @@ test("delayed extraction and real worker generation retain prompt feedback and c
         json: { error: "Simulated unavailable service." },
       });
     });
-    await page.goto(baseURL! + "/explore");
+    await page.goto(baseURL! + "/explore?example=tank");
     await page
       .getByRole("button", { name: "Change graph", exact: true })
       .click();
