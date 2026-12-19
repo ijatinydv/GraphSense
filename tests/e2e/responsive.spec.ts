@@ -46,7 +46,7 @@ for (const [width, height] of [
 ]) {
   test("layout " + width, async ({ page }) => {
     await page.setViewportSize({ width, height });
-    await page.goto("/");
+    await page.goto("/explore");
     await expect(page.locator("h1")).toBeVisible();
     await page.evaluate(() => document.fonts.ready.then(() => true));
     if ([360, 390, 1280, 1366].includes(width)) {
@@ -179,7 +179,7 @@ test("reduced motion steps the guide at points in forced colours", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce", forcedColors: "active" });
-  await page.goto("/");
+  await page.goto("/explore");
   await page.getByRole("button", { name: "Play graph", exact: true }).click();
   const guide = page.locator("[data-guide]");
   await expect(guide).toHaveCount(1);

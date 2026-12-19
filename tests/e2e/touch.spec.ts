@@ -3,7 +3,7 @@ test.use({ hasTouch: true, viewport: { width: 360, height: 640 } });
 test("tap to select and keep the selection after rotation", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/explore");
   await page.locator("circle").nth(3).tap();
   await expect(page.locator("output")).toContainText("8 litres");
   await page.setViewportSize({ width: 640, height: 360 });
@@ -13,7 +13,7 @@ test("tap to select and keep the selection after rotation", async ({
 test("touch navigation reaches practice, board steps and the graph chooser", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/explore");
   await page.getByRole("button", { name: "Practice", exact: true }).tap();
   await page.getByLabel("Minute", { exact: true }).tap();
   await page.keyboard.type("3");

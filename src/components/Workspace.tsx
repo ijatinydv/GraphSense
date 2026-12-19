@@ -5,6 +5,8 @@ import type { Graph } from "../graph/schema";
 import GraphReview from "./GraphReview";
 import PhotoImport from "./PhotoImport";
 import GraphFigure from "./GraphFigure";
+import Brand from "./Brand";
+import Link from "next/link";
 
 export default function Workspace() {
   const [current, setCurrent] = useState(() => revision(examples[0], 1));
@@ -28,22 +30,18 @@ export default function Workspace() {
   }
   return (
     <>
+      <a className="skip" href="#graph">
+        Skip to graph
+      </a>
       <header>
-        <strong>
-          <svg aria-hidden="true" width="34" height="32">
-            {examples[0].points.map(({ y }, index) => (
-              <rect
-                key={index}
-                x={index * 7}
-                y={28 - y * 3}
-                width="4"
-                height={y * 3}
-                rx="2"
-              />
-            ))}
-          </svg>
-          GraphSense
-        </strong>
+        <Link
+          href="/"
+          className="workspace-brand"
+          aria-label="GraphSense home"
+          prefetch={false}
+        >
+          <Brand />
+        </Link>
         {mode === "view" && (
           <button onClick={() => chooser.current?.showModal()}>
             Change graph

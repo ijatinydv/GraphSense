@@ -12,7 +12,7 @@ Use Node.js 24 and npm 11. After building, run `$env:PRODUCTION="1"; npm run tes
 | npx playwright install chromium | One-time browser setup when needed |
 | npm run test:e2e | Playwright starts the local app, Chromium tests pass |
 
-For a focused unit test use `npm test -- tests/unit/schema.test.ts`. For a browser test use `npm run test:e2e -- tests/e2e/home.spec.ts`. Substitute the exact test path in the relevant chunk. Keep provider responses mocked in routine tests and label live tests separately.
+For a focused unit test use `npm test -- tests/unit/schema.test.ts`. For a homepage test use `npm run test:e2e -- tests/e2e/landing.spec.ts`; workspace checks open `/explore`. Substitute the exact test path in the relevant chunk. Keep provider responses mocked in routine tests and label live tests separately.
 
 Run focused tests, lint, typecheck and unit tests before each code commit once the scripts exist. Run build and browser tests at every phase boundary and after routing or dependency changes. Docs-only edits require link checks and `git diff --cached --check`. Record actual results, environment and skipped checks.
 
@@ -36,6 +36,6 @@ npm run start -- -H 127.0.0.1 -p 3199
 
 Run npm run test:perf from the checkout that produced the running build. Set PERF_BASE_URL to override http://127.0.0.1:3199. The performance config has no development web server and uses one worker with no retries. It saves measurements and Chrome traces under ignored scratch/performance and test-results/performance directories. Photo requests are mocked.
 
-The cold-load test disables cache and uses three fresh browser contexts per profile. Mobile uses 4× CPU, 1.6 Mbps download, 750 Kbps upload and 150 ms latency. It measures encoded and decoded JavaScript separately, checks each CLS and the median LCP, and rejects initial CAD, WASM or vision configuration.
+Cold-load tests cover both `/` and `/explore`. Each disables cache and uses three fresh browser contexts per profile. Mobile uses 4× CPU, 1.6 Mbps download, 750 Kbps upload and 150 ms latency. It measures encoded and decoded JavaScript separately, checks each CLS and the median LCP, and rejects initial CAD, WASM or vision configuration.
 
 The interaction test measures 30 play or point-step clicks at each CPU rate. Browser Event Timing durations are rounded and entries below 16 ms are not reported, so missing entries use 16 ms as a conservative upper bound. These measure local interaction latency. Field INP requires real-visit data. The lifecycle test records long tasks after the first 250 ms of playback, checks 20 play/stop cycles and five preview cycles, and verifies idle frame, tone, worker and GPU buffer counts. Startup outliers remain visible in the interaction report.

@@ -2,6 +2,8 @@
 
 ## Direction
 
+The owner's homepage addition introduces a public entry at `/`, with the learning workspace directly accessible at `/explore`. Use the existing paper, ink, teal, DM Sans and Georgia palette. The homepage has an editorial hero, original tank and raised-plate illustrations, a three-step explanation and direct workspace links. Keep it server-rendered, keyboard accessible, responsive and free of autoplay or heavy preview dependencies. The sample-first rules below apply to the `/explore` workspace.
+
 Treat the screen like a maths workbook with an audio player. Warm paper, dark ink, one deep teal accent, an editorial heading and generous space for the graph. Open on a usable exercise. The first memorable moment is hearing the line rise while a matching marker moves across it.
 
 Borrow point navigation and speed controls from [Desmos Audio Trace](https://help.desmos.com/hc/en-us/articles/37064105800333-Audio-Trace) and the choice of sound or tactile output from [Highcharts](https://www.highcharts.com/accessibility/). Keep the active graph and selected point when switching modes. Use original layouts, icons and examples.

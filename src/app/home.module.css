@@ -1,0 +1,522 @@
+.home {
+  --home-surface: #ffffff;
+  --home-soft: #e9efe8;
+  --home-plate: #bbd4c5;
+  --home-plate-edge: #6b9e88;
+  --home-raised: #f0f5ed;
+  --home-number: #495f58;
+  --home-shadow: #1428220d;
+}
+.header {
+  min-height: 88px;
+}
+.brand,
+.nav,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand {
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.nav {
+  gap: 28px;
+}
+.home a {
+  text-underline-offset: 5px;
+}
+.nav a,
+.actions a,
+.lightAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  gap: 20px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.nav a {
+  color: var(--ink);
+}
+.nav .navAction {
+  padding: 10px 18px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.main {
+  padding: 0;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  padding-block: 88px 70px;
+}
+.eyebrow {
+  margin: 0 0 24px;
+  font-size: 0.7rem;
+  line-height: 1.6;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  color: var(--accent);
+}
+.eyebrow > span {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.hero h1 {
+  max-width: 8.5em;
+  font-size: clamp(3.3rem, 6.3vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.hero h1 em {
+  color: var(--accent);
+  font-weight: 400;
+}
+.intro {
+  margin: 26px 0 28px;
+  max-width: 34em;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.actions {
+  flex-wrap: wrap;
+  gap: 12px 22px;
+}
+.primaryAction {
+  background: var(--player);
+  color: var(--home-surface);
+  padding: 14px 22px;
+  border: 1px solid var(--player);
+  border-radius: 6px;
+}
+.secondaryAction {
+  color: var(--ink);
+}
+.primaryAction:hover {
+  background: var(--accent);
+}
+.secondaryAction:hover,
+.nav a:hover {
+  text-decoration: underline;
+}
+.startNote {
+  margin-top: 18px;
+  font-size: 0.78rem;
+}
+.illustration {
+  position: relative;
+  min-height: 480px;
+  padding: 26px 4px 140px 10px;
+}
+.graphSheet {
+  position: relative;
+  background: var(--home-surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 14px 40px var(--home-shadow);
+  transform: rotate(-3deg);
+}
+.sheetHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 22px 8px;
+  font:
+    1.3rem Georgia,
+    serif;
+}
+.sheetLabel {
+  color: var(--support);
+  font:
+    600 0.6rem/1.5 "DM Sans Variable",
+    sans-serif;
+  letter-spacing: 0.12em;
+}
+.graphSheet > svg {
+  display: block;
+  width: 100%;
+  padding: 12px 18px;
+  fill: var(--support);
+  font:
+    20px "DM Sans Variable",
+    sans-serif;
+}
+.axisTitle {
+  font-weight: 600;
+  font-size: 18px;
+}
+.gridLine {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.axis {
+  stroke: var(--border);
+  fill: none;
+  stroke-width: 1.5;
+}
+.graphLine {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.graphPoint {
+  fill: var(--home-surface);
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.sheetFooter {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 15px 20px;
+  border-top: 1px solid var(--line);
+  font-size: 0.7rem;
+  color: var(--support);
+}
+.sheetFooter strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+.soundMark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--home-soft);
+  color: var(--accent);
+  font:
+    1.2rem Georgia,
+    serif;
+}
+.tactileSheet {
+  position: absolute;
+  right: 0;
+  bottom: 44px;
+  width: 57%;
+  padding: 15px 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--home-soft);
+  transform: rotate(5deg);
+  box-shadow: 0 8px 24px var(--home-shadow);
+}
+.tactileSheet svg {
+  display: block;
+  width: 100%;
+  margin-block: 8px 0;
+}
+.tactileSheet > span:last-child {
+  display: block;
+  color: var(--support);
+  font-size: 0.7rem;
+  line-height: 1.6;
+}
+.tactileSheet strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+.plateSide {
+  fill: var(--home-plate-edge);
+}
+.plate {
+  fill: var(--home-plate);
+  stroke: var(--home-plate-edge);
+  stroke-width: 1;
+}
+.raisedAxis {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.raisedLine {
+  fill: none;
+  stroke: var(--home-raised);
+  stroke-width: 6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.raisedPoint {
+  fill: var(--home-raised);
+}
+.figureNote {
+  position: absolute;
+  bottom: 0;
+  left: 16px;
+  color: var(--support);
+  font-size: 0.7rem;
+}
+.principles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px 28px;
+  padding-block: 24px;
+  border-block: 1px solid var(--line);
+  color: var(--support);
+  font-size: 0.8rem;
+}
+.principles span::before {
+  content: "+";
+  padding-right: 12px;
+  color: var(--accent);
+  font-weight: 700;
+}
+.howItWorks {
+  padding-block: 96px;
+  scroll-margin-top: 32px;
+}
+.sectionHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 32px;
+}
+.sectionHeading .eyebrow {
+  max-width: 14em;
+  margin-top: 8px;
+}
+.home h2 {
+  font:
+    400 clamp(2.25rem, 4vw, 3.2rem)/1.13 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.steps li {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+.stepNumber {
+  color: var(--home-number);
+  font-size: 0.75rem;
+}
+.steps h3 {
+  margin: 24px 0 10px;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+.steps p {
+  margin: 0;
+  max-width: 29em;
+  font-size: 0.9rem;
+  line-height: 1.85;
+}
+.invitation {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  padding: 48px;
+  background: var(--player);
+  color: var(--home-surface);
+  border-radius: 8px;
+}
+.invitation .eyebrow {
+  color: var(--home-plate);
+}
+.invitation p:not(.eyebrow) {
+  margin: 0 0 24px;
+  color: var(--home-raised);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+.lightAction {
+  padding: 12px 18px;
+  border: 1px solid var(--home-surface);
+  border-radius: 6px;
+  background: var(--home-surface);
+  color: var(--player);
+}
+.lightAction:hover {
+  background: var(--home-soft);
+}
+.invitation :focus-visible {
+  outline-color: var(--home-surface);
+}
+.prototypeNote {
+  padding: 22px 8px 48px;
+  margin: 0;
+  text-align: center;
+  font-size: 0.75rem;
+}
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 28px;
+  border-top: 1px solid var(--line);
+  color: var(--support);
+  font-size: 0.75rem;
+}
+@media (max-width: 959px) {
+  .hero {
+    gap: 24px;
+    padding-block: 60px;
+  }
+  .hero h1 {
+    font-size: clamp(3rem, 6.5vw, 4.6rem);
+  }
+  .illustration {
+    min-height: 420px;
+    padding-bottom: 100px;
+  }
+  .sheetHeading {
+    flex-wrap: wrap;
+    padding: 16px;
+    font-size: 1.1rem;
+  }
+  .tactileSheet {
+    width: 64%;
+    padding: 12px;
+  }
+  .sectionHeading {
+    display: block;
+  }
+  .sectionHeading .eyebrow {
+    max-width: none;
+  }
+  .steps {
+    gap: 24px;
+  }
+  .invitation {
+    padding: 32px;
+    gap: 32px;
+  }
+}
+@media (max-width: 699px) {
+  .header {
+    min-height: 76px;
+    gap: 12px;
+  }
+  .nav {
+    gap: 12px;
+  }
+  .nav > a:first-child {
+    display: none;
+  }
+  .nav .navAction {
+    gap: 8px;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
+  .brand {
+    gap: 5px;
+  }
+  .brand strong {
+    font-size: 1rem;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    padding-block: 48px 36px;
+    gap: 32px;
+  }
+  .heroCopy {
+    max-width: 35rem;
+  }
+  .hero h1 {
+    font-size: clamp(3.4rem, 11vw, 4.7rem);
+    max-width: 9em;
+  }
+  .eyebrow {
+    font-size: 0.62rem;
+    margin-bottom: 20px;
+  }
+  .intro {
+    font-size: 1rem;
+    margin-block: 24px;
+  }
+  .startNote {
+    font-size: 0.75rem;
+  }
+  .illustration {
+    width: min(100%, 32rem);
+    justify-self: center;
+    min-height: 440px;
+    padding-inline: 8px;
+    padding-bottom: 140px;
+  }
+  .tactileSheet {
+    width: 58%;
+    right: 12px;
+  }
+  .principles {
+    gap: 12px;
+    font-size: 0.75rem;
+  }
+  .howItWorks {
+    padding-block: 56px;
+  }
+  .steps {
+    grid-template-columns: 1fr;
+    margin-top: 32px;
+    gap: 28px;
+  }
+  .steps li {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    column-gap: 14px;
+    padding-top: 18px;
+  }
+  .steps h3 {
+    margin: 0 0 10px;
+  }
+  .stepNumber {
+    padding-top: 4px;
+  }
+  .steps p {
+    grid-column: 2;
+  }
+  .invitation {
+    grid-template-columns: 1fr;
+    padding: 28px 24px;
+    gap: 28px;
+  }
+  .prototypeNote {
+    text-align: left;
+    padding-inline: 0;
+  }
+}
+@media (forced-colors: active) {
+  .graphLine,
+  .raisedAxis {
+    stroke: CanvasText;
+  }
+  .graphPoint {
+    stroke: CanvasText;
+    fill: Canvas;
+  }
+  .raisedLine {
+    stroke: Highlight;
+  }
+  .primaryAction,
+  .lightAction {
+    border-color: ButtonText;
+  }
+}

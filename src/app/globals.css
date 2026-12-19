@@ -13,6 +13,18 @@
   box-sizing: border-box;
   min-width: 0;
 }
+.brand-mark {
+  fill: var(--accent);
+  flex-shrink: 0;
+}
+.workspace-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
 body {
   margin: auto;
   padding-inline: max(var(--gutter), env(safe-area-inset-left))

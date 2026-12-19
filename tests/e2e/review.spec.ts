@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 test("edit invalidates approval and updates every displayed value", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/explore");
   await page.getByText("View data").click();
   await page.getByText("Edit values").click();
   await expect(page.locator("figure")).toHaveCount(0);
@@ -18,7 +18,7 @@ test("edit invalidates approval and updates every displayed value", async ({
   await expect(page.locator("figure")).toHaveCount(0);
 });
 test("keyboard books entry and error recovery", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/explore");
   const key = (name: string) => page.keyboard.press(name);
   async function reach(name: string) {
     for (let count = 0; count < 40; count++) {
@@ -89,7 +89,7 @@ test("keyboard books entry and error recovery", async ({ page }) => {
 test("new row receives focus before the next animation frame", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/explore");
   await page.getByText("View data").click();
   await page.getByText("Edit values").click();
   expect(

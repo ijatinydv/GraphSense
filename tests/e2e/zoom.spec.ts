@@ -62,14 +62,14 @@ test("real browser zoom reflows all modes at 200 and 400 percent", async ({
         },
       }),
     );
-    await page.goto(baseURL!);
+    await page.goto(baseURL! + "/explore");
     const baseline = await page.evaluate(() => ({
       width: innerWidth,
       dpr: devicePixelRatio,
     }));
     const results = [];
     for (const zoom of [2, 4]) {
-      await page.goto(baseURL!);
+      await page.goto(baseURL! + "/explore");
       const actual = await worker.evaluate(
         async ({ url, zoom }) => {
           const api = Reflect.get(globalThis, "chrome");
@@ -139,6 +139,33 @@ test("real browser zoom reflows all modes at 200 and 400 percent", async ({
       await page.getByText("Confirm graph", { exact: true }).press("Enter");
       await expect(page.locator("#issues")).toBeFocused();
       await inspect(page);
+      await page.goto(baseURL!);
+      await expect(page.getByRole("heading", { level: 1 })).toContainText(
+        "Graphs you can",
+      );
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth - innerWidth,
+        ),
+      ).toBeLessThanOrEqual(1);
+      for (const link of await page.locator("a:visible:not(.skip)").all()) {
+        await link.scrollIntoViewIfNeeded();
+        expect(
+          await link.evaluate((element) => {
+            const bounds = element.getBoundingClientRect();
+            return (
+              bounds.left >= 0 &&
+              bounds.right <= innerWidth + 1 &&
+              element.contains(
+                document.elementFromPoint(
+                  bounds.x + bounds.width / 2,
+                  bounds.y + bounds.height / 2,
+                ),
+              )
+            );
+          }),
+        ).toBe(true);
+      }
     }
     console.log("Actual tab zoom", results);
     await testInfo.attach("browser-zoom.json", {

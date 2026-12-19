@@ -21,7 +21,7 @@ Source access is currently required. The configured [GitHub repository](https://
 
 ## Try the sample
 
-1. The page opens on **Water in a tank**. Choose **Play graph**.
+1. Choose **Explore a graph** on the homepage, or open [/explore](http://localhost:3000/explore) directly. The workspace opens on **Water in a tank**. Choose **Play graph**.
 2. Use **Previous**, **Next** or **Repeat** to explore exact values. Expand **Options** for speed and speech.
 3. Use **View data → Edit values** to change a value. Confirm it to update the graph and its outputs.
 4. Choose **Tactile → Generate STL → Download STL** for a raised model. **Show 3D model** opens the optional preview.
@@ -88,10 +88,10 @@ The raised dot indicates the upper-left corner. Stronger axes, smaller ticks, a 
 | Evidence | Recorded result |
 |---|---|
 | Unit tests | 62 passed |
-| Production browser checks | 52 passed |
-| Production performance checks | 5 passed |
+| Production browser checks | 65 passed |
+| Production performance checks | 6 passed |
 | Actual browser zoom | 200% and 400% passed in isolated Chromium |
-| Initial compressed JavaScript | 177.9 KiB against a 220 KiB budget |
+| Initial compressed JavaScript | Homepage 137.6 KiB; workspace 181.1 KiB, each within 220 KiB |
 | Live extraction | One authorized synthetic tank request matched 23/23 fields, including 10/10 coordinates |
 
 The extraction result covers one original synthetic chart. It does not establish accuracy on classroom photos. Performance numbers are laptop laboratory measurements, with mobile throttling where specified. Full results and remaining gaps are in [progress](docs/progress.md).

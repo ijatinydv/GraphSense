@@ -26,7 +26,7 @@ test("one corrected photo revision drives speech, sound, SVG, STL and board", as
   await page.route("**/api/extract", (route) =>
     route.fulfill({ json: { draft: tank, warnings: {} } }),
   );
-  await page.goto("/");
+  await page.goto("/explore");
   await page.getByRole("button", { name: "Change graph", exact: true }).click();
   await page.getByRole("button", { name: "Upload photo" }).click();
   await page
@@ -114,7 +114,7 @@ test("provider downtime preserves a manual draft and the previous reviewed graph
       },
     }),
   );
-  await page.goto("/");
+  await page.goto("/explore");
   await page.getByRole("button", { name: "Change graph", exact: true }).click();
   await page.getByRole("button", { name: "Upload photo" }).click();
   await page

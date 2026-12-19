@@ -4,7 +4,7 @@ import tank from "../../fixtures/tank.json";
 import books from "../../fixtures/books.json";
 
 async function openPhoto(page: Page) {
-  await page.goto("/");
+  await page.goto("/explore");
   await page.getByRole("button", { name: "Change graph" }).click();
   await page
     .getByRole("button", { name: "Upload photo" })
