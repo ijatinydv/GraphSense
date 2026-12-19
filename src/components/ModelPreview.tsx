@@ -3,7 +3,17 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import type { MeshData } from "../tactile/solid";
 
-export default function ModelPreview({ mesh }: { mesh: MeshData }) {
+export default function ModelPreview({
+  mesh,
+  height = 280,
+  compact = false,
+  autoFocus = false,
+}: {
+  mesh: MeshData;
+  height?: number;
+  compact?: boolean;
+  autoFocus?: boolean;
+}) {
   const host = useRef<HTMLDivElement>(null);
   const instructions = useId();
   const [error, setError] = useState(false);
@@ -24,6 +34,7 @@ export default function ModelPreview({ mesh }: { mesh: MeshData }) {
       canvas.setAttribute("aria-label", "Interactive raised graph model");
       canvas.setAttribute("aria-describedby", instructions);
       container.appendChild(canvas);
+      if (autoFocus) canvas.focus({ preventScroll: true });
       const scene = new THREE.Scene();
       scene.background = new THREE.Color("#f7f7f2");
       const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 2000);
@@ -86,8 +97,8 @@ export default function ModelPreview({ mesh }: { mesh: MeshData }) {
       observer = new ResizeObserver(([entry]) => {
         const width = entry.contentRect.width;
         if (!width) return;
-        renderer!.setSize(width, 280);
-        camera.aspect = width / 280;
+        renderer!.setSize(width, height);
+        camera.aspect = width / height;
         camera.updateProjectionMatrix();
         render();
       });
@@ -105,7 +116,7 @@ export default function ModelPreview({ mesh }: { mesh: MeshData }) {
       renderer?.forceContextLoss();
       renderer?.domElement.remove();
     };
-  }, [mesh, instructions]);
+  }, [mesh, instructions, height, autoFocus]);
   return (
     <div className="model-preview">
       {error ? (
@@ -115,7 +126,7 @@ export default function ModelPreview({ mesh }: { mesh: MeshData }) {
         </p>
       ) : (
         <>
-          <p id={instructions}>
+          <p id={instructions} className={compact ? "accessible" : undefined}>
             Drag to turn the model in any direction. Scroll to zoom. On touch
             screens, drag with one finger and pinch with two. Keyboard users can
             focus the model and use Shift + arrow keys to turn, + or − to zoom,

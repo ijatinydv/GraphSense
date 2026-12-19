@@ -75,6 +75,8 @@ If the key is absent, access is denied or the service fails, the app explains th
 
 ## 3D printing and reusable board
 
+The homepage model card uses a real tank STL export and its rendered poster. **Rotate sample model** opens an interactive view of that file. Regeneration instructions are in [the sample model notes](public/examples/README.md).
+
 The STL is a single solid generated locally in a worker. It measures 150 × 120 mm, with a 2 mm base and raised features up to 5 mm total height. Relief height distinguishes graph features; position on the axes represents values.
 
 Open the STL in the slicer used for your printer. Confirm millimetres, place the flat base on the build plate with raised features facing up, select your printer and material profile, and inspect the sliced layers. Export the printer-specific instructions from the slicer.
@@ -87,11 +89,11 @@ The raised dot indicates the upper-left corner. Stronger axes, smaller ticks, a 
 
 | Evidence | Recorded result |
 |---|---|
-| Unit tests | 62 passed |
-| Production browser checks | 65 passed |
-| Production performance checks | 6 passed |
+| Unit tests | 63 passed |
+| Production browser checks | 82 passed |
+| Production performance checks | Final full rerun skipped at owner request; see validation notes |
 | Actual browser zoom | 200% and 400% passed in isolated Chromium |
-| Initial compressed JavaScript | Homepage 137.6 KiB; workspace 181.1 KiB, each within 220 KiB |
+| Initial compressed JavaScript | Homepage 144.7 KiB; entry/workspace 181.3 KiB, each within 220 KiB |
 | Live extraction | One authorized synthetic tank request matched 23/23 fields, including 10/10 coordinates |
 
 The extraction result covers one original synthetic chart. It does not establish accuracy on classroom photos. Performance numbers are laptop laboratory measurements, with mobile throttling where specified. Full results and remaining gaps are in [validation notes](docs/validation.md).

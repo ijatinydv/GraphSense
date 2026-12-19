@@ -165,6 +165,16 @@ test("real browser zoom reflows all modes at 200 and 400 percent", async ({
           }),
         ).toBe(true);
       }
+      await page
+        .getByRole("button", { name: "Rotate sample model", exact: true })
+        .click();
+      await expect(
+        page.getByRole("img", { name: "Interactive raised graph model" }),
+      ).toBeVisible();
+      await inspect(page);
+      await page
+        .getByRole("button", { name: "Close interactive model" })
+        .click();
       await page.goto(baseURL! + "/explore");
       await expect(
         page.getByRole("heading", { name: "Add your graph" }),

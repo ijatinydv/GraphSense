@@ -231,30 +231,6 @@
   color: var(--ink);
   font-weight: 500;
 }
-.plateSide {
-  fill: var(--home-plate-edge);
-}
-.plate {
-  fill: var(--home-plate);
-  stroke: var(--home-plate-edge);
-  stroke-width: 1;
-}
-.raisedAxis {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 4;
-  stroke-linecap: round;
-}
-.raisedLine {
-  fill: none;
-  stroke: var(--home-raised);
-  stroke-width: 6;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-.raisedPoint {
-  fill: var(--home-raised);
-}
 .figureNote {
   position: absolute;
   bottom: 0;
@@ -411,6 +387,11 @@
   }
 }
 @media (max-width: 699px) {
+  /* Keep action rows stable while the local font loads. */
+  .actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
   .header {
     min-height: 76px;
     gap: 12px;
@@ -519,4 +500,48 @@
   .lightAction {
     border-color: ButtonText;
   }
+}
+
+.modelFrame {
+  min-height: 200px;
+  margin-block: 8px 12px;
+}
+.modelPoster {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.75rem;
+}
+.modelPoster:hover {
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.modelPoster img {
+  display: block;
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.modelPoster > span {
+  display: block;
+  padding-block: 10px;
+}
+.modelInteractive :global(.model-preview) {
+  margin: 0;
+}
+.modelClose {
+  display: block;
+  width: 100%;
+  font-size: 0.75rem;
+  padding: 8px;
+  margin-top: 4px;
+}
+.tactileSheet:has(.modelInteractive) {
+  transform: none;
 }

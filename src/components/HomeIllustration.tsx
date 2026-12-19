@@ -1,12 +1,8 @@
 import tank from "../../fixtures/tank.json";
 import styles from "../app/home.module.css";
-
-function projectTactilePoint(x: number, y: number) {
-  return { x: 105 + 32 * x - 5 * y, y: 137 - 4 * x - 10 * y };
-}
+import HomeModel from "./HomeModel";
 
 export default function HomeIllustration() {
-  const raisedPoints = tank.points.map(({ x, y }) => projectTactilePoint(x, y));
   const points = tank.points
     .map(({ x, y }) => `${48 + x * 104},${232 - y * 24}`)
     .join(" ");
@@ -76,35 +72,7 @@ export default function HomeIllustration() {
       </div>
       <div className={styles.tactileSheet}>
         <span className={styles.sheetLabel}>THE SAME GRAPH, RAISED</span>
-        <svg
-          viewBox="0 0 300 196"
-          role="img"
-          aria-labelledby="home-tactile-title"
-        >
-          <title id="home-tactile-title">
-            Illustration of a raised tactile graph plate
-          </title>
-          <path
-            d="M38 43 218 19 274 129 89 167Z"
-            className={styles.plateSide}
-          />
-          <path d="M38 35 218 11 274 121 89 159Z" className={styles.plate} />
-          <path d="M65 57 105 137 233 121" className={styles.raisedAxis} />
-          <polyline
-            points={raisedPoints.map(({ x, y }) => `${x},${y}`).join(" ")}
-            className={styles.raisedLine}
-          />
-          {raisedPoints.map(({ x, y }) => (
-            <circle
-              key={x}
-              cx={x}
-              cy={y}
-              r="4"
-              className={styles.raisedPoint}
-            />
-          ))}
-          <circle cx="55" cy="45" r="4" className={styles.raisedPoint} />
-        </svg>
+        <HomeModel />
         <span>
           From a line on a page
           <br />

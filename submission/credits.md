@@ -49,3 +49,5 @@ No new live request is implied by a test or demo command. Every live provider re
 - The [research notes](../docs/research.md) retain the original sources and availability limits.
 
 These sources motivate and inform the prototype. They did not evaluate GraphSense or endorse it. Learning gains and novelty remain unproven.
+
+The homepage tank STL and poster are generated locally from the original tank fixture using GraphSense’s solid pipeline and shared Three.js renderer. Playwright captures the render. See [model provenance and regeneration](../public/examples/README.md).

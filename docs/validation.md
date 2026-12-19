@@ -6,24 +6,17 @@ GraphSense is a classroom prototype. Automated checks cover software behaviour; 
 
 Follow [the test commands](../tests/README.md). Build with the vision key disabled. Routine browser tests intercept photo responses and do not make paid model requests. The optional tank diagnostic requires explicit approval for each live call.
 
-The homepage is `/`; the directly accessible learning workspace is `/explore`. Browser checks cover homepage navigation, ten responsive sizes, keyboard exploration, graph review, audio lifecycle, photo failures, matching tactile output, board guidance and practice. Actual Chromium tab zoom is checked at 200% and 400%. JavaScript-disabled homepage navigation, emulated touch, reduced motion and forced colours are covered separately.
+The homepage is `/`; graph-first entry is `/explore`, and the explicit tank workspace is `/explore?example=tank`. Browser checks cover homepage navigation, ten responsive sizes, keyboard exploration, graph review, audio lifecycle, photo failures, matching tactile output, board guidance and practice. Actual Chromium tab zoom is checked at 200% and 400%. JavaScript-disabled homepage navigation, emulated touch, reduced motion and forced colours are covered separately.
 
 ## Recorded checks
 
-The homepage update passed npm run lint, npm run typecheck, npm test (62 unit tests), npm run build, the client configuration scan, 65 production browser tests and six production performance tests. The browser suite covers both routes at all ten viewport sizes and actual 200%/400% zoom. These results were collected from the feature working tree before its homepage commit.
+The graph-first and generated-model update passed lint, typecheck, 63 unit tests, the key-disabled production build, the browser configuration scan and all 82 production browser tests. Coverage includes manual graph playback, upload consent/cancellation, explicit examples, automatic preview, actual STL assets, keyboard rotation, failed model loading, ten viewport sizes and actual 200%/400% zoom. Practice generation remains unchanged.
 
-| Route / profile | Encoded JS | Median / worst LCP | Maximum CLS |
-|---|---|---|---|
-| Homepage / desktop | 140929 bytes | 160 / 540 ms | 0.003403 |
-| Homepage / mobile-lab | 140929 bytes | 1068 / 1124 ms | 0.000248 |
-| Workspace / desktop | 185400 bytes | 140 / 248 ms | 0.000260 |
-| Workspace / mobile-lab | 185400 bytes | 664 / 708 ms | 0.000508 |
+Production browser resource checks measured 148139 encoded JavaScript bytes for the homepage and 185669 for entry and the explicit tank workspace, each below 220 KiB. The homepage STL is tested byte for byte against a fresh export from the original tank geometry. Its poster is captured from the actual renderer; interactive rotation loads the same STL on demand.
 
-Each route stayed within 220 KiB of compressed JavaScript, 2.5-second median LCP and 0.1 CLS. No initial CAD/WASM/vision configuration was found. Local interaction p95 was 24 ms normally and 56 ms at 4× CPU slowdown. Twenty play/stop cycles and five preview cycles released tracked resources. No steady playback long task or idle preview draws were observed. These counters verify explicit cleanup rather than browser garbage collection.
+The final full performance rerun was stopped at the owner's request before committing. The earlier run passed seven of eight checks and identified a mobile font-swap layout shift. Mobile action rows now have a stable layout; a focused throttled trace measured CLS 0.000246 after the fix, below 0.1. The complete performance suite remains unverified on the final revision. No performance thresholds were relaxed. Full multi-state browser journeys have explicit 60-second test deadlines while retaining their layout assertions.
 
-The first full browser run exceeded the default 30-second total timeout during the final scan of an eleven-scan accessibility journey. The aggregate test now has an explicit 60-second timeout with every assertion retained. The full rerun passed all 65 cases; performance limits were unchanged.
-
-Measurements use Windows, Node 24.14.1 and Chromium 161.0.8219.4 on an Intel Core i5-1155G7 laptop. Mobile laboratory profiles use 4× CPU slowdown, 1.6 Mbps download, 750 Kbps upload and 150 ms latency. These are laboratory measurements, not field Core Web Vitals.
+Measurements use Windows, Node 24.14.1 and Chromium 161.0.8219.4 on an Intel Core i5-1155G7 laptop. The focused mobile trace used 4× CPU slowdown, 1.6 Mbps download, 750 Kbps upload and 150 ms latency. These are laboratory measurements, not field Core Web Vitals.
 
 ## Photo extraction evidence
 

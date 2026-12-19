@@ -119,4 +119,3 @@ for (const [width, height] of [
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   });
 }
-

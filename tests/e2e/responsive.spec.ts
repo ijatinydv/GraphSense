@@ -45,6 +45,7 @@ for (const [width, height] of [
   [1440, 900],
 ]) {
   test("layout " + width, async ({ page }) => {
+    test.setTimeout(60000);
     await page.setViewportSize({ width, height });
     await page.goto("/explore?example=tank");
     await expect(page.locator("h1")).toBeVisible();

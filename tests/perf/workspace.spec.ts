@@ -370,3 +370,25 @@ test("delayed extraction and real worker generation retain prompt feedback and c
     await context.close();
   }
 });
+
+test("homepage model loads on intent and releases its renderer", async ({
+  page,
+}) => {
+  await instrument(page);
+  await page.goto("/");
+  expect((await counts(page)).buffers).toBe(0);
+  await page
+    .getByRole("button", { name: "Rotate sample model", exact: true })
+    .click();
+  await expect(
+    page.getByRole("img", { name: "Interactive raised graph model" }),
+  ).toBeVisible();
+  await page.waitForTimeout(200);
+  const rendered = await counts(page);
+  expect(rendered.buffers).toBeGreaterThan(0);
+  await page.waitForTimeout(300);
+  expect((await counts(page)).draws).toBe(rendered.draws);
+  await page.getByRole("button", { name: "Close interactive model" }).click();
+  expect((await counts(page)).buffers).toBe(0);
+  expect((await counts(page)).workers).toBe(0);
+});
