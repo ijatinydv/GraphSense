@@ -54,7 +54,7 @@ At 360 × 640, 390 × 844, 1280 × 720 and 1366 × 768, the default tank heading
 | State | User experience |
 |---|---|
 | Photo review | Static image, editable rows, warnings beside fields and an error summary linking to each issue. Keep Cancel available while reading. Preserve draft on failure. Offer Retake and Enter values. |
-| Tactile | Lead with the 3D printable graph and STL download. Explain slicing and physical orientation. Offer the 3D preview on demand and keep STL download and the coordinate key usable without WebGL. Place the craft outline in an optional disclosure. Show the current board step in large type with repeat and step controls. |
+| Tactile | Lead with the 3D printable graph and STL download. Explain slicing and physical orientation. Open the 3D preview automatically after generation and keep STL download and the coordinate key usable without WebGL. Place the craft outline in an optional disclosure. Show the current board step in large type with repeat and step controls. |
 | Practice | Keep the same player and graph. Place the question and answer form in reading order. No coaching or answer hints before submission. Announce feedback once. |
 | Reduced motion and forced colours | Disable transitions and continuous guide motion when reduced motion is requested. Step the ring discretely. Preserve text, outlines, selected shape and system focus colours in forced colours. |
 

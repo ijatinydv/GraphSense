@@ -39,7 +39,6 @@ test("all implemented modes, disclosures and review errors pass axe", async ({
   await expect(page.getByText("Download STL", { exact: true })).toBeVisible({
     timeout: 60000,
   });
-  await page.getByRole("button", { name: "Show 3D model" }).click();
   await expect(page.locator("canvas")).toBeVisible();
   await audit(page);
   await page.getByRole("button", { name: "Change graph", exact: true }).click();

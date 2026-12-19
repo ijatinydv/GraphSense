@@ -256,18 +256,15 @@ test("playback and five model cycles release resources and render only when need
       expect((await counts(page)).nodes).toBe(0);
       expect((await counts(page)).frames).toBe(0);
     }
-    await page.getByRole("button", { name: "Tactile", exact: true }).click();
-    await page
-      .getByRole("button", { name: "Generate STL", exact: true })
-      .click();
-    await expect(page.getByText("Download STL", { exact: true })).toBeVisible({
-      timeout: 60000,
-    });
-    expect((await counts(page)).workers).toBe(0);
     for (let cycle = 0; cycle < 5; cycle++) {
+      await page.getByRole("button", { name: "Tactile", exact: true }).click();
       await page
-        .getByRole("button", { name: "Show 3D model", exact: true })
+        .getByRole("button", { name: "Generate STL", exact: true })
         .click();
+      await expect(page.getByText("Download STL", { exact: true })).toBeVisible(
+        { timeout: 60000 },
+      );
+      expect((await counts(page)).workers).toBe(0);
       await expect(page.locator("canvas")).toBeVisible();
       await page.waitForTimeout(200);
       const first = await counts(page);
@@ -275,9 +272,7 @@ test("playback and five model cycles release resources and render only when need
       const idle = await counts(page);
       expect(idle.draws).toBe(first.draws);
       expect(idle.buffers).toBeGreaterThan(0);
-      await page
-        .getByRole("button", { name: "Close 3D model", exact: true })
-        .click();
+      await page.getByRole("button", { name: "Listen", exact: true }).click();
       expect((await counts(page)).buffers).toBe(0);
     }
     await saveTrace("runtime-trace", await endTrace(), testInfo);

@@ -117,7 +117,6 @@ test("real browser zoom reflows all modes at 200 and 400 percent", async ({
       await expect(page.getByText("Download STL", { exact: true })).toBeVisible(
         { timeout: 60000 },
       );
-      await page.getByRole("button", { name: "Show 3D model" }).press("Enter");
       await expect(page.locator("canvas")).toBeVisible();
       await inspect(page);
       await page

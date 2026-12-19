@@ -24,7 +24,7 @@ Source access is currently required. The configured [GitHub repository](https://
 1. Choose **Explore a graph** on the homepage, or open [/explore](http://localhost:3000/explore) directly. The workspace opens on **Water in a tank**. Choose **Play graph**.
 2. Use **Previous**, **Next** or **Repeat** to explore exact values. Expand **Options** for speed and speech.
 3. Use **View data → Edit values** to change a value. Confirm it to update the graph and its outputs.
-4. Choose **Tactile → Generate STL → Download STL** for a raised model. **Show 3D model** opens the optional preview.
+4. Choose **Tactile → Generate STL → Download STL** for a raised model. The movable 3D preview opens automatically after generation.
 5. Choose **Practice**, enter an answer and select **Check answer**. **Try again** clears the attempt.
 
 **Change graph** offers four original examples, manual entry and photo upload. Tank rises, holds, rises and falls. Books includes a zero bar. Flat and uneven examples test constant values and unequal spacing.
@@ -37,7 +37,7 @@ Tab moves between controls with visible focus. Enter and Space activate the focu
 
 Speech starts off so screen readers can use the text announcements. Enable **Speech** for spoken point values, or **Board speech** for construction instructions. Browser voice availability varies. Written values remain available when speech is unavailable.
 
-The 3D preview supports drag to orbit and scroll to zoom. Touch users can drag and pinch. Focus the model for Shift + arrow rotation, +/− zoom and Home to restore the view. The preview renders on interaction and can be closed.
+The 3D preview supports drag to orbit and scroll to zoom. Touch users can drag and pinch. Focus the model for Shift + arrow rotation, +/− zoom and Home to restore the view. The preview renders on interaction and is released when leaving Tactile.
 
 Changing modes or editing stops playback. Stop, cancellation and page exit release active work. Graph changes invalidate old exports.
 
