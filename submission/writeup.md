@@ -20,7 +20,7 @@ The rising, level and falling pitch follows these values. The same coordinates g
 
 ## Results and limits
 
-The homepage release has 62 passing unit tests, 65 passing production Chromium checks and 6 passing production performance checks. Actual Chromium zoom at 200% and 400% passed. Initial encoded JavaScript measured 137.6 KiB for the homepage and 181.1 KiB for the workspace, each within a 220 KiB budget. These are laptop laboratory results, with mobile throttling where documented, not field Web Vitals.
+The homepage release has 63 passing unit tests and 82 passing production Chromium checks. The final full performance rerun was omitted at the owner’s request. Actual Chromium zoom at 200% and 400% passed. Initial encoded JavaScript measured 144.7 KiB for the homepage and 181.3 KiB for entry/workspace, each within a 220 KiB budget. These are laptop laboratory results, with mobile throttling where documented, not field Web Vitals.
 
 One previously authorized live request on the original synthetic tank matched 23/23 expected scalar fields, including 10/10 coordinates, with no warnings, in 10.038 seconds. This single fixture does not establish classroom-photo accuracy. Routine browser tests and the local rehearsal use mocked provider responses.
 
