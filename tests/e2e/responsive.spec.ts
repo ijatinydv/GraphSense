@@ -118,7 +118,7 @@ for (const [width, height] of [
       .setInputFiles("fixtures/images/books.png");
     await expect(page.locator(".preview img")).toBeVisible();
     await check(page);
-    await page.getByText("Send to Novita", { exact: true }).click();
+    await page.getByText("Read graph photo", { exact: true }).click();
     await expect(page.getByText(/Check the first bar/)).toBeVisible();
     await check(page);
     await page.getByText("Confirm graph").click();

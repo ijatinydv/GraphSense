@@ -135,7 +135,7 @@ test("real browser zoom reflows all modes at 200 and 400 percent", async ({
       await page
         .locator("input[type=file]")
         .setInputFiles("fixtures/images/tank.png");
-      await page.getByText("Send to Novita", { exact: true }).press("Enter");
+      await page.getByText("Read graph photo", { exact: true }).press("Enter");
       await page.getByText("Confirm graph", { exact: true }).press("Enter");
       await expect(page.locator("#issues")).toBeFocused();
       await inspect(page);

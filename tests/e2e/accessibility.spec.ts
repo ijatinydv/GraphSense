@@ -70,7 +70,7 @@ test("photo review uncertainty has accessible labels and errors", async ({
     .locator("input[type=file]")
     .setInputFiles("fixtures/images/tank.png");
   await audit(page);
-  await page.getByText("Send to Novita", { exact: true }).click();
+  await page.getByText("Read graph photo", { exact: true }).click();
   await expect(
     page.getByRole("heading", { name: "Check the values" }),
   ).toBeVisible();

@@ -63,7 +63,7 @@ NOVITA_API_KEY=
 
 Set the value locally and restart the app. Keep the key out of chat, screenshots, client code and Git.
 
-Choose **Change graph → Upload photo**, preview the image, then explicitly select **Send to Novita**. The server uses `deepseek/deepseek-v4.1-flash-1214` through [Novita](https://novita.ai/). Each send or retry may incur charges. Approval is required before an agent makes a live request.
+Choose **Change graph → Upload photo**, preview the image, then explicitly select **Read graph photo**. The server uses `deepseek/deepseek-v4.1-flash-1214` through [Novita](https://novita.ai/). Each send or retry may incur charges. Approval is required before an agent makes a live request.
 
 Uploads accept one static JPEG, PNG or WebP up to 4 MiB and 12 million decoded pixels. The server checks actual decoding and type, applies orientation, removes metadata and converts the image to JPEG within 2400 × 2400 pixels before forwarding it.
 

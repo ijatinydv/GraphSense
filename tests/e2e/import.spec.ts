@@ -32,7 +32,7 @@ test("consent, uncertainty and corrected revision", async ({ page }) => {
   await openPhoto(page);
   await preview(page, "blurred");
   expect(sent).toBe(0);
-  await page.getByText("Send to Novita", { exact: true }).click();
+  await page.getByText("Read graph photo", { exact: true }).click();
   await expect(page.getByText(/Unclear in the photo/)).toBeVisible();
   expect(sent).toBe(1);
   await expect(page.locator("figure")).toHaveCount(0);
@@ -59,12 +59,12 @@ test("cancellation blocks an older result after retake", async ({ page }) => {
   });
   await openPhoto(page);
   await preview(page);
-  await page.getByText("Send to Novita", { exact: true }).click();
+  await page.getByText("Read graph photo", { exact: true }).click();
   await expect.poll(() => calls).toBe(1);
   await page.getByText("Cancel reading").click();
   await page.getByText("Retake", { exact: true }).click();
   await preview(page, "books");
-  await page.getByText("Send to Novita", { exact: true }).click();
+  await page.getByText("Read graph photo", { exact: true }).click();
   await page.getByLabel("Graph title").fill("Edited books");
   release();
   await page.getByText("Confirm graph").click();
@@ -83,7 +83,7 @@ test("unsupported image, unavailable key, timeout and manual fallback", async ({
   );
   await openPhoto(page);
   await preview(page, "unsupported");
-  for (const name of ["Send to Novita", "Retry", "Retry"]) {
+  for (const name of ["Read graph photo", "Retry", "Retry"]) {
     await page.getByRole("button", { name, exact: true }).click();
     await expect(page.locator("main [role=alert]")).toBeVisible();
   }
@@ -106,7 +106,7 @@ test("invalid files stay local", async ({ page }) => {
       buffer: Buffer.alloc(size),
     });
     await expect(page.locator("main [role=alert]")).toBeVisible();
-    await expect(page.getByText("Send to Novita", { exact: true })).toHaveCount(
+    await expect(page.getByText("Read graph photo", { exact: true })).toHaveCount(
       0,
     );
   }
@@ -121,7 +121,7 @@ test("photo review supports keyboard correction and accessible labels", async ({
   await openPhoto(page);
   await expect(page.locator("h1")).toBeFocused();
   await preview(page, "books");
-  const send = page.getByRole("button", { name: "Send to Novita" });
+  const send = page.getByRole("button", { name: "Read graph photo" });
   await expect(send).toBeFocused();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.keyboard.press("Enter");

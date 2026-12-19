@@ -322,11 +322,11 @@ test("delayed extraction and real worker generation retain prompt feedback and c
     await page
       .locator("input[type=file]")
       .setInputFiles("fixtures/images/tank.png");
-    await page.getByText("Send to Novita", { exact: true }).click();
+    await page.getByText("Read graph photo", { exact: true }).click();
     await expect(page.getByRole("status")).toContainText("Reading");
     await page.getByRole("button", { name: "Cancel reading" }).click();
     await expect(
-      page.getByText("Send to Novita", { exact: true }),
+      page.getByText("Read graph photo", { exact: true }),
     ).toBeVisible();
     release();
     await page.getByRole("button", { name: "Cancel", exact: true }).click();

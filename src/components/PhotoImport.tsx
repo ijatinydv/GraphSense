@@ -125,7 +125,7 @@ export default function PhotoImport({ onConfirm, onCancel }: Props) {
             details.
           </p>
           <p>
-            Preview stays on this device. Sending shares the chart with Novita
+            Preview stays on this device. Reading shares the chart with Novita
             for transcription and may incur charges. GraphSense strips metadata
             before forwarding and does not save the photo. Cancel cannot recall
             an image already sent.
@@ -189,7 +189,7 @@ export default function PhotoImport({ onConfirm, onCancel }: Props) {
           {photo && (
             <>
               <button data-action className="primary" onClick={send}>
-                {error ? "Retry" : "Send to Novita"}
+                {error ? "Retry" : "Read graph photo"}
               </button>
               <button onClick={reset}>Retake</button>
             </>

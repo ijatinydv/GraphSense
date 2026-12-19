@@ -32,7 +32,7 @@ test("one corrected photo revision drives speech, sound, SVG, STL and board", as
   await page
     .locator("input[type=file]")
     .setInputFiles("fixtures/images/tank.png");
-  await page.getByText("Send to Novita", { exact: true }).click();
+  await page.getByText("Read graph photo", { exact: true }).click();
   await page.getByLabel("Vertical value 4").fill("6");
   await page.getByText("Confirm graph", { exact: true }).click();
   await page.getByText("View data", { exact: true }).click();
@@ -120,7 +120,7 @@ test("provider downtime preserves a manual draft and the previous reviewed graph
   await page
     .locator("input[type=file]")
     .setInputFiles("fixtures/images/tank.png");
-  await page.getByText("Send to Novita", { exact: true }).click();
+  await page.getByText("Read graph photo", { exact: true }).click();
   await expect(page.locator("main [role=alert]")).toContainText("unavailable");
   await expect(
     page.getByRole("img", { name: "Selected graph photo" }),
